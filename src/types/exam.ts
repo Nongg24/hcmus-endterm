@@ -1,0 +1,170 @@
+export type MasteryStatus = 'not_started' | 'reviewing' | 'mastered';
+export type SubjectCategory = 'cs' | 'math' | 'physics' | 'politics';
+export type EverforestAccent = 'aqua' | 'green' | 'yellow' | 'orange' | 'purple' | 'blue' | 'red';
+
+export interface ExamInfo {
+  date: string;                 // YYYY-MM-DD in Asia/Ho_Chi_Minh (GMT+7)
+  startTime: string;            // HH:mm in GMT+7
+  endTime?: string;             // HH:mm if explicitly printed in calendar; undefined if only startTime shown
+  estimatedDurationMin?: number;// e.g. 60 for 1h calendar blocks without printed endTime
+  campus: string;               // e.g. "Cơ sở Linh Trung"
+  room?: string;                // undefined when not provided
+  classCode: string;            // "25CTT2"
+  examFormat?: string;          // e.g. "Trắc nghiệm"
+  note?: string;
+}
+
+export interface ContentBlock {
+  type: 'text' | 'bullets' | 'formula' | 'code' | 'diagram' | 'table' | 'callout';
+  title?: string;
+  content?: string;
+  items?: string[];
+  formula?: string;
+  condition?: string;
+  language?: string;
+  code?: string;
+  mermaid?: string;
+  headers?: string[];
+  rows?: string[][];
+  variant?: 'info' | 'tip' | 'warning' | 'intuition';
+}
+
+export interface PatternRecognitionItem {
+  signal: string;
+  method: string;
+  note?: string;
+}
+
+export interface McqOption {
+  label: string;      // 'A' | 'B' | 'C' | 'D'
+  text: string;       // supports MathText inline ($...$, `code`, **bold**)
+  isCorrect: boolean;
+}
+
+export interface WorkedExample {
+  id: string;
+  title: string;
+  difficulty?: 'basic' | 'medium' | 'hard';
+  problem: string;
+  problemCode?: { language: string; code: string };
+  mcqOptions?: McqOption[];
+  thinkingSteps: string[];
+  solutionSteps: ContentBlock[];
+  pitfalls: string[];
+}
+
+export interface Flashcard {
+  id: string;
+  question: string;
+  answer: string;
+  tag?: string;
+}
+
+export interface Topic {
+  id: string;
+  title: string;
+  summary: string;
+  keywords: string[];
+  isSample?: boolean;
+  coreTheory: ContentBlock[];
+  intuitionAndThinking: {
+    conceptIntuition: ContentBlock[];
+    derivations: ContentBlock[];
+    patterns: PatternRecognitionItem[];
+  };
+  workedExamples: WorkedExample[];
+  quickChecklist: string[];
+  flashcards?: Flashcard[];
+}
+
+export interface Chapter {
+  id: string;
+  number: number;
+  title: string;
+  topics: Topic[];
+}
+
+export interface Subject {
+  code: string;
+  name: string;
+  shortName: string;
+  category: SubjectCategory;
+  accentColor: EverforestAccent;
+  exam: ExamInfo;
+  hasTheoryUploaded: boolean;
+  chapters: Chapter[];
+}
+
+export type MockExamFormat = 'mcq' | 'written' | 'mixed';
+export type MockQuestionKind = 'mcq_single' | 'mcq_multi' | 'short_answer' | 'written';
+
+export interface MockRubricStep {
+  id: string;
+  label: string;
+  points: number;
+}
+
+export interface MockExamQuestion {
+  id: string;
+  number: number;
+  section?: string;
+  kind: MockQuestionKind;
+  points: number;
+  prompt: string;
+  promptCode?: { language: string; code: string };
+  promptDiagram?: string;
+  promptTable?: { headers: string[]; rows: string[][] };
+  options?: McqOption[];
+  acceptedAnswers?: string[];   // Normalized accepted short answers, e.g. ['120', '5!']
+  answerDisplay?: string;       // Canonical formatted answer shown in review (supports MathText inline, e.g. '$120$')
+  answerPlaceholder?: string;   // Input hint, e.g. 'Nhập một số nguyên (vd: 120)'
+  rubricSteps?: MockRubricStep[];
+  thinkingSteps: string[];
+  solutionSteps: ContentBlock[];
+  pitfalls?: string[];
+  relatedTopicId?: string;
+  sourceTag?: string;
+}
+
+export interface MockExam {
+  id: string;
+  subjectCode: string;
+  title: string;
+  subtitle?: string;
+  yearLabel?: string;
+  format: MockExamFormat;
+  durationMinutes: number;
+  totalPoints: number;
+  isDemo?: boolean;
+  basedOnPastExams: boolean;
+  instructions: string[];
+  questions: MockExamQuestion[];
+}
+
+export interface MockExamAttempt {
+  id: string;
+  examId: string;
+  subjectCode: string;
+  submittedAt: string;
+  elapsedSeconds: number;
+  earnedPoints: number;
+  totalPoints: number;
+  correctCount: number;
+  totalAutoGraded: number;
+  answers: Record<string, string[]>;
+  shortAnswers: Record<string, string>;
+  writtenNotes: Record<string, string>;
+  writtenScores: Record<string, number>;
+  checkedRubrics: Record<string, string[]>; // questionId -> rubricStep.id[]
+}
+
+export interface StudyProgressStore {
+  version: 1;
+  updatedAt: string;
+  mastery: Record<string, MasteryStatus>;
+  checklist: Record<string, boolean>;
+  bookmarks: string[];
+  notes: Record<string, string>;
+  knownFlashcards: string[];
+  mockExamAttempts: MockExamAttempt[];
+}

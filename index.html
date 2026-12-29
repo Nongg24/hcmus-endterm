@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="vi" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#272e33" />
+    <meta name="description" content="Ứng dụng ôn thi cuối kỳ — KaTeX, Code, Mermaid, Flashcards và đếm ngược lịch thi." />
+    <title>HCMUS 25CTT2 — Ôn Thi Cuối Kỳ</title>
+    <style>
+        html,
+        body {
+            background-color: #272e33;
+            color: #d3c6aa;
+            margin: 0;
+            min-height: 100dvh;
+        }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e2326' stroke='%2383c092' stroke-width='3'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23a7c080' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='32' r='4' fill='%23dbbc7f'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <script>
+        (function() {
+            var bootErrors = [];
+            var pushErr = function(msg) {
+                if (msg && bootErrors.length < 6) {
+                    bootErrors.push(String(msg));
+                }
+            };
+
+            window.addEventListener(
+                'error',
+                function(ev) {
+                    if (ev && ev.message) {
+                        pushErr(ev.message);
+                    } else if (ev && ev.target && (ev.target.src || ev.target.href)) {
+                        pushErr('Không thể tải tài nguyên: ' + (ev.target.src || ev.target.href));
+                    }
+                },
+                true
+            );
+
+            window.addEventListener('unhandledrejection', function(ev) {
+                var reason = ev && ev.reason;
+                pushErr(reason && reason.message ? reason.message : String(reason || 'Unhandled rejection'));
+            });
+
+            var host = window.location.hostname;
+            var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+
+            var clearLocalCaches = function() {
+                var tasks = [];
+                if ('serviceWorker' in navigator) {
+                    tasks.push(
+                        navigator.serviceWorker
+                        .getRegistrations()
+                        .then(function(regs) {
+                            return Promise.all(
+                                regs.map(function(reg) {
+                                    return reg.unregister();
+                                })
+                            );
+                        })
+                        .catch(function() {})
+                    );
+                }
+                if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
+                    tasks.push(
+                        window.caches
+                        .keys()
+                        .then(function(keys) {
+                            return Promise.all(
+                                keys.map(function(k) {
+                                    return window.caches.delete(k);
+                                })
+                            );
+                        })
+                        .catch(function() {})
+                    );
+                }
+                return Promise.all(tasks);
+            };
+
+            if (isLocal && 'serviceWorker' in navigator) {
+                var hadController = Boolean(navigator.serviceWorker.controller);
+                navigator.serviceWorker
+                    .getRegistrations()
+                    .then(function(regs) {
+                        if (!regs || regs.length === 0) return;
+                        return clearLocalCaches().then(function() {
+                            if (!hadController) return;
+                            var reloaded = false;
+                            try {
+                                reloaded = sessionStorage.getItem('__hcmus_sw_reloaded__') === '1';
+                                if (!reloaded) {
+                                    sessionStorage.setItem('__hcmus_sw_reloaded__', '1');
+                                }
+                            } catch (_) {
+                                reloaded = true;
+                            }
+                            if (!reloaded) {
+                                window.location.reload();
+                            }
+                        });
+                    })
+                    .catch(function() {});
+            }
+
+            window.setTimeout(function() {
+                if (window.__HCMUS_APP_MOUNTED__) return;
+                var root = document.getElementById('root');
+                if (!root || root.childElementCount > 0) return;
+
+                var wrap = document.createElement('div');
+                wrap.style.cssText =
+                    'min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#272e33;color:#d3c6aa;font-family:"Be Vietnam Pro",system-ui,sans-serif;';
+
+                var card = document.createElement('div');
+                card.style.cssText =
+                    'max-width:560px;width:100%;background:#2e383c;border:1px solid #4f5b58;border-radius:14px;padding:24px;box-sizing:border-box;';
+
+                var badge = document.createElement('div');
+                badge.textContent = 'CHẨN ĐOÁN KHỞI ĐỘNG';
+                badge.style.cssText =
+                    'display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;color:#e69875;background:rgba(230,152,117,0.12);border:1px solid rgba(230,152,117,0.35);border-radius:999px;padding:4px 10px;margin-bottom:12px;';
+
+                var heading = document.createElement('h1');
+                heading.textContent = 'Ứng dụng chưa kịp khởi chạy';
+                heading.style.cssText = 'margin:0 0 10px 0;font-size:20px;line-height:1.35;color:#e5dcc5;';
+
+                var desc = document.createElement('p');
+                desc.textContent =
+                    'Trình duyệt có thể đang giữ cache/Service Worker cũ trên cổng 5173 hoặc tiện ích (Brave Shields / extension) đang chặn tải module JavaScript.';
+                desc.style.cssText = 'margin:0 0 16px 0;font-size:14px;line-height:1.6;color:#9da9a0;';
+
+                card.appendChild(badge);
+                card.appendChild(heading);
+                card.appendChild(desc);
+
+                if (bootErrors.length > 0) {
+                    var pre = document.createElement('pre');
+                    pre.textContent = bootErrors.join('\n');
+                    pre.style.cssText =
+                        'margin:0 0 16px 0;padding:12px;border-radius:10px;background:#1e2326;border:1px solid #495156;color:#e67e80;font-family:"JetBrains Mono",monospace;font-size:12px;white-space:pre-wrap;word-break:break-word;overflow-x:auto;';
+                    card.appendChild(pre);
+                }
+
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = 'Tải lại sạch';
+                btn.style.cssText =
+                    'min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid #83c092;background:rgba(131,192,146,0.16);color:#d3c6aa;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;font-weight:600;cursor:pointer;';
+                btn.addEventListener('click', function() {
+                    btn.disabled = true;
+                    btn.textContent = 'Đang xóa cache & tải lại...';
+                    try {
+                        sessionStorage.removeItem('__hcmus_sw_reloaded__');
+                    } catch (_) {}
+                    clearLocalCaches().finally(function() {
+                        window.location.reload();
+                    });
+                });
+
+                card.appendChild(btn);
+                wrap.appendChild(card);
+                root.appendChild(wrap);
+            }, 4500);
+        })();
+    </script>
+</head>
+
+<body>
+    <noscript>
+        <div style="
+          min-height: 100dvh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 24px;
+          background: #272e33;
+          color: #d3c6aa;
+          font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+        ">
+            <div style="
+            max-width: 520px;
+            background: #2e383c;
+            border: 1px solid #4f5b58;
+            border-radius: 14px;
+            padding: 24px;
+          ">
+                <h1 style="margin: 0 0 10px 0; font-size: 20px; color: #e69875">
+                    Cần bật JavaScript để chạy ứng dụng
+                </h1>
+                <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #9da9a0">
+                    Trình duyệt hiện đang tắt hoặc chặn JavaScript (ví dụ chế độ <strong>Block Scripts</strong>
+                    trong Brave Shields). Hãy cho phép JavaScript cho <code>localhost</code> rồi tải lại trang.
+                </p>
+            </div>
+        </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

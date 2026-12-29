@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  --color-ef-dim: #1e2326;
+  --color-ef-bg0: #272e33;
+  --color-ef-bg1: #2e383c;
+  --color-ef-bg2: #374145;
+  --color-ef-bg3: #414b50;
+  --color-ef-bg4: #495156;
+  --color-ef-border: #4f5b58;
+  --color-ef-fg: #d3c6aa;
+  --color-ef-fg-muted: #9da9a0;
+  --color-ef-fg-subtle: #859289;
+  --color-ef-green: #a7c080;
+  --color-ef-aqua: #83c092;
+  --color-ef-blue: #7fbbb3;
+  --color-ef-yellow: #dbbc7f;
+  --color-ef-orange: #e69875;
+  --color-ef-red: #e67e80;
+  --color-ef-purple: #d699b6;
+}
+
+:root {
+  --bg-dim: #1e2326;
+  --bg0: #272e33;
+  --bg1: #2e383c;
+  --bg2: #374145;
+  --bg3: #414b50;
+  --bg4: #495156;
+  --border: #4f5b58;
+  --fg: #d3c6aa;
+  --fg-muted: #9da9a0;
+  --fg-subtle: #859289;
+  --green: #a7c080;
+  --aqua: #83c092;
+  --blue: #7fbbb3;
+  --yellow: #dbbc7f;
+  --orange: #e69875;
+  --red: #e67e80;
+  --purple: #d699b6;
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: var(--bg0);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    min-height: 100dvh;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(131, 192, 146, 0.28);
+    color: #efe7d6;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 2px;
+  }
+
+  /* Custom subtle dark scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--bg4) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--bg4);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--border);
+  }
+}
+
+/* KaTeX readability and local horizontal scroll safety */
+.katex {
+  font-size: 1.04em;
+  color: var(--fg);
+  line-height: 1.45;
+  text-transform: none;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+.katex .msupsub {
+  color: #e3d8bf;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.5rem 0;
+  margin: 0.5rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.katex-display > .katex {
+  display: inline-block;
+  min-width: min-content;
+  text-align: left;
+  padding: 0 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .katex {
+    font-size: 1.06em;
+  }
+
+  .katex-display {
+    padding: 0.625rem 0;
+  }
+}
+
+/* Mermaid diagrams inside scrollable containers */
+.mermaid-diagram svg {
+  display: block;
+  margin: 0 auto;
+  height: auto;
+  max-width: none;
+}
+
+.mermaid-diagram foreignObject,
+.mermaid-diagram foreignObject > div {
+  overflow: visible !important;
+}
+
+/* Everforest Dark syntax highlighting for highlight.js */
+.hljs {
+  display: block;
+  color: var(--fg);
+  background: var(--bg-dim);
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: var(--fg-subtle);
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-doctag,
+.hljs-meta .hljs-keyword {
+  color: var(--red);
+  font-weight: 500;
+}
+
+.hljs-type,
+.hljs-built_in,
+.hljs-class .hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__ {
+  color: var(--yellow);
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-section,
+.hljs-selector-id,
+.hljs-selector-class {
+  color: var(--green);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-attribute,
+.hljs-meta .hljs-string,
+.hljs-template-tag {
+  color: var(--aqua);
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link {
+  color: var(--purple);
+}
+
+.hljs-variable,
+.hljs-template-variable,
+.hljs-params,
+.hljs-attr,
+.hljs-property {
+  color: var(--blue);
+}
+
+.hljs-operator,
+.hljs-meta,
+.hljs-subst,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-attr,
+.hljs-selector-pseudo {
+  color: var(--orange);
+}
+
+.hljs-punctuation {
+  color: var(--fg-muted);
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 600;
+}
+
+.hljs-addition {
+  color: var(--green);
+  background-color: rgba(167, 192, 128, 0.14);
+}
+
+.hljs-deletion {
+  color: var(--red);
+  background-color: rgba(230, 126, 128, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  :where(button, a, input, textarea, select) {
+    transition-duration: 0.01ms !important;
+  }
+}
