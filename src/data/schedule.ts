@@ -82,5 +82,6 @@ export const EXAM_SCHEDULE: Record<string, ExamInfo> = {
     campus: DEFAULT_CAMPUS,
     room: undefined,
     classCode: DEFAULT_CLASS_CODE,
+    examFormat: 'Tự luận (02 tờ A4 viết tay)',
   },
 };

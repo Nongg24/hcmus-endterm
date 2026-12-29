@@ -2,11 +2,13 @@ import type { MockExam } from '../../types/exam';
 import { csc10008MockExams } from './CSC10008';
 import { mth00044MockExams } from './MTH00044';
 import { mth00050MockExams } from './MTH00050';
+import { phy00002MockExams } from './PHY00002';
 
 export const MOCK_EXAMS: MockExam[] = [
   ...mth00044MockExams,
   ...csc10008MockExams,
   ...mth00050MockExams,
+  ...phy00002MockExams,
 ];
 
 export function getMockExamsBySubject(subjectCode: string): MockExam[] {

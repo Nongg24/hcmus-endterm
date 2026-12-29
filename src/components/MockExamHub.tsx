@@ -262,8 +262,11 @@ export const MockExamHub: React.FC<MockExamHubProps> = ({
       </section>
 
       {/* Subject Filter Strip */}
-      <section aria-label="Lọc đề thi theo môn học" className="w-full max-w-full overflow-x-auto pb-1">
-        <div className="inline-flex min-w-full items-center gap-1.5 sm:min-w-0">
+      <section
+        aria-label="Lọc đề thi theo môn học"
+        className="w-full max-w-full overflow-x-auto pb-1 sm:overflow-visible"
+      >
+        <div className="inline-flex min-w-full items-center gap-1.5 sm:flex sm:min-w-0 sm:flex-wrap">
           <button
             type="button"
             onClick={() => setSelectedSubject('ALL')}
