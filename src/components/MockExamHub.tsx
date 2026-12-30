@@ -91,6 +91,12 @@ function formatElapsedShort(seconds: number): string {
   return `${mins}p ${String(secs).padStart(2, '0')}s`;
 }
 
+function formatPoints(val: number): string {
+  const rounded = Math.round(val * 1000) / 1000;
+  const hasThousandths = Math.abs(rounded * 100 - Math.round(rounded * 100)) > 1e-6;
+  return hasThousandths ? rounded.toFixed(3) : rounded.toFixed(2);
+}
+
 export const MockExamHub: React.FC<MockExamHubProps> = ({
   subjects,
   exams,
@@ -152,15 +158,58 @@ export const MockExamHub: React.FC<MockExamHubProps> = ({
     [subjects, examCountBySubject]
   );
 
-  const demoExams = useMemo(
-    () => exams.filter((e) => !e.basedOnPastExams),
-    [exams]
-  );
-
   const pastBasedExams = useMemo(
     () => exams.filter((e) => e.basedOnPastExams),
     [exams]
   );
+
+  const theoryBasedExams = useMemo(
+    () => exams.filter((e) => !e.basedOnPastExams && !e.isDemo),
+    [exams]
+  );
+
+  const demoExams = useMemo(
+    () => exams.filter((e) => !e.basedOnPastExams && !!e.isDemo),
+    [exams]
+  );
+
+  const statusClauses = useMemo(() => {
+    const clauses: React.ReactNode[] = [];
+    if (pastBasedExams.length > 0) {
+      const codes = Array.from(new Set(pastBasedExams.map((e) => e.subjectCode))).join(', ');
+      clauses.push(
+        <React.Fragment key="past">
+          <strong className="text-[#a7c080]">
+            {pastBasedExams.length} đề tổng hợp từ đề năm trước
+          </strong>{' '}
+          ({codes})
+        </React.Fragment>
+      );
+    }
+    if (theoryBasedExams.length > 0) {
+      const codes = Array.from(new Set(theoryBasedExams.map((e) => e.subjectCode))).join(', ');
+      clauses.push(
+        <React.Fragment key="theory">
+          <strong className="text-[#7fbbb3]">
+            {theoryBasedExams.length} đề biên soạn từ lý thuyết
+          </strong>{' '}
+          ({codes})
+        </React.Fragment>
+      );
+    }
+    if (demoExams.length > 0) {
+      const codes = Array.from(new Set(demoExams.map((e) => e.subjectCode))).join(', ');
+      clauses.push(
+        <React.Fragment key="demo">
+          <strong className="text-[#dbbc7f]">
+            {demoExams.length} Đề Demo
+          </strong>{' '}
+          ({codes})
+        </React.Fragment>
+      );
+    }
+    return clauses;
+  }, [pastBasedExams, theoryBasedExams, demoExams]);
 
   const toggleHistory = (examId: string) => {
     setExpandedHistory((prev) => ({ ...prev, [examId]: !prev[examId] }));
@@ -224,27 +273,16 @@ export const MockExamHub: React.FC<MockExamHubProps> = ({
             <span className="font-mono text-xs font-semibold uppercase tracking-wide text-[#dbbc7f]">
               Trạng thái đề thi thử:
             </span>{' '}
-            {pastBasedExams.length > 0 && (
+            {statusClauses.length > 0 && (
               <>
-                Đã có{' '}
-                <strong className="text-[#a7c080]">
-                  {pastBasedExams.length} đề tổng hợp từ đề năm trước
-                </strong>{' '}
-                ({Array.from(new Set(pastBasedExams.map((e) => e.subjectCode))).join(', ')})
-                {demoExams.length > 0 ? ' và ' : '. '}
-              </>
-            )}
-            {demoExams.length > 0 && (
-              <>
-                {pastBasedExams.length > 0 ? 'hiện có sẵn ' : 'Hiện có sẵn '}
-                <strong className="text-[#e5dcc5]">
-                  {demoExams.length} Đề Demo
-                </strong>{' '}
-                xây dựng trực tiếp từ học liệu gốc đã nạp (
-                <strong className="text-[#e5dcc5]">
-                  {Array.from(new Set(demoExams.map((e) => e.subjectCode))).join(', ')}
-                </strong>
-                ).{' '}
+                Hiện có{' '}
+                {statusClauses.map((clause, idx) => (
+                  <React.Fragment key={idx}>
+                    {idx > 0 && (idx === statusClauses.length - 1 ? ' và ' : ', ')}
+                    {clause}
+                  </React.Fragment>
+                ))}
+                .{' '}
               </>
             )}
             Để tạo bộ đề bám sát cấu trúc đề thật các năm trước, hãy thả file đề
@@ -364,9 +402,13 @@ export const MockExamHub: React.FC<MockExamHubProps> = ({
                         <span className="rounded-md border border-[#a7c080]/45 bg-[#a7c080]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#a7c080]">
                           Tổng hợp đề năm trước
                         </span>
-                      ) : (
+                      ) : exam.isDemo ? (
                         <span className="rounded-md border border-[#dbbc7f]/45 bg-[#dbbc7f]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#dbbc7f]">
                           Đề Demo
+                        </span>
+                      ) : (
+                        <span className="rounded-md border border-[#7fbbb3]/45 bg-[#7fbbb3]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#7fbbb3]">
+                          Biên soạn từ lý thuyết
                         </span>
                       )}
                     </div>
@@ -420,7 +462,8 @@ export const MockExamHub: React.FC<MockExamHubProps> = ({
                             <span>
                               Cao nhất:{' '}
                               <strong>
-                                {bestScore?.toFixed(2)}/{exam.totalPoints}
+                                {bestScore !== null ? formatPoints(bestScore) : '0.00'}/
+                                {exam.totalPoints}
                               </strong>
                             </span>
                           </span>
@@ -486,7 +529,7 @@ export const MockExamHub: React.FC<MockExamHubProps> = ({
                                 <div className="min-w-0 flex-1 space-y-0.5">
                                   <div className="flex flex-wrap items-center gap-2 font-mono">
                                     <span className="font-bold text-[#a7c080]">
-                                      {att.earnedPoints.toFixed(2)}/{att.totalPoints}đ
+                                      {formatPoints(att.earnedPoints)}/{att.totalPoints}đ
                                     </span>
                                     {att.totalAutoGraded > 0 && (
                                       <span className="text-[#83c092]">

@@ -36,7 +36,7 @@ export const EXAM_SCHEDULE: Record<string, ExamInfo> = {
     campus: DEFAULT_CAMPUS,
     room: undefined,
     classCode: DEFAULT_CLASS_CODE,
-    examFormat: 'Trắc nghiệm',
+    examFormat: 'Trắc nghiệm (80 câu · 90 phút)',
   },
   BAA00104: {
     date: '2027-01-15',

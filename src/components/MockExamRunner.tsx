@@ -83,7 +83,13 @@ const KIND_BADGE: Record<
 };
 
 function roundPoints(val: number): number {
-  return Math.round(val * 100) / 100;
+  return Math.round(val * 1000) / 1000;
+}
+
+function formatPoints(val: number): string {
+  const rounded = roundPoints(val);
+  const hasThousandths = Math.abs(rounded * 100 - Math.round(rounded * 100)) > 1e-6;
+  return hasThousandths ? rounded.toFixed(3) : rounded.toFixed(2);
 }
 
 function formatTimerMmSs(totalSeconds: number): string {
@@ -361,6 +367,28 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
     [exam, answers, shortAnswers, writtenScores]
   );
 
+  const expandedSolutionsCount = useMemo(
+    () =>
+      exam.questions.reduce(
+        (count, q) => count + (expandedSolutions[q.id] ? 1 : 0),
+        0
+      ),
+    [exam.questions, expandedSolutions]
+  );
+
+  const areAllSolutionsExpanded =
+    exam.questions.length > 0 && expandedSolutionsCount === exam.questions.length;
+
+  const handleToggleAllSolutions = () => {
+    if (areAllSolutionsExpanded) {
+      setExpandedSolutions({});
+    } else {
+      const allOpen: Record<string, boolean> = {};
+      for (const q of exam.questions) allOpen[q.id] = true;
+      setExpandedSolutions(allOpen);
+    }
+  };
+
   const handleSelectSingle = (questionId: string, label: string) => {
     if (mode !== 'taking') return;
     const next = { ...answersRef.current, [questionId]: [label] };
@@ -546,18 +574,24 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
           </>
         ) : (
           <>
-            <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#a7c080]" />
-              Đúng
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#e67e80]" />
-              Sai
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#7fbbb3]" />
-              Tự luận
-            </span>
+            {liveScoreSummary.totalAutoGraded > 0 && (
+              <>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#a7c080]" />
+                  Đúng ({liveScoreSummary.correctCount})
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#e67e80]" />
+                  Sai ({liveScoreSummary.totalAutoGraded - liveScoreSummary.correctCount})
+                </span>
+              </>
+            )}
+            {liveScoreSummary.totalWritten > 0 && (
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-sm bg-[#7fbbb3]" />
+                Tự luận ({liveScoreSummary.totalWritten})
+              </span>
+            )}
           </>
         )}
       </div>
@@ -600,7 +634,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
               type="button"
               onClick={() => scrollToQuestion(q.number)}
               aria-label={`Đi tới câu ${q.number}`}
-              className={`relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border font-mono text-xs transition-colors ${cls}`}
+              className={`relative inline-flex min-h-[44px] min-w-[44px] xl:min-h-[40px] xl:min-w-0 items-center justify-center rounded-lg border font-mono text-xs transition-colors ${cls}`}
             >
               {q.number}
               {mode === 'taking' && isFlagged && (
@@ -711,7 +745,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                 <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#a7c080]/55 bg-[#a7c080]/15 px-3 font-mono text-xs sm:text-sm font-bold text-[#a7c080]">
                   <Award className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>
-                    {liveScoreSummary.earnedPoints.toFixed(2)}/{exam.totalPoints}đ
+                    {formatPoints(liveScoreSummary.earnedPoints)}/{exam.totalPoints}đ
                   </span>
                 </span>
 
@@ -769,12 +803,14 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                 <div className="space-y-1">
                   <span className="inline-flex items-center gap-1.5 rounded-md border border-[#a7c080]/45 bg-[#a7c080]/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#a7c080]">
                     <Award className="h-3.5 w-3.5" aria-hidden="true" />
-                    Chế độ xem bài & Tự chấm
+                    {liveScoreSummary.totalWritten > 0
+                      ? 'Chế độ xem bài & Tự chấm'
+                      : 'Chế độ xem bài & Đáp án chi tiết'}
                   </span>
                   <h2 className="text-xl sm:text-2xl font-bold text-[#e5dcc5]">
                     Tổng điểm:{' '}
                     <span className="font-mono text-[#a7c080]">
-                      {liveScoreSummary.earnedPoints.toFixed(2)} /{' '}
+                      {formatPoints(liveScoreSummary.earnedPoints)} /{' '}
                       {exam.totalPoints.toFixed(1)} điểm
                     </span>
                   </h2>
@@ -790,10 +826,28 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
+                    onClick={handleToggleAllSolutions}
+                    aria-pressed={areAllSolutionsExpanded}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#83c092]/55 bg-[#83c092]/15 px-4 py-2 text-sm font-semibold text-[#83c092] transition-colors hover:bg-[#83c092]/25"
+                  >
+                    {areAllSolutionsExpanded ? (
+                      <>
+                        <ChevronUp className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>Thu gọn tất cả lời giải</span>
+                      </>
+                    ) : (
+                      <>
+                        <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>Mở tất cả lời giải</span>
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
                     onClick={handleRetakeExam}
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#a7c080]/60 bg-[#a7c080]/20 px-4 py-2 text-sm font-semibold text-[#a7c080] transition-colors hover:bg-[#a7c080]/30"
                   >
-                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                    <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Làm lại đề này</span>
                   </button>
                   <button
@@ -801,13 +855,19 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                     onClick={onBackToHub}
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#495156] bg-[#272e33] px-4 py-2 text-sm font-medium text-[#d3c6aa] transition-colors hover:border-[#83c092]/60 hover:bg-[#374145]"
                   >
-                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Về kho đề thi</span>
                   </button>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              <div
+                className={`grid grid-cols-1 gap-2.5 ${
+                  liveScoreSummary.totalWritten > 0 && liveScoreSummary.totalAutoGraded > 0
+                    ? 'sm:grid-cols-3'
+                    : 'sm:grid-cols-2'
+                }`}
+              >
                 {liveScoreSummary.totalAutoGraded > 0 && (
                   <div className="rounded-xl border border-[#495156] bg-[#272e33] p-3">
                     <div className="font-mono text-[11px] uppercase text-[#859289]">
@@ -822,7 +882,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                       {liveScoreSummary.totalAutoGraded} câu đúng
                     </div>
                     <div className="font-mono text-xs text-[#9da9a0]">
-                      +{liveScoreSummary.autoEarnedPoints.toFixed(2)} điểm
+                      +{formatPoints(liveScoreSummary.autoEarnedPoints)} điểm
                     </div>
                   </div>
                 )}
@@ -833,7 +893,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                       Tự luận (tự chấm rubric)
                     </div>
                     <div className="mt-1 font-mono text-base font-bold text-[#7fbbb3]">
-                      +{liveScoreSummary.writtenEarnedPoints.toFixed(2)} điểm
+                      +{formatPoints(liveScoreSummary.writtenEarnedPoints)} điểm
                     </div>
                     <div className="text-xs text-[#9da9a0]">
                       Tick từng ý trong thang điểm bên dưới để cập nhật điểm
@@ -849,7 +909,9 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                     Đã lưu cục bộ ✓
                   </div>
                   <div className="text-xs text-[#9da9a0]">
-                    Tự động đồng bộ khi thay đổi rubric tự chấm
+                    {liveScoreSummary.totalWritten > 0
+                      ? 'Tự động đồng bộ khi thay đổi rubric tự chấm'
+                      : 'Kết quả & lựa chọn đã được lưu tự động trong trình duyệt'}
                   </div>
                 </div>
               </div>
@@ -942,7 +1004,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                         <span className="rounded-md border border-[#83c092]/50 bg-[#83c092]/15 px-2.5 py-0.5 font-mono text-xs font-bold text-[#83c092]">
                           {q.kind === 'written' ? `Bài ${q.number}` : `Câu ${q.number}`}
                         </span>
-                        <span className="rounded-md border border-[#495156] bg-[#1e2326] px-2 py-0.5 font-mono text-xs font-semibold text-[#dbbc7f]">
+                        <span className="whitespace-nowrap rounded-md border border-[#495156] bg-[#1e2326] px-2 py-0.5 font-mono text-xs font-semibold text-[#dbbc7f]">
                           {q.points}đ
                         </span>
                         <span
@@ -976,7 +1038,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                         </button>
                       ) : (
                         <span
-                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-xs font-bold ${
+                          className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border px-2.5 py-1 font-mono text-xs font-bold ${
                             q.kind === 'written'
                               ? 'border-[#7fbbb3]/55 bg-[#7fbbb3]/15 text-[#7fbbb3]'
                               : isAutoRight
@@ -985,7 +1047,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                           }`}
                         >
                           {q.kind === 'written'
-                            ? `${qWrittenScore.toFixed(2)} / ${q.points}đ`
+                            ? `${formatPoints(qWrittenScore)} / ${q.points}đ`
                             : isAutoRight
                             ? `+${q.points}đ · Đúng`
                             : `0 / ${q.points}đ · Sai`}
@@ -1521,10 +1583,10 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
         {/* Desktop Sticky Right Question Navigator (xl:) */}
         <aside
           aria-label="Bảng điều hướng câu hỏi"
-          className="hidden xl:block w-64 shrink-0"
+          className="hidden xl:block w-72 shrink-0 self-stretch"
         >
-          <div className="sticky top-32 max-h-[calc(100dvh-9rem)] overflow-y-auto rounded-2xl border border-[#4f5b58] bg-[#1e2326] p-4 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#495156] pb-2.5">
+          <div className="sticky top-32 flex max-h-[calc(100dvh-9rem)] flex-col rounded-2xl border border-[#4f5b58] bg-[#1e2326]">
+            <div className="flex shrink-0 items-center justify-between border-b border-[#495156] px-4 py-3">
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#d3c6aa]">
                 Danh sách câu hỏi
               </span>
@@ -1532,7 +1594,9 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                 {exam.questions.length} câu
               </span>
             </div>
-            {renderPaletteGrid()}
+            <div className="min-h-0 flex-1 overflow-y-auto p-3.5">
+              {renderPaletteGrid()}
+            </div>
           </div>
         </aside>
       </div>
@@ -1550,7 +1614,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
             onClick={() => setIsMobilePaletteOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative z-10 flex h-[100dvh] w-[min(86vw,340px)] max-w-full flex-col border-l border-[#4f5b58] bg-[#1e2326] shadow-2xl">
+          <div className="relative z-10 flex h-[100dvh] w-[min(90vw,340px)] max-w-full flex-col border-l border-[#4f5b58] bg-[#1e2326] shadow-2xl">
             <div className="flex shrink-0 items-center justify-between border-b border-[#495156] px-4 py-3">
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#e5dcc5]">
                 Bảng câu hỏi ({exam.questions.length})

@@ -20,6 +20,14 @@ export default defineConfig({
         manualChunks(id) {
           const normalized = id.replace(/\\/g, '/');
 
+          // Per-exam chunks for large CSC10008 mock exam suite (5 x 80-question exams)
+          const csc10008ExamMatch = /\/src\/data\/mockExams\/csc10008\/(exam\d+)\.ts$/.exec(
+            normalized
+          );
+          if (csc10008ExamMatch) {
+            return `data-mock-csc10008-${csc10008ExamMatch[1]}`;
+          }
+
           // Per-subject mock exam chunks (scales cleanly across all 8 subjects)
           const mockExamSubjectMatch = /\/src\/data\/mockExams\/([A-Za-z]{3}\d{5})(?:\.ts|\/)/.exec(
             normalized
