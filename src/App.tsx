@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   BookOpen,
+  CalendarRange,
   Database,
   FileCheck2,
   LayoutDashboard,
@@ -23,7 +24,15 @@ import {
   getMockExamById,
   getMockExamCountBySubject,
 } from './data/mockExams';
-import type { MockExamAttempt } from './types/exam';
+import {
+  ROADMAP_EXCLUDED_POLITICS_CODES,
+  ROADMAP_PHASES,
+  ROADMAP_STUDY_SUBJECT_CODES,
+  STUDY_ROADMAP_DAYS,
+  getAllRoadmapTaskIds,
+  getTodayIsoVn,
+} from './data/studyRoadmap';
+import type { MockExamAttempt, RoadmapLink } from './types/exam';
 import { useStudyStore } from './hooks/useStudyStore';
 import { sortSubjectsByExam } from './utils/countdown';
 import { Sidebar } from './components/Sidebar';
@@ -31,17 +40,23 @@ import { Dashboard } from './components/Dashboard';
 import { TopicView, type TopicTabId } from './components/TopicView';
 import { MockExamHub } from './components/MockExamHub';
 import { MockExamRunner } from './components/MockExamRunner';
+import { StudyRoadmapView } from './components/StudyRoadmapView';
 import { SearchModal } from './components/SearchModal';
 import { BackupModal } from './components/BackupModal';
 
 type AppRoute =
   | { view: 'dashboard' }
+  | { view: 'roadmap' }
   | { view: 'topic'; topicId: string }
   | { view: 'exams'; subjectCode: string | null }
   | { view: 'exam'; examId: string; attemptId: string | null };
 
 function parseRouteFromHash(): AppRoute {
   const hash = window.location.hash || '';
+
+  if (/^#roadmap(?:$|\?)/.test(hash)) {
+    return { view: 'roadmap' };
+  }
 
   const topicMatch = /^#topic\/([^?]+)/.exec(hash);
   if (topicMatch) {
@@ -94,6 +109,8 @@ export const App: React.FC = () => {
     recordMockExamAttempt,
     updateMockExamAttempt,
     deleteMockExamAttempt,
+    toggleRoadmapTask,
+    setRoadmapTasks,
     importJson,
     exportJson,
     resetAll,
@@ -117,6 +134,17 @@ export const App: React.FC = () => {
     [sortedSubjects]
   );
   const mockExamCountBySubject = useMemo(() => getMockExamCountBySubject(), []);
+  const allRoadmapTaskIds = useMemo(() => getAllRoadmapTaskIds(), []);
+  const todayIsoVn = useMemo(() => getTodayIsoVn(), []);
+  const roadmapProgress = useMemo(() => {
+    const completed = allRoadmapTaskIds.filter((id) =>
+      Boolean(store.roadmapChecks[id])
+    ).length;
+    return {
+      completed,
+      total: allRoadmapTaskIds.length,
+    };
+  }, [allRoadmapTaskIds, store.roadmapChecks]);
 
   // Sync with browser hash navigation (refresh & back/forward)
   useEffect(() => {
@@ -149,6 +177,15 @@ export const App: React.FC = () => {
     setTopicInitialTab('theory');
     if (window.location.hash !== '#dashboard') {
       window.location.hash = '#dashboard';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const navigateToRoadmap = useCallback(() => {
+    setRoute({ view: 'roadmap' });
+    setHighlightExampleId(null);
+    if (window.location.hash !== '#roadmap') {
+      window.location.hash = '#roadmap';
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -235,8 +272,22 @@ export const App: React.FC = () => {
     [navigateToExam, navigateToTopic]
   );
 
+  const handleOpenRoadmapLink = useCallback(
+    (link: RoadmapLink) => {
+      if (link.kind === 'topic') {
+        navigateToTopic(link.targetId);
+      } else if (link.kind === 'exam') {
+        navigateToExam(link.targetId);
+      } else if (link.kind === 'exams_filter') {
+        navigateToExams(link.targetId);
+      }
+    },
+    [navigateToTopic, navigateToExam, navigateToExams]
+  );
+
   const activeTopicId = route.view === 'topic' ? route.topicId : null;
   const isExamsView = route.view === 'exams' || route.view === 'exam';
+  const isRoadmapView = route.view === 'roadmap';
 
   const activeBundle = useMemo(
     () => (activeTopicId ? getTopicById(activeTopicId) ?? null : null),
@@ -292,8 +343,17 @@ export const App: React.FC = () => {
       totalTopics,
       bookmarksCount: store.bookmarks.length,
       notesCount: Object.keys(store.notes).length,
+      roadmapCompleted: roadmapProgress.completed,
+      roadmapTotal: roadmapProgress.total,
     };
-  }, [flatTopics, store.mastery, store.bookmarks.length, store.notes]);
+  }, [
+    flatTopics,
+    store.mastery,
+    store.bookmarks.length,
+    store.notes,
+    roadmapProgress.completed,
+    roadmapProgress.total,
+  ]);
 
   return (
     <div className="flex min-h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-clip bg-[#272e33] text-[#d3c6aa]">
@@ -315,12 +375,13 @@ export const App: React.FC = () => {
           <button
             type="button"
             onClick={navigateToDashboard}
-            className="inline-flex min-h-[44px] min-w-0 items-center gap-1.5 sm:gap-2 rounded-lg px-1.5 sm:px-2 py-1.5 text-left transition-colors hover:bg-[#272e33]"
+            aria-label="HCMUS EndTerm — Về trang tổng quan"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center sm:justify-start gap-1.5 sm:gap-2 rounded-lg px-1.5 sm:px-2 py-1.5 text-left transition-colors hover:bg-[#272e33]"
           >
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#a7c080]/50 bg-[#a7c080]/15 text-[#a7c080]">
               <BookOpen className="h-4 w-4" aria-hidden="true" />
             </span>
-            <div className="min-w-0">
+            <div className="hidden min-[420px]:block min-w-0">
               <div className="truncate font-mono text-xs sm:text-sm font-bold tracking-tight text-[#e5dcc5]">
                 <span className="sm:hidden">HCMUS</span>
                 <span className="hidden sm:inline">HCMUS · EndTerm</span>
@@ -344,8 +405,27 @@ export const App: React.FC = () => {
           )}
         </div>
 
-        {/* Right: Mock Exams + Search + Focus Mode + Backup */}
+        {/* Right: Roadmap + Mock Exams + Search + Focus Mode + Backup */}
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          {/* Study Roadmap Button */}
+          <button
+            type="button"
+            onClick={navigateToRoadmap}
+            aria-label="Lộ trình ôn thi"
+            title={`Lộ trình ôn thi (${roadmapProgress.completed}/${roadmapProgress.total})`}
+            className={`inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-lg border px-2 sm:px-3 font-mono text-xs font-medium transition-colors ${
+              isRoadmapView
+                ? 'border-[#dbbc7f]/65 bg-[#dbbc7f]/20 text-[#dbbc7f]'
+                : 'border-[#495156] bg-[#272e33] text-[#d3c6aa] hover:border-[#dbbc7f]/60 hover:bg-[#374145]'
+            }`}
+          >
+            <CalendarRange
+              className="h-4 w-4 shrink-0 text-[#dbbc7f]"
+              aria-hidden="true"
+            />
+            <span className="hidden lg:inline">Lộ trình</span>
+          </button>
+
           {/* Mock Exams Hub Button */}
           <button
             type="button"
@@ -362,7 +442,7 @@ export const App: React.FC = () => {
               className="h-4 w-4 shrink-0 text-[#83c092]"
               aria-hidden="true"
             />
-            <span className="hidden md:inline">Đề thi mẫu</span>
+            <span className="hidden lg:inline">Đề thi mẫu</span>
           </button>
 
           {/* Clickable Search Button (Icon ALWAYS visible on Mobile!) */}
@@ -416,7 +496,7 @@ export const App: React.FC = () => {
             className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#495156] bg-[#272e33] px-2 sm:px-3 text-xs font-mono font-medium text-[#9da9a0] transition-colors hover:border-[#7fbbb3]/60 hover:bg-[#374145] hover:text-[#d3c6aa]"
           >
             <Database className="h-4 w-4 shrink-0 text-[#7fbbb3]" aria-hidden="true" />
-            <span className="hidden md:inline">Sao lưu</span>
+            <span className="hidden lg:inline">Sao lưu</span>
           </button>
         </div>
       </header>
@@ -439,10 +519,13 @@ export const App: React.FC = () => {
             subjects={sortedSubjects}
             activeTopicId={activeTopicId}
             isExamsActive={isExamsView}
+            isRoadmapActive={isRoadmapView}
             mockExamCount={MOCK_EXAMS.length}
+            roadmapProgress={roadmapProgress}
             mastery={store.mastery}
             onSelectTopic={(tid) => navigateToTopic(tid)}
             onGoDashboard={navigateToDashboard}
+            onGoRoadmap={navigateToRoadmap}
             onGoExams={() => navigateToExams()}
             isOpenMobile={isMobileDrawerOpen}
             onCloseMobile={() => setIsMobileDrawerOpen(false)}
@@ -466,6 +549,20 @@ export const App: React.FC = () => {
               }
               onBackToHub={() => navigateToExams()}
               onSelectTopic={(tid) => navigateToTopic(tid)}
+            />
+          ) : route.view === 'roadmap' ? (
+            <StudyRoadmapView
+              subjects={sortedSubjects}
+              phases={ROADMAP_PHASES}
+              days={STUDY_ROADMAP_DAYS}
+              studySubjectCodes={ROADMAP_STUDY_SUBJECT_CODES}
+              excludedPoliticsCodes={ROADMAP_EXCLUDED_POLITICS_CODES}
+              roadmapChecks={store.roadmapChecks}
+              todayIso={todayIsoVn}
+              onToggleTask={toggleRoadmapTask}
+              onSetTasks={setRoadmapTasks}
+              onOpenLink={handleOpenRoadmapLink}
+              onGoDashboard={navigateToDashboard}
             />
           ) : route.view === 'exams' ? (
             <MockExamHub
@@ -507,7 +604,9 @@ export const App: React.FC = () => {
               getSubjectProgress={getSubjectProgress}
               mockExamCountBySubject={mockExamCountBySubject}
               totalMockExams={MOCK_EXAMS.length}
+              roadmapProgress={roadmapProgress}
               onSelectTopic={(tid, opts) => navigateToTopic(tid, opts)}
+              onGoRoadmap={navigateToRoadmap}
               onGoExams={(code) => navigateToExams(code)}
               onOpenBackup={() => setIsBackupOpen(true)}
               onOpenSearch={() => setIsSearchOpen(true)}

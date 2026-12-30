@@ -279,6 +279,7 @@ export function createDefaultStudyStore(): StudyProgressStore {
     notes: {},
     knownFlashcards: [],
     mockExamAttempts: [],
+    roadmapChecks: {},
   };
 }
 
@@ -335,6 +336,15 @@ function sanitizeStudyStore(raw: unknown): StudyProgressStore {
 
   const mockExamAttempts = sanitizeMockExamAttempts(raw.mockExamAttempts);
 
+  const roadmapChecks: Record<string, boolean> = {};
+  if (isPlainObject(raw.roadmapChecks)) {
+    for (const [key, val] of Object.entries(raw.roadmapChecks)) {
+      if (key.length > 0 && typeof val === 'boolean') {
+        roadmapChecks[key] = val;
+      }
+    }
+  }
+
   return {
     version: 1,
     updatedAt,
@@ -344,6 +354,7 @@ function sanitizeStudyStore(raw: unknown): StudyProgressStore {
     notes,
     knownFlashcards,
     mockExamAttempts,
+    roadmapChecks,
   };
 }
 
@@ -519,6 +530,27 @@ export function parseImportedStudyStore(rawText: string): ParseStudyStoreResult 
     mockExamAttempts = validatedAttempts.slice(0, MAX_MOCK_EXAM_ATTEMPTS);
   }
 
+  const roadmapChecks: Record<string, boolean> = {};
+  if (parsed.roadmapChecks !== undefined) {
+    if (!isPlainObject(parsed.roadmapChecks)) {
+      return {
+        ok: false,
+        error: 'Trường "roadmapChecks" không phải object hợp lệ.',
+      };
+    }
+    for (const [taskId, checked] of Object.entries(parsed.roadmapChecks)) {
+      if (typeof checked !== 'boolean') {
+        return {
+          ok: false,
+          error: `Giá trị roadmapChecks không hợp lệ tại "${taskId}" (phải là true/false).`,
+        };
+      }
+      if (taskId.length > 0) {
+        roadmapChecks[taskId] = checked;
+      }
+    }
+  }
+
   if (
     parsed.updatedAt !== undefined &&
     (typeof parsed.updatedAt !== 'string' || Number.isNaN(Date.parse(parsed.updatedAt)))
@@ -536,6 +568,7 @@ export function parseImportedStudyStore(rawText: string): ParseStudyStoreResult 
     notes,
     knownFlashcards: uniqueNonEmptyStrings(parsed.knownFlashcards),
     mockExamAttempts,
+    roadmapChecks,
   };
 
   return { ok: true, data };

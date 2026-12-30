@@ -158,6 +158,51 @@ export interface MockExamAttempt {
   checkedRubrics: Record<string, string[]>; // questionId -> rubricStep.id[]
 }
 
+export type RoadmapPhaseId = 'phase-1' | 'phase-2' | 'phase-3' | 'phase-4';
+
+export interface RoadmapLink {
+  label: string;
+  kind: 'topic' | 'exam' | 'exams_filter';
+  targetId: string;
+}
+
+export interface RoadmapTask {
+  id: string;
+  track: 'primary' | 'parallel';
+  subjectCode: string;
+  title: string;
+  detail: string;
+  weightHint?: string;
+  links?: RoadmapLink[];
+}
+
+export interface RoadmapExamEvent {
+  subjectCode: string;
+  title: string;
+  timeLabel: string;
+  isPoliticsExcluded?: boolean;
+}
+
+export interface RoadmapPhase {
+  id: RoadmapPhaseId;
+  title: string;
+  shortLabel: string;
+  dateRange: string;
+  focusSummary: string;
+  accent: EverforestAccent;
+}
+
+export interface RoadmapDay {
+  date: string;
+  weekdayLabel: string;
+  phaseId: RoadmapPhaseId;
+  primarySubjectCode: string;
+  examEvents?: RoadmapExamEvent[];
+  primaryTasks: RoadmapTask[];
+  parallelTasks: RoadmapTask[];
+  note?: string;
+}
+
 export interface StudyProgressStore {
   version: 1;
   updatedAt: string;
@@ -167,4 +212,5 @@ export interface StudyProgressStore {
   notes: Record<string, string>;
   knownFlashcards: string[];
   mockExamAttempts: MockExamAttempt[];
+  roadmapChecks: Record<string, boolean>;
 }

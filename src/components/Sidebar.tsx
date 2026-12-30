@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
+  CalendarRange,
   ChevronDown,
   ChevronRight,
   FileCheck2,
@@ -15,10 +16,13 @@ interface SidebarProps {
   subjects: Subject[];
   activeTopicId: string | null;
   isExamsActive: boolean;
+  isRoadmapActive: boolean;
   mockExamCount: number;
+  roadmapProgress: { completed: number; total: number };
   mastery: Record<string, MasteryStatus>;
   onSelectTopic: (topicId: string) => void;
   onGoDashboard: () => void;
+  onGoRoadmap: () => void;
   onGoExams: () => void;
   isOpenMobile: boolean;
   onCloseMobile: () => void;
@@ -56,10 +60,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
   subjects,
   activeTopicId,
   isExamsActive,
+  isRoadmapActive,
   mockExamCount,
+  roadmapProgress,
   mastery,
   onSelectTopic,
   onGoDashboard,
+  onGoRoadmap,
   onGoExams,
   isOpenMobile,
   onCloseMobile,
@@ -119,6 +126,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
     onCloseMobile();
   };
 
+  const handleGoRoadmapAndClose = () => {
+    onGoRoadmap();
+    onCloseMobile();
+  };
+
   const handleGoExamsAndClose = () => {
     onGoExams();
     onCloseMobile();
@@ -157,19 +169,37 @@ export const Sidebar: React.FC<SidebarProps> = ({
         )}
       </div>
 
-      {/* Dashboard & Mock Exams Shortcuts */}
+      {/* Dashboard, Roadmap & Mock Exams Shortcuts */}
       <div className="shrink-0 space-y-1.5 border-b border-[#495156]/60 p-2.5">
         <button
           type="button"
           onClick={handleGoDashboardAndClose}
           className={`flex min-h-[44px] w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
-            activeTopicId === null && !isExamsActive
+            activeTopicId === null && !isExamsActive && !isRoadmapActive
               ? 'border border-[#a7c080]/40 bg-[#2e383c] text-[#a7c080]'
               : 'border border-transparent text-[#d3c6aa] hover:bg-[#272e33]'
           }`}
         >
           <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="truncate">Tổng quan & Lịch thi</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleGoRoadmapAndClose}
+          className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
+            isRoadmapActive
+              ? 'border border-[#dbbc7f]/50 bg-[#2e383c] text-[#dbbc7f]'
+              : 'border border-transparent text-[#d3c6aa] hover:bg-[#272e33]'
+          }`}
+        >
+          <span className="inline-flex min-w-0 items-center gap-2.5">
+            <CalendarRange className="h-4 w-4 shrink-0 text-[#dbbc7f]" aria-hidden="true" />
+            <span className="truncate">Lộ trình ôn thi</span>
+          </span>
+          <span className="shrink-0 rounded-full border border-[#dbbc7f]/40 bg-[#dbbc7f]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#dbbc7f]">
+            {roadmapProgress.completed}/{roadmapProgress.total}
+          </span>
         </button>
 
         <button
@@ -344,12 +374,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
             aria-label="Tổng quan"
             title="Tổng quan & Lịch thi"
             className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors ${
-              activeTopicId === null && !isExamsActive
+              activeTopicId === null && !isExamsActive && !isRoadmapActive
                 ? 'border-[#a7c080]/50 bg-[#2e383c] text-[#a7c080]'
                 : 'border-transparent text-[#9da9a0] hover:bg-[#272e33] hover:text-[#d3c6aa]'
             }`}
           >
             <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onGoRoadmap}
+            aria-label="Lộ trình ôn thi"
+            title={`Lộ trình ôn thi (${roadmapProgress.completed}/${roadmapProgress.total})`}
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors ${
+              isRoadmapActive
+                ? 'border-[#dbbc7f]/50 bg-[#2e383c] text-[#dbbc7f]'
+                : 'border-transparent text-[#9da9a0] hover:bg-[#272e33] hover:text-[#dbbc7f]'
+            }`}
+          >
+            <CalendarRange className="h-4 w-4" aria-hidden="true" />
           </button>
 
           <button

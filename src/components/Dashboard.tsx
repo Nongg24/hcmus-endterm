@@ -4,6 +4,7 @@ import {
   Bookmark,
   BookOpen,
   Calendar,
+  CalendarRange,
   Clock,
   Database,
   FileCheck2,
@@ -36,10 +37,12 @@ interface DashboardProps {
   getSubjectProgress: (subject: Subject) => SubjectProgress;
   mockExamCountBySubject: Record<string, number>;
   totalMockExams: number;
+  roadmapProgress: { completed: number; total: number };
   onSelectTopic: (
     topicId: string,
     opts?: { tab?: TopicTabId; exampleId?: string }
   ) => void;
+  onGoRoadmap: () => void;
   onGoExams: (subjectCode?: string) => void;
   onOpenBackup: () => void;
   onOpenSearch: () => void;
@@ -108,7 +111,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
   getSubjectProgress,
   mockExamCountBySubject,
   totalMockExams,
+  roadmapProgress,
   onSelectTopic,
+  onGoRoadmap,
   onGoExams,
   onOpenBackup,
   onOpenSearch,
@@ -254,6 +259,18 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <span>Ôn môn gần nhất ({nextUpcoming.subject.code})</span>
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={onGoRoadmap}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#dbbc7f]/55 bg-[#dbbc7f]/15 px-3.5 py-2 text-sm font-semibold text-[#dbbc7f] transition-colors hover:bg-[#dbbc7f]/25"
+            >
+              <CalendarRange className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Lộ trình ôn theo ngày</span>
+              <span className="rounded-full bg-[#1e2326]/80 px-2 py-0.5 font-mono text-[11px] font-bold text-[#dbbc7f]">
+                {roadmapProgress.completed}/{roadmapProgress.total}
+              </span>
+            </button>
 
             <button
               type="button"

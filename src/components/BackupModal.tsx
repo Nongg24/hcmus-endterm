@@ -22,6 +22,8 @@ interface BackupModalProps {
     totalTopics: number;
     bookmarksCount: number;
     notesCount: number;
+    roadmapCompleted: number;
+    roadmapTotal: number;
   };
 }
 
@@ -207,12 +209,18 @@ export const BackupModal: React.FC<BackupModalProps> = ({
         {/* Scrollable Content */}
         <div className="flex-1 space-y-5 overflow-y-auto p-4 sm:p-5">
           {/* Stats Summary */}
-          <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#495156] bg-[#1e2326]/75 p-3 text-center">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 rounded-xl border border-[#495156] bg-[#1e2326]/75 p-3 text-center">
             <div>
               <div className="font-mono text-base sm:text-lg font-bold text-[#a7c080]">
                 {stats.masteredTopics}/{stats.totalTopics}
               </div>
               <div className="text-[11px] sm:text-xs text-[#9da9a0]">Chủ đề vững</div>
+            </div>
+            <div>
+              <div className="font-mono text-base sm:text-lg font-bold text-[#83c092]">
+                {stats.roadmapCompleted}/{stats.roadmapTotal}
+              </div>
+              <div className="text-[11px] sm:text-xs text-[#9da9a0]">Lộ trình ôn</div>
             </div>
             <div>
               <div className="font-mono text-base sm:text-lg font-bold text-[#dbbc7f]">
@@ -253,7 +261,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
               1. Xuất sao lưu (Export JSON)
             </h3>
             <p className="text-sm text-[#9da9a0]">
-              Toàn bộ trạng thái nắm vững, checklist, câu hay sai, flashcard và ghi chú cá nhân được lưu trực tiếp trong trình duyệt. Hãy xuất tệp định kỳ để chuyển giữa máy tính và điện thoại.
+              Toàn bộ trạng thái nắm vững, lộ trình ôn theo ngày, checklist, câu hay sai, flashcard, lịch sử đề thi thử và ghi chú cá nhân được lưu trực tiếp trong trình duyệt. Hãy xuất tệp định kỳ để chuyển giữa máy tính và điện thoại.
             </p>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 pt-1">
               <button
@@ -342,7 +350,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
                   3. Đặt lại tiến độ
                 </h3>
                 <p className="mt-1 text-xs sm:text-sm text-[#d3c6aa]/90">
-                  Xóa toàn bộ tiến độ, checklist, bookmark và ghi chú trên trình duyệt này.
+                  Xóa toàn bộ tiến độ, lộ trình ôn tập, checklist, bookmark và ghi chú trên trình duyệt này.
                 </p>
               </div>
               {!confirmReset && (

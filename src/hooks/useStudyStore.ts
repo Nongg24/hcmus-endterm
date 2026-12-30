@@ -188,6 +188,50 @@ export function useStudyStore() {
     [store.mockExamAttempts]
   );
 
+  const toggleRoadmapTask = useCallback(
+    (taskId: string) => {
+      commit((prev) => {
+        const nextChecks = { ...prev.roadmapChecks };
+        if (nextChecks[taskId]) {
+          delete nextChecks[taskId];
+        } else {
+          nextChecks[taskId] = true;
+        }
+        return {
+          ...prev,
+          roadmapChecks: nextChecks,
+        };
+      });
+    },
+    [commit]
+  );
+
+  const setRoadmapTasks = useCallback(
+    (taskIds: string[], checked: boolean) => {
+      if (taskIds.length === 0) {
+        return;
+      }
+      commit((prev) => {
+        const nextChecks = { ...prev.roadmapChecks };
+        for (const taskId of taskIds) {
+          if (taskId.length === 0) {
+            continue;
+          }
+          if (checked) {
+            nextChecks[taskId] = true;
+          } else {
+            delete nextChecks[taskId];
+          }
+        }
+        return {
+          ...prev,
+          roadmapChecks: nextChecks,
+        };
+      });
+    },
+    [commit]
+  );
+
   const importJson = useCallback((rawText: string): ParseStudyStoreResult => {
     const parsed = parseImportedStudyStore(rawText);
     if (!parsed.ok) {
@@ -289,6 +333,8 @@ export function useStudyStore() {
     updateMockExamAttempt,
     deleteMockExamAttempt,
     getExamAttempts,
+    toggleRoadmapTask,
+    setRoadmapTasks,
     importJson,
     exportJson,
     resetAll,
