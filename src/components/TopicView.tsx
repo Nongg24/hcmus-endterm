@@ -314,6 +314,16 @@ const FlashcardDeck: React.FC<{
   );
 };
 
+const TOPIC_MCQ_INSTANT_STORAGE_KEY = 'hcmus_endterm_topic_mcq_instant';
+
+function loadTopicMcqInstantPreference(): boolean {
+  try {
+    return window.localStorage.getItem(TOPIC_MCQ_INSTANT_STORAGE_KEY) !== '0';
+  } catch {
+    return true;
+  }
+}
+
 export const TopicView: React.FC<TopicViewProps> = ({
   subject,
   chapter,
@@ -338,12 +348,17 @@ export const TopicView: React.FC<TopicViewProps> = ({
   const [expandedSolutions, setExpandedSolutions] = useState<Record<string, boolean>>({});
   // Interactive MCQ selections per worked example (session-local, resets on topic switch)
   const [selectedMcq, setSelectedMcq] = useState<Record<string, string>>({});
+  const [checkedMcq, setCheckedMcq] = useState<Record<string, boolean>>({});
+  const [instantMcqFeedback, setInstantMcqFeedback] = useState<boolean>(() =>
+    loadTopicMcqInstantPreference()
+  );
 
   // Reset tab, collapse all solutions, and clear MCQ picks when switching topics
   useEffect(() => {
     setActiveTab(initialTab);
     setExpandedSolutions({});
     setSelectedMcq({});
+    setCheckedMcq({});
   }, [topic.id, initialTab]);
 
   // If jumped to a specific bookmarked example, open examples tab & scroll gently to card
@@ -398,27 +413,58 @@ export const TopicView: React.FC<TopicViewProps> = ({
     let total = 0;
     let answered = 0;
     let correct = 0;
+    let pickedCount = 0;
     for (const ex of topic.workedExamples) {
       if (ex.mcqOptions && ex.mcqOptions.length > 0) {
         total += 1;
         const picked = selectedMcq[ex.id];
         if (picked !== undefined) {
-          answered += 1;
-          const match = ex.mcqOptions.find((o) => o.label === picked);
-          if (match?.isCorrect) {
-            correct += 1;
+          pickedCount += 1;
+          const isRevealed =
+            Boolean(checkedMcq[ex.id]) || Boolean(expandedSolutions[ex.id]);
+          if (isRevealed) {
+            answered += 1;
+            const match = ex.mcqOptions.find((o) => o.label === picked);
+            if (match?.isCorrect) {
+              correct += 1;
+            }
           }
         }
       }
     }
-    return { total, answered, correct };
-  }, [topic.workedExamples, selectedMcq]);
+    return { total, answered, correct, pickedCount };
+  }, [topic.workedExamples, selectedMcq, checkedMcq, expandedSolutions]);
+
+  const handleToggleTopicInstantMcq = () => {
+    setInstantMcqFeedback((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(
+          TOPIC_MCQ_INSTANT_STORAGE_KEY,
+          next ? '1' : '0'
+        );
+      } catch {
+        // Ignore storage restrictions
+      }
+      return next;
+    });
+  };
 
   const handleSelectMcqOption = (exampleId: string, label: string) => {
-    setSelectedMcq((prev) => {
-      if (prev[exampleId] !== undefined) return prev;
-      return { ...prev, [exampleId]: label };
-    });
+    const alreadyRevealed =
+      selectedMcq[exampleId] !== undefined &&
+      (Boolean(checkedMcq[exampleId]) || Boolean(expandedSolutions[exampleId]));
+    if (alreadyRevealed) return;
+
+    setSelectedMcq((prev) => ({ ...prev, [exampleId]: label }));
+    if (instantMcqFeedback) {
+      setCheckedMcq((prev) => ({ ...prev, [exampleId]: true }));
+    }
+  };
+
+  const handleCheckMcqOption = (exampleId: string) => {
+    if (selectedMcq[exampleId] === undefined) return;
+    setCheckedMcq((prev) => ({ ...prev, [exampleId]: true }));
   };
 
   const handleResetMcqOption = (exampleId: string) => {
@@ -427,13 +473,27 @@ export const TopicView: React.FC<TopicViewProps> = ({
       delete next[exampleId];
       return next;
     });
+    setCheckedMcq((prev) => {
+      const next = { ...prev };
+      delete next[exampleId];
+      return next;
+    });
+  };
+
+  const handleResetAllMcq = () => {
+    setSelectedMcq({});
+    setCheckedMcq({});
   };
 
   const toggleSolution = (exampleId: string) => {
+    const willOpen = !expandedSolutions[exampleId];
     setExpandedSolutions((prev) => ({
       ...prev,
       [exampleId]: !prev[exampleId],
     }));
+    if (willOpen && selectedMcq[exampleId] !== undefined) {
+      setCheckedMcq((prev) => ({ ...prev, [exampleId]: true }));
+    }
   };
 
   const tabs: {
@@ -781,10 +841,10 @@ export const TopicView: React.FC<TopicViewProps> = ({
                     Trắc nghiệm: {mcqSessionStats.correct}/{mcqSessionStats.answered} đúng ({mcqSessionStats.total} câu)
                   </span>
                 </span>
-                {mcqSessionStats.answered > 0 && (
+                {mcqSessionStats.pickedCount > 0 && (
                   <button
                     type="button"
-                    onClick={() => setSelectedMcq({})}
+                    onClick={handleResetAllMcq}
                     className="inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1 rounded-lg border border-[#495156] bg-[#272e33] px-2.5 py-1 font-mono text-xs text-[#9da9a0] transition-colors hover:border-[#83c092]/60 hover:text-[#d3c6aa]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -795,6 +855,69 @@ export const TopicView: React.FC<TopicViewProps> = ({
             )}
           </div>
 
+          {mcqSessionStats.total > 0 && (
+            <div
+              className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-colors ${
+                instantMcqFeedback
+                  ? 'border-[#83c092]/50 bg-[#83c092]/10'
+                  : 'border-[#4f5b58] bg-[#2e383c]/85'
+              }`}
+            >
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Eye
+                    className={`h-4 w-4 shrink-0 ${
+                      instantMcqFeedback ? 'text-[#83c092]' : 'text-[#9da9a0]'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span
+                    id="topic-mcq-instant-label"
+                    className="text-sm font-semibold text-[#e5dcc5]"
+                  >
+                    Xem đáp án ngay sau khi chọn
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-[#9da9a0] break-words [overflow-wrap:anywhere]">
+                  {instantMcqFeedback
+                    ? 'Đang bật — bấm phương án để xem ngay đúng/sai và mở lời giải nhanh.'
+                    : 'Đang tắt — chọn nháp chưa lộ đáp án; bấm «Kiểm tra đáp án» khi sẵn sàng đối chiếu.'}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                role="switch"
+                aria-checked={instantMcqFeedback}
+                aria-labelledby="topic-mcq-instant-label"
+                onClick={handleToggleTopicInstantMcq}
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                  instantMcqFeedback
+                    ? 'border-[#83c092]/65 bg-[#83c092]/20 text-[#83c092]'
+                    : 'border-[#495156] bg-[#272e33] text-[#9da9a0] hover:border-[#83c092]/50 hover:text-[#d3c6aa]'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors ${
+                    instantMcqFeedback
+                      ? 'border-[#a7c080] bg-[#a7c080]/30'
+                      : 'border-[#4f5b58] bg-[#1e2326]'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-3.5 w-3.5 rounded-full transition-transform ${
+                      instantMcqFeedback
+                        ? 'translate-x-4 bg-[#a7c080]'
+                        : 'translate-x-0.5 bg-[#859289]'
+                    }`}
+                  />
+                </span>
+                <span>{instantMcqFeedback ? 'Đang bật' : 'Đang tắt'}</span>
+              </button>
+            </div>
+          )}
+
           {topic.workedExamples.map((example, exIdx) => {
             const isExpanded = !!expandedSolutions[example.id];
             const isBookmarked = bookmarkSet.has(example.id);
@@ -804,6 +927,8 @@ export const TopicView: React.FC<TopicViewProps> = ({
             const hasMcq = Boolean(example.mcqOptions && example.mcqOptions.length > 0);
             const pickedLabel = selectedMcq[example.id];
             const hasPicked = pickedLabel !== undefined;
+            const isMcqRevealed =
+              hasPicked && (Boolean(checkedMcq[example.id]) || isExpanded);
             const pickedOption = hasMcq && hasPicked
               ? example.mcqOptions!.find((o) => o.label === pickedLabel)
               : undefined;
@@ -905,7 +1030,7 @@ export const TopicView: React.FC<TopicViewProps> = ({
                           let badgeStyle =
                             'border-[#4f5b58] bg-[#1e2326] text-[#9da9a0]';
 
-                          if (hasPicked) {
+                          if (isMcqRevealed) {
                             if (isPicked && opt.isCorrect) {
                               buttonStyle =
                                 'border-[#a7c080] bg-[#a7c080]/20 text-[#e5dcc5] cursor-default';
@@ -927,6 +1052,11 @@ export const TopicView: React.FC<TopicViewProps> = ({
                               badgeStyle =
                                 'border-[#495156] bg-[#1e2326]/70 text-[#859289]';
                             }
+                          } else if (isPicked) {
+                            buttonStyle =
+                              'border-[#83c092] bg-[#83c092]/20 text-[#e5dcc5] cursor-pointer';
+                            badgeStyle =
+                              'border-[#83c092] bg-[#83c092] text-[#1e2326]';
                           }
 
                           return (
@@ -947,13 +1077,13 @@ export const TopicView: React.FC<TopicViewProps> = ({
                               <div className="min-w-0 flex-1 pt-0.5 text-[14px] sm:text-[15px] leading-relaxed break-words [overflow-wrap:anywhere]">
                                 <MathText text={opt.text} inline />
                               </div>
-                              {hasPicked && opt.isCorrect && (
+                              {isMcqRevealed && opt.isCorrect && (
                                 <CheckCircle2
                                   className="mt-1 h-5 w-5 shrink-0 text-[#a7c080]"
                                   aria-label="Đáp án đúng"
                                 />
                               )}
-                              {hasPicked && isPicked && !opt.isCorrect && (
+                              {isMcqRevealed && isPicked && !opt.isCorrect && (
                                 <XCircle
                                   className="mt-1 h-5 w-5 shrink-0 text-[#e67e80]"
                                   aria-label="Đáp án bạn chọn chưa đúng"
@@ -964,7 +1094,40 @@ export const TopicView: React.FC<TopicViewProps> = ({
                         })}
                       </div>
 
-                      {hasPicked && (
+                      {hasPicked && !isMcqRevealed && (
+                        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#83c092]/45 bg-[#83c092]/10 px-3.5 py-2.5 text-xs sm:text-sm text-[#d3c6aa]">
+                          <span className="min-w-0 flex-1 leading-relaxed">
+                            Đã chọn phương án{' '}
+                            <strong className="font-mono text-[#83c092]">
+                              {pickedLabel}
+                            </strong>
+                            . Bấm kiểm tra khi bạn sẵn sàng đối chiếu đáp án.
+                          </span>
+                          <div className="flex flex-wrap items-center gap-2 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleCheckMcqOption(example.id)}
+                              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-lg border border-[#a7c080]/65 bg-[#a7c080]/20 px-3 py-1.5 font-mono text-xs font-semibold text-[#a7c080] transition-colors hover:bg-[#a7c080]/30"
+                            >
+                              <CheckCircle2
+                                className="h-3.5 w-3.5 shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span>Kiểm tra đáp án</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleResetMcqOption(example.id)}
+                              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-lg border border-[#495156] bg-[#272e33] px-3 py-1.5 font-mono text-xs font-medium text-[#d3c6aa] transition-colors hover:border-[#83c092]/60 hover:bg-[#374145]"
+                            >
+                              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Chọn lại</span>
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {isMcqRevealed && (
                         <div
                           role="status"
                           className={`flex flex-wrap items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm ${
@@ -978,14 +1141,39 @@ export const TopicView: React.FC<TopicViewProps> = ({
                               ? `Chính xác! Đáp án đúng là ${correctOption?.label ?? pickedLabel}.`
                               : `Chưa chính xác (bạn chọn ${pickedLabel}). Đáp án đúng là ${correctOption?.label ?? '?'}. Mở lời giải bên dưới để xem cách loại trừ.`}
                           </span>
-                          <button
-                            type="button"
-                            onClick={() => handleResetMcqOption(example.id)}
-                            className="inline-flex min-h-[44px] sm:min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border border-[#495156] bg-[#272e33] px-3 py-1.5 font-mono text-xs font-medium text-[#d3c6aa] transition-colors hover:border-[#83c092]/60 hover:bg-[#374145]"
-                          >
-                            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Chọn lại</span>
-                          </button>
+                          <div className="flex flex-wrap items-center gap-2 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => toggleSolution(example.id)}
+                              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-lg border border-[#83c092]/55 bg-[#272e33] px-3 py-1.5 font-mono text-xs font-semibold text-[#83c092] transition-colors hover:bg-[#374145]"
+                            >
+                              {isExpanded ? (
+                                <>
+                                  <EyeOff
+                                    className="h-3.5 w-3.5 shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                  <span>Ẩn lời giải</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Eye
+                                    className="h-3.5 w-3.5 shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                  <span>Xem lời giải chi tiết</span>
+                                </>
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleResetMcqOption(example.id)}
+                              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-lg border border-[#495156] bg-[#272e33] px-3 py-1.5 font-mono text-xs font-medium text-[#d3c6aa] transition-colors hover:border-[#83c092]/60 hover:bg-[#374145]"
+                            >
+                              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Chọn lại</span>
+                            </button>
+                          </div>
                         </div>
                       )}
                     </div>

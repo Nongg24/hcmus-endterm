@@ -11,6 +11,7 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  Eye,
   FileText,
   Flag,
   Grid2X2,
@@ -97,6 +98,16 @@ function formatTimerMmSs(totalSeconds: number): string {
   const mins = Math.floor(safe / 60);
   const secs = safe % 60;
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+const INSTANT_FEEDBACK_STORAGE_KEY = 'hcmus_endterm_mcq_instant_feedback';
+
+function loadInstantFeedbackPreference(): boolean {
+  try {
+    return window.localStorage.getItem(INSTANT_FEEDBACK_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
 }
 
 function isAutoQuestionCorrect(
@@ -216,6 +227,12 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
   );
   const [isMobilePaletteOpen, setIsMobilePaletteOpen] = useState(false);
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
+  const [instantFeedback, setInstantFeedback] = useState<boolean>(() =>
+    loadInstantFeedbackPreference()
+  );
+  const [revealedQuestions, setRevealedQuestions] = useState<
+    Record<string, boolean>
+  >({});
   const [expandedSolutions, setExpandedSolutions] = useState<
     Record<string, boolean>
   >(() => {
@@ -239,6 +256,15 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
   const checkedRubricsRef = useRef<Record<string, string[]>>(
     initialAttempt?.checkedRubrics ?? {}
   );
+  const revealedQuestionsRef = useRef<Record<string, boolean>>({});
+
+  const hasMcqQuestions = useMemo(
+    () =>
+      exam.questions.some(
+        (q) => q.kind === 'mcq_single' || q.kind === 'mcq_multi'
+      ),
+    [exam.questions]
+  );
 
   // Sync state when switching exam or opening a specific saved attempt
   useEffect(() => {
@@ -258,6 +284,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
       shortAnswersRef.current = nextShortAnswers;
       writtenScoresRef.current = nextWrittenScores;
       checkedRubricsRef.current = nextCheckedRubrics;
+      revealedQuestionsRef.current = {};
       setMode('review');
       setActiveAttempt(initialAttempt);
       setRemainingSeconds(
@@ -271,6 +298,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
       setWrittenScores(nextWrittenScores);
       setCheckedRubrics(nextCheckedRubrics);
       setFlagged({});
+      setRevealedQuestions({});
       setShowInstructions(false);
       setIsSubmitModalOpen(false);
       const allOpen: Record<string, boolean> = {};
@@ -282,6 +310,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
       shortAnswersRef.current = {};
       writtenScoresRef.current = {};
       checkedRubricsRef.current = {};
+      revealedQuestionsRef.current = {};
       setMode('taking');
       setActiveAttempt(null);
       setRemainingSeconds(totalDurationSec);
@@ -293,6 +322,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
       setWrittenScores({});
       setCheckedRubrics({});
       setFlagged({});
+      setRevealedQuestions({});
       setShowInstructions(true);
       setIsSubmitModalOpen(false);
       setExpandedSolutions({});
@@ -350,17 +380,28 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
   const progressSummary = useMemo(() => {
     let answered = 0;
     let flaggedCount = 0;
+    let revealedCount = 0;
+    let revealedCorrect = 0;
     for (const q of exam.questions) {
       if (isQuestionAnswered(q)) answered += 1;
       if (flagged[q.id]) flaggedCount += 1;
+      if (q.kind !== 'written' && revealedQuestions[q.id]) {
+        revealedCount += 1;
+        if (isAutoQuestionCorrect(q, answers[q.id] ?? [], shortAnswers[q.id])) {
+          revealedCorrect += 1;
+        }
+      }
     }
     return {
       total: exam.questions.length,
       answered,
       unanswered: exam.questions.length - answered,
       flaggedCount,
+      revealedCount,
+      revealedCorrect,
+      revealedWrong: revealedCount - revealedCorrect,
     };
-  }, [exam.questions, answers, shortAnswers, writtenNotes, flagged]);
+  }, [exam.questions, answers, shortAnswers, writtenNotes, flagged, revealedQuestions]);
 
   const liveScoreSummary = useMemo(
     () => computeScores(exam, answers, shortAnswers, writtenScores),
@@ -389,15 +430,41 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
     }
   };
 
+  const handleToggleInstantFeedback = () => {
+    setInstantFeedback((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(
+          INSTANT_FEEDBACK_STORAGE_KEY,
+          next ? '1' : '0'
+        );
+      } catch {
+        // Ignore storage restrictions
+      }
+      return next;
+    });
+  };
+
+  const revealQuestion = (questionId: string) => {
+    if (mode !== 'taking' || revealedQuestionsRef.current[questionId]) return;
+    const nextRevealed = { ...revealedQuestionsRef.current, [questionId]: true };
+    revealedQuestionsRef.current = nextRevealed;
+    setRevealedQuestions(nextRevealed);
+    setExpandedSolutions((prev) => ({ ...prev, [questionId]: true }));
+  };
+
   const handleSelectSingle = (questionId: string, label: string) => {
-    if (mode !== 'taking') return;
+    if (mode !== 'taking' || revealedQuestionsRef.current[questionId]) return;
     const next = { ...answersRef.current, [questionId]: [label] };
     answersRef.current = next;
     setAnswers(next);
+    if (instantFeedback) {
+      revealQuestion(questionId);
+    }
   };
 
   const handleToggleMulti = (questionId: string, label: string) => {
-    if (mode !== 'taking') return;
+    if (mode !== 'taking' || revealedQuestionsRef.current[questionId]) return;
     const current = answersRef.current[questionId] ?? [];
     const exists = current.includes(label);
     const updatedChoice = exists
@@ -409,7 +476,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
   };
 
   const handleChangeShortAnswer = (questionId: string, value: string) => {
-    if (mode !== 'taking') return;
+    if (mode !== 'taking' || revealedQuestionsRef.current[questionId]) return;
     const next = { ...shortAnswersRef.current, [questionId]: value };
     shortAnswersRef.current = next;
     setShortAnswers(next);
@@ -449,9 +516,11 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
     };
 
     activeAttemptRef.current = newAttempt;
+    revealedQuestionsRef.current = {};
     onRecordAttempt(newAttempt);
     setActiveAttempt(newAttempt);
     setMode('review');
+    setRevealedQuestions({});
     setIsSubmitModalOpen(false);
     setIsPaused(false);
     const allOpen: Record<string, boolean> = {};
@@ -466,6 +535,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
     shortAnswersRef.current = {};
     writtenScoresRef.current = {};
     checkedRubricsRef.current = {};
+    revealedQuestionsRef.current = {};
     setMode('taking');
     setActiveAttempt(null);
     setRemainingSeconds(totalDurationSec);
@@ -477,6 +547,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
     setWrittenScores({});
     setCheckedRubrics({});
     setFlagged({});
+    setRevealedQuestions({});
     setExpandedSolutions({});
     setIsSubmitModalOpen(false);
     onStartFreshAttempt?.();
@@ -560,7 +631,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
         {mode === 'taking' ? (
           <>
             <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#83c092]" />
+              <span className="h-2.5 w-2.5 rounded-sm border border-[#83c092]/60 bg-[#83c092]/20" />
               Đã làm ({progressSummary.answered})
             </span>
             <span className="inline-flex items-center gap-1">
@@ -571,6 +642,18 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
               <span className="h-2.5 w-2.5 rounded-sm bg-[#dbbc7f]" />
               Gắn cờ ({progressSummary.flaggedCount})
             </span>
+            {progressSummary.revealedCount > 0 && (
+              <>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#a7c080]" />
+                  Đúng ({progressSummary.revealedCorrect})
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#e67e80]" />
+                  Sai ({progressSummary.revealedWrong})
+                </span>
+              </>
+            )}
           </>
         ) : (
           <>
@@ -604,12 +687,22 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
             'border-[#495156] bg-[#272e33] text-[#9da9a0] hover:border-[#83c092]/60 hover:text-[#e5dcc5]';
 
           if (mode === 'taking') {
-            if (isFlagged) {
+            if (q.kind !== 'written' && revealedQuestions[q.id]) {
+              if (
+                isAutoQuestionCorrect(q, answers[q.id] ?? [], shortAnswers[q.id])
+              ) {
+                cls =
+                  'border-[#a7c080] bg-[#a7c080] text-[#1e2326] font-bold';
+              } else {
+                cls =
+                  'border-[#e67e80] bg-[#e67e80] text-[#1e2326] font-bold';
+              }
+            } else if (isFlagged) {
               cls =
                 'border-[#dbbc7f] bg-[#dbbc7f]/20 text-[#dbbc7f] font-semibold';
             } else if (answered) {
               cls =
-                'border-[#83c092]/60 bg-[#83c092]/20 text-[#a7c080] font-semibold';
+                'border-[#83c092]/60 bg-[#83c092]/20 text-[#83c092] font-semibold';
             }
           } else {
             if (q.kind === 'written') {
@@ -639,7 +732,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
               {q.number}
               {mode === 'taking' && isFlagged && (
                 <span
-                  className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-[#dbbc7f]"
+                  className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-[#dbbc7f] ring-1 ring-[#1e2326]"
                   aria-hidden="true"
                 />
               )}
@@ -918,6 +1011,71 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
             </section>
           )}
 
+          {/* Instant Feedback Mode Toggle Banner (MCQ exams only, taking mode) */}
+          {mode === 'taking' && hasMcqQuestions && (
+            <section
+              aria-label="Tùy chọn xem đáp án ngay"
+              className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-colors ${
+                instantFeedback
+                  ? 'border-[#83c092]/55 bg-[#83c092]/10'
+                  : 'border-[#4f5b58] bg-[#2e383c]/85'
+              }`}
+            >
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Eye
+                    className={`h-4 w-4 shrink-0 ${
+                      instantFeedback ? 'text-[#83c092]' : 'text-[#9da9a0]'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span
+                    id="mock-instant-feedback-label"
+                    className="text-sm font-semibold text-[#e5dcc5]"
+                  >
+                    Xem đáp án ngay sau khi chọn
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-[#9da9a0] break-words [overflow-wrap:anywhere]">
+                  {instantFeedback
+                    ? 'Câu 1 chọn hiện đáp án & lời giải ngay khi bấm; câu nhiều chọn bấm «Kiểm tra đáp án» sau khi chọn đủ ý.'
+                    : 'Chế độ phòng thi thật — ẩn đáp án cho đến khi nộp bài.'}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                role="switch"
+                aria-checked={instantFeedback}
+                aria-labelledby="mock-instant-feedback-label"
+                onClick={handleToggleInstantFeedback}
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                  instantFeedback
+                    ? 'border-[#83c092]/65 bg-[#83c092]/20 text-[#83c092]'
+                    : 'border-[#495156] bg-[#272e33] text-[#9da9a0] hover:border-[#83c092]/50 hover:text-[#d3c6aa]'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors ${
+                    instantFeedback
+                      ? 'border-[#a7c080] bg-[#a7c080]/30'
+                      : 'border-[#4f5b58] bg-[#1e2326]'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-3.5 w-3.5 rounded-full transition-transform ${
+                      instantFeedback
+                        ? 'translate-x-4 bg-[#a7c080]'
+                        : 'translate-x-0.5 bg-[#859289]'
+                    }`}
+                  />
+                </span>
+                <span>{instantFeedback ? 'Đang bật' : 'Đang tắt'}</span>
+              </button>
+            </section>
+          )}
+
           {/* Exam Instructions Collapsible Card */}
           {exam.instructions.length > 0 && (
             <section className="rounded-xl border border-[#495156] bg-[#2e383c]/80 overflow-hidden">
@@ -964,10 +1122,15 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
               const showSectionHeading = q.section && q.section !== prevSection;
               const pickedLabels = answers[q.id] ?? [];
               const isFlagged = !!flagged[q.id];
+              const isRevealed =
+                mode === 'review' ||
+                (mode === 'taking' &&
+                  q.kind !== 'written' &&
+                  !!revealedQuestions[q.id]);
               const isSolutionOpen = !!expandedSolutions[q.id];
               const kindMeta = KIND_BADGE[q.kind];
               const isAutoRight =
-                mode === 'review' &&
+                isRevealed &&
                 q.kind !== 'written' &&
                 isAutoQuestionCorrect(q, pickedLabels, shortAnswers[q.id]);
               const qWrittenScore = writtenScores[q.id] ?? 0;
@@ -987,7 +1150,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                   <article
                     id={`q-${q.number}`}
                     className={`scroll-mt-32 min-w-0 max-w-full overflow-hidden rounded-2xl border bg-[#2e383c] ${
-                      mode === 'review'
+                      isRevealed
                         ? q.kind === 'written'
                           ? 'border-[#7fbbb3]/55'
                           : isAutoRight
@@ -1020,22 +1183,37 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                       </div>
 
                       {mode === 'taking' ? (
-                        <button
-                          type="button"
-                          onClick={() => handleToggleFlag(q.id)}
-                          aria-pressed={isFlagged}
-                          className={`inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-xs font-medium transition-colors ${
-                            isFlagged
-                              ? 'border-[#dbbc7f] bg-[#dbbc7f]/20 text-[#dbbc7f]'
-                              : 'border-[#495156] bg-[#2e383c] text-[#9da9a0] hover:border-[#dbbc7f]/60 hover:text-[#dbbc7f]'
-                          }`}
-                        >
-                          <Flag
-                            className={`h-3.5 w-3.5 ${isFlagged ? 'fill-current' : ''}`}
-                            aria-hidden="true"
-                          />
-                          <span>{isFlagged ? 'Đã gắn cờ' : 'Xem lại'}</span>
-                        </button>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {isRevealed && q.kind !== 'written' && (
+                            <span
+                              className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border px-2.5 py-1 font-mono text-xs font-bold ${
+                                isAutoRight
+                                  ? 'border-[#a7c080]/60 bg-[#a7c080]/20 text-[#a7c080]'
+                                  : 'border-[#e67e80]/60 bg-[#e67e80]/20 text-[#e67e80]'
+                              }`}
+                            >
+                              {isAutoRight
+                                ? `+${q.points}đ · Đúng`
+                                : `0 / ${q.points}đ · Sai`}
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => handleToggleFlag(q.id)}
+                            aria-pressed={isFlagged}
+                            className={`inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-xs font-medium transition-colors ${
+                              isFlagged
+                                ? 'border-[#dbbc7f] bg-[#dbbc7f]/20 text-[#dbbc7f]'
+                                : 'border-[#495156] bg-[#2e383c] text-[#9da9a0] hover:border-[#dbbc7f]/60 hover:text-[#dbbc7f]'
+                            }`}
+                          >
+                            <Flag
+                              className={`h-3.5 w-3.5 ${isFlagged ? 'fill-current' : ''}`}
+                              aria-hidden="true"
+                            />
+                            <span>{isFlagged ? 'Đã gắn cờ' : 'Xem lại'}</span>
+                          </button>
+                        </div>
                       ) : (
                         <span
                           className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border px-2.5 py-1 font-mono text-xs font-bold ${
@@ -1112,7 +1290,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                         q.options &&
                         q.options.length > 0 && (
                         <div className="min-w-0 max-w-full space-y-2">
-                          {mode === 'taking' && q.kind === 'mcq_multi' && (
+                          {mode === 'taking' && !isRevealed && q.kind === 'mcq_multi' && (
                             <p className="font-mono text-xs text-[#d699b6]">
                               Chọn tất cả phương án đúng (nhấn nhiều lựa chọn)
                             </p>
@@ -1132,7 +1310,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                               let statusPill: { label: string; cls: string } | null =
                                 null;
 
-                              if (mode === 'taking') {
+                              if (!isRevealed) {
                                 if (isPicked) {
                                   cardCls =
                                     'border-[#83c092] bg-[#83c092]/20 text-[#e5dcc5]';
@@ -1188,7 +1366,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                                 <button
                                   key={opt.label}
                                   type="button"
-                                  disabled={mode === 'review'}
+                                  disabled={isRevealed}
                                   onClick={() =>
                                     q.kind === 'mcq_multi'
                                       ? handleToggleMulti(q.id, opt.label)
@@ -1233,35 +1411,96 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                               );
                             })}
                           </div>
+
+                          {/* Instant Feedback Check Answer button (mcq_multi always when ON; mcq_single if pre-selected before turning ON) */}
+                          {mode === 'taking' &&
+                            instantFeedback &&
+                            !isRevealed &&
+                            (q.kind === 'mcq_multi' ||
+                              (q.kind === 'mcq_single' &&
+                                pickedLabels.length > 0)) && (
+                              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                <span className="font-mono text-xs text-[#9da9a0]">
+                                  {q.kind === 'mcq_multi'
+                                    ? pickedLabels.length > 0
+                                      ? `Đã chọn ${pickedLabels.length} phương án (${[...pickedLabels].sort().join(', ')})`
+                                      : 'Chọn ít nhất 1 phương án để kiểm tra đáp án'
+                                    : `Đã chọn phương án ${pickedLabels[0]} — bấm để xem đáp án`}
+                                </span>
+                                <button
+                                  type="button"
+                                  disabled={pickedLabels.length === 0}
+                                  onClick={() => revealQuestion(q.id)}
+                                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#a7c080]/65 bg-[#a7c080]/20 px-4 py-2 font-mono text-xs font-semibold text-[#a7c080] transition-colors hover:bg-[#a7c080]/30 disabled:cursor-not-allowed disabled:border-[#495156] disabled:bg-[#272e33] disabled:text-[#859289] disabled:opacity-70"
+                                >
+                                  <CheckCircle2
+                                    className="h-4 w-4 shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                  <span>Kiểm tra đáp án</span>
+                                </button>
+                              </div>
+                            )}
                         </div>
                       )}
 
-                      {/* Short Answer Input (Taking) or Comparison Box (Review) */}
+                      {/* Short Answer Input (Taking & Unrevealed) or Comparison Box (Revealed / Review) */}
                       {q.kind === 'short_answer' && (
                         <div className="min-w-0 max-w-full space-y-2.5">
-                          {mode === 'taking' ? (
-                            <div className="space-y-1.5">
-                              <label
-                                htmlFor={`short-${q.id}`}
-                                className="flex items-center gap-1.5 font-mono text-xs text-[#83c092]"
-                              >
-                                <PenTool className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                                <span>Nhập đáp số ngắn gọn</span>
-                              </label>
-                              <input
-                                id={`short-${q.id}`}
-                                type="text"
-                                autoComplete="off"
-                                spellCheck={false}
-                                value={shortAnswers[q.id] ?? ''}
-                                onChange={(e) =>
-                                  handleChangeShortAnswer(q.id, e.target.value)
-                                }
-                                placeholder={
-                                  q.answerPlaceholder ?? 'Nhập đáp số ngắn gọn...'
-                                }
-                                className="min-h-[44px] w-full rounded-xl border border-[#495156] bg-[#1e2326] px-3.5 py-2.5 font-mono text-sm text-[#e5dcc5] placeholder:text-[#859289] focus:border-[#83c092] focus:outline-none"
-                              />
+                          {!isRevealed ? (
+                            <div className="space-y-2">
+                              <div className="space-y-1.5">
+                                <label
+                                  htmlFor={`short-${q.id}`}
+                                  className="flex items-center gap-1.5 font-mono text-xs text-[#83c092]"
+                                >
+                                  <PenTool className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                  <span>Nhập đáp số ngắn gọn</span>
+                                </label>
+                                <input
+                                  id={`short-${q.id}`}
+                                  type="text"
+                                  autoComplete="off"
+                                  spellCheck={false}
+                                  value={shortAnswers[q.id] ?? ''}
+                                  onChange={(e) =>
+                                    handleChangeShortAnswer(q.id, e.target.value)
+                                  }
+                                  onKeyDown={(e) => {
+                                    if (
+                                      e.key === 'Enter' &&
+                                      instantFeedback &&
+                                      (shortAnswers[q.id] ?? '').trim().length > 0
+                                    ) {
+                                      e.preventDefault();
+                                      revealQuestion(q.id);
+                                    }
+                                  }}
+                                  placeholder={
+                                    q.answerPlaceholder ?? 'Nhập đáp số ngắn gọn...'
+                                  }
+                                  className="min-h-[44px] w-full rounded-xl border border-[#495156] bg-[#1e2326] px-3.5 py-2.5 font-mono text-sm text-[#e5dcc5] placeholder:text-[#859289] focus:border-[#83c092] focus:outline-none"
+                                />
+                              </div>
+
+                              {mode === 'taking' && instantFeedback && (
+                                <div className="flex flex-wrap items-center justify-end gap-2">
+                                  <button
+                                    type="button"
+                                    disabled={
+                                      (shortAnswers[q.id] ?? '').trim().length === 0
+                                    }
+                                    onClick={() => revealQuestion(q.id)}
+                                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#a7c080]/65 bg-[#a7c080]/20 px-4 py-2 font-mono text-xs font-semibold text-[#a7c080] transition-colors hover:bg-[#a7c080]/30 disabled:cursor-not-allowed disabled:border-[#495156] disabled:bg-[#272e33] disabled:text-[#859289] disabled:opacity-70"
+                                  >
+                                    <CheckCircle2
+                                      className="h-4 w-4 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <span>Kiểm tra đáp án</span>
+                                  </button>
+                                </div>
+                              )}
                             </div>
                           ) : (
                             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -1434,8 +1673,8 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                         </div>
                       )}
 
-                      {/* Review Mode: 2-Step Detailed Solution + Deep Link */}
-                      {mode === 'review' && (
+                      {/* Revealed / Review Mode: 2-Step Detailed Solution + Deep Link */}
+                      {isRevealed && (
                         <div className="min-w-0 max-w-full space-y-3 border-t border-[#495156]/70 pt-3.5">
                           <button
                             type="button"
