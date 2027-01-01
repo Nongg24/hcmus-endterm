@@ -27,8 +27,6 @@ Thumbs.db
 *.sw?
 
 # Local study materials (user-dropped subject folders; keep README tracked)
-materials/*
-!materials/README.md
 
 # Local past exams (user-dropped PDFs/images; keep README and subject .gitkeep tracked)
 past-exams/*/*
