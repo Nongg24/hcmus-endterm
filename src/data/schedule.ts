@@ -74,6 +74,7 @@ export const EXAM_SCHEDULE: Record<string, ExamInfo> = {
     campus: DEFAULT_CAMPUS,
     room: undefined,
     classCode: DEFAULT_CLASS_CODE,
+    examFormat: 'Tự luận (100 phút · Không tài liệu · 3 câu: UML, LT, C++)',
   },
   PHY00002: {
     date: '2027-01-26',

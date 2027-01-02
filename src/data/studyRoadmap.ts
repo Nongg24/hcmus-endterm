@@ -48,7 +48,7 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
     shortLabel: 'GĐ 4 · OOP & VLĐC 2',
     dateRange: '18/01 – 26/01',
     focusSummary:
-      'Trục chính CSC10003 (65–85%): Đa hình, Template, Trace Output trên giấy & 2 đề viết giấy không IDE cho đến 25/01. Trục song song chốt gọn PHY00002 Ch.5–6, hoàn thiện 2 tờ A4 viết tay & bấm giờ đề thật 2024–2026.',
+      'Trục chính CSC10003 (65–85%): chuẩn đề 100 phút không tài liệu 3 câu (4đ UML + 2đ Lý thuyết + 4đ C++), phủ Đa hình, Exception, 5 Mẫu GoF & luyện trọn 5 đề (CQ2021, CQ2022 & 3 đề chuẩn 2026) đến 25/01. Trục song song chốt gọn PHY00002 Ch.5–6, hoàn thiện 2 tờ A4 viết tay & bấm giờ đề thật 2024–2026.',
     accent: 'orange',
   },
 ];
@@ -293,10 +293,14 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
         id: 'rm-2027-01-06-s1',
         track: 'parallel',
         subjectCode: 'CSC10003',
-        title: 'OOP (P1): Class/Object, Đóng gói, const/static & Con trỏ this',
+        title: 'OOP (P1): Class/Object, Đóng gói, Vòng đời Đối tượng & const/static',
         detail:
-          'Khởi động sớm nền tảng C++ OOP: phạm vi truy cập private/protected/public, hàm/biến thành viên const và static, vai trò con trỏ this (môn chưa nạp slide gốc, ôn theo vở/slide lớp).',
+          'Khởi động sớm nền tảng C++ OOP: quy tắc Hộp đen, phạm vi truy cập private/protected/public, Member Initializer List, Constructor/Destructor và chuẩn viết mã.',
         weightHint: '25%',
+        links: [
+          { label: 'OOP Ch.1 · Đóng gói & Hộp đen', kind: 'topic', targetId: 'CSC10003-c1-t1' },
+          { label: 'OOP Ch.1 · Vòng đời Đối tượng', kind: 'topic', targetId: 'CSC10003-c1-t2' },
+        ],
       },
     ],
   },
@@ -486,7 +490,7 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
         subjectCode: 'CSC10008',
         title: 'Sáng: Bấm giờ 90p Đề chuẩn #02 (Tính toán) & Chữa kỹ',
         detail:
-          'Luyện chuyên sâu tốc độ bấm máy Subnet/VLSM, Phân mảnh IPv4, UDP Checksum, TCP EWMA, CRC, Hamming, CSMA/CD & CDMA.',
+          'Luyện chuyên sâu tốc độ bấm máy Subnet/VLSM, Phân mảnh IPv4, UDP Checksum, TCP EWMA, CRC, Mã Hamming & rút gọn IPv6 RFC 5952.',
         weightHint: '40%',
         links: [
           { label: 'Đề chuẩn MMT #02', kind: 'exam', targetId: 'mock-CSC10008-exam-2' },
@@ -603,6 +607,11 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
         detail:
           'Nắm Rule of Three (Copy Constructor, Copy Assignment, Destructor), tránh lỗi double-free khi quản lý con trỏ động và cú pháp operator overloading.',
         weightHint: '30%',
+        links: [
+          { label: 'OOP Ch.2 · Nạp chồng Toán tử', kind: 'topic', targetId: 'CSC10003-c2-t1' },
+          { label: 'OOP Ch.2 · Nhập/Xuất Dòng', kind: 'topic', targetId: 'CSC10003-c2-t2' },
+          { label: 'OOP Ch.2 · Big Three & Deep Copy', kind: 'topic', targetId: 'CSC10003-c2-t3' },
+        ],
       },
     ],
   },
@@ -687,6 +696,10 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
         detail:
           'Nắm bảng quyền kế thừa public/protected/private, thứ tự gọi Constructor (cha → con) và Destructor (con → cha), và cách giải bài toán kim cương bằng virtual inheritance.',
         weightHint: '30%',
+        links: [
+          { label: 'OOP Ch.4 · Kế thừa & Diamond', kind: 'topic', targetId: 'CSC10003-c4-t1' },
+          { label: 'OOP Ch.4 · Vòng đời Kế thừa', kind: 'topic', targetId: 'CSC10003-c4-t2' },
+        ],
       },
     ],
   },
@@ -751,7 +764,8 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
           'Nắm cơ chế liên kết động (vptr/vtable), hàm thuần ảo (= 0), lớp trừu tượng và lý do bắt buộc khai báo virtual destructor ở lớp cơ sở.',
         weightHint: '65%',
         links: [
-          { label: 'OOP · Đa hình & vtable', kind: 'topic', targetId: 'csc10003-c1-polymorphism-vtable' },
+          { label: 'OOP Ch.5 · Đa hình & vtable', kind: 'topic', targetId: 'CSC10003-c5-t1' },
+          { label: 'OOP Ch.5 · Lớp Trừu tượng', kind: 'topic', targetId: 'CSC10003-c5-t2' },
         ],
       },
     ],
@@ -780,10 +794,16 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
         id: 'rm-2027-01-19-p1',
         track: 'primary',
         subjectCode: 'CSC10003',
-        title: 'Template, Exception cơ bản & Thiết kế 1 hệ thống lớp quản lý đa hình',
+        title: 'Template, Exception/RAII, Sơ đồ lớp UML & 5 Mẫu Thiết kế GoF',
         detail:
-          'Ôn function/class template, try–catch–throw cơ bản và tự vẽ sơ đồ lớp + cài đặt trọn vẹn 1 bài quản lý danh sách đối tượng đa hình (vector con trỏ cha).',
+          'Ôn Function/Class Template, try–throw–catch/RAII, 6 quan hệ UML Class Diagram (Câu 1 = 4đ) và 5 mẫu GoF trọng tâm (Singleton, Composite, Adapter, Factory Method, Prototype).',
         weightHint: '65%',
+        links: [
+          { label: 'OOP Ch.1 · Template', kind: 'topic', targetId: 'CSC10003-c1-t3' },
+          { label: 'OOP Ch.3 · UML Class Diagram', kind: 'topic', targetId: 'CSC10003-c3-t1' },
+          { label: 'OOP Ch.5 · Exception & RAII', kind: 'topic', targetId: 'CSC10003-c5-t3' },
+          { label: 'OOP Ch.6 · 5 Mẫu GoF', kind: 'topic', targetId: 'CSC10003-c6-t1' },
+        ],
       },
     ],
     parallelTasks: [
@@ -817,7 +837,9 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
           'Luyện chạy tay từng dòng code C++ không cần máy biên dịch: phân biệt truyền tham trị (object slicing) vs tham chiếu/con trỏ, thứ tự khởi tạo–hủy và nạp chồng toán tử.',
         weightHint: '65%',
         links: [
-          { label: 'OOP · Đa hình & Trace', kind: 'topic', targetId: 'csc10003-c1-polymorphism-vtable' },
+          { label: 'OOP Ch.4 · Truy vết Output', kind: 'topic', targetId: 'CSC10003-c4-t3' },
+          { label: 'OOP Ch.3 · Thiết kế Câu 1 (4đ)', kind: 'topic', targetId: 'CSC10003-c3-t2' },
+          { label: 'OOP Ch.3 · Thiết kế Kinh điển', kind: 'topic', targetId: 'CSC10003-c3-t3' },
         ],
       },
     ],
@@ -847,10 +869,14 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
         id: 'rm-2027-01-21-p1',
         track: 'primary',
         subjectCode: 'CSC10003',
-        title: 'Bấm giờ 120p làm Đề OOP mẫu #01 (viết giấy không IDE) & Soát bug/memory leak',
+        title: 'Bấm giờ 100p làm Đề thật CQ2021 & Đề chuẩn 2026 #01 (không tài liệu)',
         detail:
-          'Tự bấm giờ viết code trọn vẹn trên giấy (không auto-complete, không compiler), sau đó gõ lại kiểm tra lỗi cú pháp, thiếu virtual destructor hoặc rò rỉ bộ nhớ.',
+          'Làm Đề thật CQ2021 (thang gốc 2đ + 3đ + 5đ) và Đề chuẩn 2026 #01 (4đ UML + 2đ Lý thuyết + 4đ C++ viết giấy không IDE), tự chấm rubric và rà lỗi cú pháp, thiếu virtual destructor hoặc rò rỉ bộ nhớ.',
         weightHint: '65%',
+        links: [
+          { label: 'Đề OOP thật CQ2021', kind: 'exam', targetId: 'mock-CSC10003-cq2021' },
+          { label: 'Đề OOP chuẩn 2026 #01', kind: 'exam', targetId: 'mock-CSC10003-2026-1' },
+        ],
       },
     ],
     parallelTasks: [
@@ -879,10 +905,14 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
         id: 'rm-2027-01-22-p1',
         track: 'primary',
         subjectCode: 'CSC10003',
-        title: 'Vá lỗ hổng từ Đề OOP #01 & Luyện lại các mẫu code OOP hay gặp',
+        title: 'Bấm giờ 100p Đề thật CQ2022 & Ôn Strategy/Decorator/SOLID (OCP)',
         detail:
-          'Khắc phục từng lỗi sai gặp ở Đề #01; viết trơn tru các khuôn mẫu nhập/xuất, clone đa hình, tính tổng lương/diện tích và hủy mảng con trỏ an toàn.',
+          'Giải trọn vẹn Đề thật CQ2022 (thang gốc 2đ Lý thuyết + 3đ CTDL/Exception + 5đ Thiết kế UML/C++/Composite), khắc phục lỗ hổng từ hôm qua và ôn cách lập luận khả năng mở rộng chuẩn SOLID/OCP.',
         weightHint: '65%',
+        links: [
+          { label: 'Đề OOP thật CQ2022', kind: 'exam', targetId: 'mock-CSC10003-cq2022' },
+          { label: 'OOP Ch.6 · Strategy & SOLID', kind: 'topic', targetId: 'CSC10003-c6-t2' },
+        ],
       },
     ],
     parallelTasks: [
@@ -911,10 +941,14 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
         id: 'rm-2027-01-23-p1',
         track: 'primary',
         subjectCode: 'CSC10003',
-        title: 'Bấm giờ 120p làm Đề OOP mẫu #02 & Tổng hợp checklist lỗi cú pháp C++',
+        title: 'Bấm giờ 100p làm Đề chuẩn 2026 #02 & Tổng hợp checklist lỗi cú pháp C++',
         detail:
-          'Thi thử đề viết giấy thứ hai trong 120 phút và lập checklist các lỗi cú pháp C++ hay quên (dấu `;` cuối class, `const` method, `override`, giải phóng `delete`).',
+          'Thi thử Đề chuẩn 2026 #02 viết giấy không tài liệu trong 100 phút và lập checklist các lỗi cú pháp C++ hay quên (dấu `;` cuối class, `const` method, `override`, giải phóng `delete`).',
         weightHint: '65%',
+        links: [
+          { label: 'Đề OOP chuẩn 2026 #02', kind: 'exam', targetId: 'mock-CSC10003-2026-2' },
+          { label: 'OOP Ch.6 · Cẩm nang thi 100p', kind: 'topic', targetId: 'CSC10003-c6-t3' },
+        ],
       },
     ],
     parallelTasks: [
@@ -941,12 +975,14 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
         id: 'rm-2027-01-24-p1',
         track: 'primary',
         subjectCode: 'CSC10003',
-        title: 'Tổng ôn các bẫy con trỏ/đa hình & Làm nhẹ 1 bài thiết kế lớp giữ nhịp tay',
+        title: 'Tổng duyệt Đề chuẩn 2026 #03 & Rà bẫy UML / Đa hình / Con trỏ',
         detail:
-          'Ôn lại checklist lỗi C++, các bẫy vtable/object slicing/deep copy và viết nhẹ 1 bài thiết kế lớp để giữ cảm giác viết giấy tự tin trước ngày thi.',
+          'Làm Đề chuẩn 2026 #03 (100 phút không tài liệu), rà lại checklist lỗi C++, các bẫy vtable/object slicing/deep copy và lập luận mở rộng Câu 1 trước ngày thi.',
         weightHint: '85%',
         links: [
-          { label: 'OOP · Đa hình & Virtual Dtor', kind: 'topic', targetId: 'csc10003-c1-polymorphism-vtable' },
+          { label: 'Đề OOP chuẩn 2026 #03', kind: 'exam', targetId: 'mock-CSC10003-2026-3' },
+          { label: 'OOP Ch.6 · Cẩm nang & Bẫy C++', kind: 'topic', targetId: 'CSC10003-c6-t3' },
+          { label: 'Kho 5 đề OOP', kind: 'exams_filter', targetId: 'CSC10003' },
         ],
       },
     ],
@@ -984,8 +1020,11 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
         subjectCode: 'CSC10003',
         title: 'Sáng: Xem nhanh checklist OOP & Sẵn sàng cho ca thi 13:30–15:30',
         detail:
-          'Đọc nhẹ checklist cú pháp C++, ăn trưa đủ chất và di chuyển sớm đến Cơ sở Linh Trung cho ca thi CSC10003 lúc 13:30.',
+          'Đọc nhẹ cẩm nang thi 100 phút và checklist cú pháp C++, ăn trưa đủ chất và di chuyển sớm đến Cơ sở Linh Trung cho ca thi CSC10003 lúc 13:30.',
         weightHint: '45%',
+        links: [
+          { label: 'OOP · Cẩm nang thi 100p', kind: 'topic', targetId: 'CSC10003-c6-t3' },
+        ],
       },
     ],
     parallelTasks: [

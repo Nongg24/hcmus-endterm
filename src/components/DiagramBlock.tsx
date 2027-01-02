@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { AlertCircle, Code, GitBranch, RefreshCw, RotateCw } from 'lucide-react';
+import { MathText } from './MathText';
 
 type MermaidApi = typeof import('mermaid')['default'];
 
@@ -216,8 +217,8 @@ export const DiagramBlock: React.FC<DiagramBlockProps> = ({
             Mermaid
           </span>
           {title && (
-            <span className="truncate text-xs sm:text-sm font-medium text-[#d3c6aa]">
-              {title}
+            <span className="min-w-0 truncate text-xs sm:text-sm font-medium text-[#d3c6aa]">
+              <MathText text={title} inline />
             </span>
           )}
         </div>

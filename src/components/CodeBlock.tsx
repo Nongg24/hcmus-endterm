@@ -8,6 +8,7 @@ import typescript from 'highlight.js/lib/languages/typescript';
 import javascript from 'highlight.js/lib/languages/javascript';
 import plaintext from 'highlight.js/lib/languages/plaintext';
 import { Check, Code2, Copy } from 'lucide-react';
+import { MathText } from './MathText';
 
 hljs.registerLanguage('cpp', cpp);
 hljs.registerLanguage('c', c);
@@ -99,8 +100,8 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
             {normalized.label}
           </span>
           {title && (
-            <span className="truncate font-mono text-xs text-[#9da9a0]">
-              {title}
+            <span className="min-w-0 truncate font-mono text-xs text-[#9da9a0]">
+              <MathText text={title} inline />
             </span>
           )}
         </div>
