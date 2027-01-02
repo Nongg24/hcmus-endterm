@@ -732,6 +732,7 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
           'Viết tay gọn gàng Tờ A4 thứ nhất gồm sơ đồ công thức Từ trường tĩnh (Ch.3) + Cảm ứng điện từ & mạch RL (Ch.4) kèm quy ước dấu và hướng.',
         weightHint: '10%',
         links: [
+          { label: 'VLĐC 2 · Mẫu Tờ A4 #1 (Ch.3–4)', kind: 'topic', targetId: 'PHY00002-a4-sheet1' },
           { label: 'Trọng tâm Ch.3', kind: 'topic', targetId: 'PHY00002-review-t1' },
           { label: 'Trọng tâm Ch.4', kind: 'topic', targetId: 'PHY00002-review-t2' },
         ],
@@ -889,6 +890,7 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
           'Hoàn thiện Tờ A4 thứ hai (Giao thoa, Nhiễu xạ, bảng 7 màu ánh sáng khả kiến, hằng số SI) và kiểm thử thực chiến ngay với Đề Tổng hợp Dự đoán #01.',
         weightHint: '35%',
         links: [
+          { label: 'VLĐC 2 · Mẫu Tờ A4 #2 (Ch.5–6)', kind: 'topic', targetId: 'PHY00002-a4-sheet2' },
           { label: 'Bảng Hằng số & CT Vàng', kind: 'topic', targetId: 'PHY00002-review-t4' },
           { label: 'Đề Tổng hợp VLĐC 2 #01', kind: 'exam', targetId: 'mock-PHY00002-synth-1' },
         ],
@@ -996,6 +998,8 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
           'Kiểm tra độ rõ ràng của 2 tờ A4 viết tay và lướt nhanh bộ flashcards bẫy công thức Ch.3–Ch.6.',
         weightHint: '15%',
         links: [
+          { label: 'VLĐC 2 · Mẫu Tờ A4 #1 (Ch.3–4)', kind: 'topic', targetId: 'PHY00002-a4-sheet1' },
+          { label: 'VLĐC 2 · Mẫu Tờ A4 #2 (Ch.5–6)', kind: 'topic', targetId: 'PHY00002-a4-sheet2' },
           { label: 'Bảng Hằng số & Flashcards Ch.6', kind: 'topic', targetId: 'PHY00002-review-t4' },
         ],
       },
@@ -1037,6 +1041,8 @@ export const STUDY_ROADMAP_DAYS: RoadmapDay[] = [
           String.raw`Tổng duyệt lần cuối bằng Đề thật HK2 2025–2026 Ca 2 chỉ dùng 2 tờ A4 viết tay, rà kỹ đổi đơn vị SI ($\text{cm}, \text{mm}, \mu\text{m}, \text{nm}, \text{mT}, \text{mA}$) và ngủ trước 22:30.`,
         weightHint: '55%',
         links: [
+          { label: 'VLĐC 2 · Mẫu Tờ A4 #1 (Ch.3–4)', kind: 'topic', targetId: 'PHY00002-a4-sheet1' },
+          { label: 'VLĐC 2 · Mẫu Tờ A4 #2 (Ch.5–6)', kind: 'topic', targetId: 'PHY00002-a4-sheet2' },
           { label: 'Đề VLĐC 2 · HK2 25–26 Ca 2', kind: 'exam', targetId: 'mock-PHY00002-2025-2026-hk2-c2' },
           { label: 'Kho 25 đề VLĐC 2', kind: 'exams_filter', targetId: 'PHY00002' },
         ],

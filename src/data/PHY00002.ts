@@ -4,6 +4,7 @@ import { phy00002Chapter3 } from './phy00002/chapter3';
 import { phy00002Chapter4 } from './phy00002/chapter4';
 import { phy00002Chapter56 } from './phy00002/chapter5_6';
 import { phy00002PracticeChapters } from './phy00002/practice';
+import { phy00002CheatsheetChapters } from './phy00002/cheatsheetA4';
 
 export const PHY00002: Subject = {
   code: 'PHY00002',
@@ -18,5 +19,6 @@ export const PHY00002: Subject = {
     ...phy00002Chapter4,
     ...phy00002Chapter56,
     ...phy00002PracticeChapters,
+    ...phy00002CheatsheetChapters,
   ],
 };
