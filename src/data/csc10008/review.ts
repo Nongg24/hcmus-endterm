@@ -9,12 +9,13 @@ export const csc10008ReviewChapters: Chapter[] = [
       {
         id: 'CSC10008-review-t1',
         title:
-          'Ôn thi Cấp tốc 15 phút, Phạm vi Đề thi & Bảng tra cứu Toàn môn',
+          'Ôn thi Cấp tốc 15 phút, Ma trận Phạm vi KTHP 80 câu & Bảng tra cứu Toàn môn',
         summary:
-          'Tổng hợp 100% kiến thức cốt lõi từ MMT_OnThi_15Phut.pdf, Tong_hop_ly_thuyet_on_thi_Mang_may_tinh_CSC10008.pdf và định hướng đề thi Ques.pdf: cấu trúc đề trắc nghiệm, 12 con số vàng, ma trận OSI/TCP-IP, 5 dòng công thức toàn môn, 12 cặp dễ nhầm, 8 bẫy phòng thi và 19 từ khóa nhận diện nhanh.',
+          'Ma trận phạm vi KTHP chuẩn hóa 80 câu (Trong phạm vi vs [Ngoài trọng tâm KTHP]), tổng hợp 100% kiến thức cốt lõi từ MMT_OnThi_15Phut.pdf, MMT.pdf, Tong_hop và Ques.pdf: 12 con số vàng, ma trận OSI/TCP-IP, 5 dòng công thức toàn môn, 12 cặp dễ nhầm, 6 dịch vụ tầng Application (TCP vs UDP), Bảng CAM/Switch/Bridge/VLAN/Router, TCP Header 20B & Bắt tay 3 bước, IPv6 & RFC 5952, 8 bẫy phòng thi.',
         keywords: [
           'ôn thi 15 phút',
           'phạm vi đề thi',
+          'ma trận kthp 80 câu',
           'trắc nghiệm',
           'bảng port',
           'osi 7 tầng',
@@ -25,6 +26,11 @@ export const csc10008ReviewChapters: Chapter[] = [
           'firewall',
           'proxy',
           'nat',
+          'bảng cam',
+          'switch bridge vlan',
+          'tcp header 20b',
+          'ipv6 rfc 5952',
+          '6 dịch vụ application',
           'bẫy trắc nghiệm',
           'từ khóa nhận diện',
         ],
@@ -32,19 +38,24 @@ export const csc10008ReviewChapters: Chapter[] = [
           {
             type: 'callout',
             variant: 'info',
-            title: 'Định hướng Phạm vi Đề thi (Ques.pdf) & Chiến thuật phòng thi (MMT_OnThi_15Phut.pdf)',
+            title: 'Ma trận Phạm vi Đề thi KTHP 80 câu (~30 câu 1 chọn + ~50 câu nhiều chọn) & Chiến thuật phòng thi',
             content:
-              '**1. Phạm vi và cấu trúc đề theo ghi chú `Ques.pdf` (16/12/2026):**\n' +
-              '- Cơ cấu câu hỏi trắc nghiệm: khoảng **30 câu 1 chọn** và khoảng **50 câu nhiều chọn**.\n' +
-              '- **Chương 1 (Tổng quan):** kiến thức nền tảng, thành phần mạng, hiệu năng, chuyển mạch; chú ý thêm ghi chú `exercise.pdf`: *Các tổ chức viễn thông* và *thi có mất gói tin* (Packet Loss / Traffic Intensity).\n' +
-              '- **Chương 2 (Application Layer):** trọng tâm `HTTP: GET`, **Mail vs SMTP**, **DNS** (đặc biệt **ngữ cảnh chọn truy vấn đệ quy hay tuần tự/lặp**), **DHCP: 4 gói tin (DORA)**, **Firewall & Proxy (1 câu)**, và **Cookies liên hệ An toàn mạng**.\n' +
-              '- **Chương 3 (Transport Layer):** trọng tâm **Địa chỉ tiến trình** (`IP + Port`, Socket, Multiplexing/Demultiplexing) cùng TCP/UDP.\n' +
-              '- **Chương 4 (Network Layer):** học kỹ **slide tiếng Việt**, **bỏ slide tiếng Anh**; **BỎ thuật toán Dijkstra, Bellman-Ford**; **BỎ SDN và cấu trúc bên trong Router**.\n' +
-              '- **Chương 5 (Data Link Layer)** và **An ninh mạng (slide tiếng Anh)**.\n\n' +
+              '**1. Ma trận 2 nhóm Phạm vi KTHP chuẩn hóa (đối chiếu `Ques.pdf` & đề thi thử 80 câu / 90 phút):**\n' +
+              '- **✓ Phạm vi thi trong đề 80 câu:**\n' +
+              '  + **Thiết bị & Tầng 2–3 trọng tâm:** **Switch**, **Router**, **VLAN (IEEE 802.1Q)**, **Bridge**, **địa chỉ MAC (48-bit)**, **Bảng CAM (`Content Addressable Memory`)** và **Broadcast Domain**.\n' +
+              '  + **Tầng Application:** **6 dịch vụ tầng Application** (`MMT.pdf` tr. 12 — TCP vs UDP), **HTTP/1.1, HTTP/2, HTTP/3**, **stateful vs stateless**, **Port** (`0–65535`, 3 dải & bảng port chuẩn), **DNS UDP/TCP (`53`)**, **ICANN**, **phân cấp DNS** (`Root → TLD → Authoritative → Local`, Recursive vs Iterative theo ngữ cảnh), **Web Cache (`If-Modified-Since` → `304 Not Modified`)**, **Cookie** (và liên hệ **An toàn mạng**), **HTTPS** (`TLS/SSL`, 443), **SMTP / POP3 / IMAP**, và **DHCP DORA (`UDP 67/68`)**.\n' +
+              '  + **An toàn & Trung gian mạng:** **Proxy – Firewall** (L3/L4 vs L7, Forward/Reverse/Transparent Proxy, phân biệt với NAT).\n' +
+              '  + **Tầng Transport:** **TCP bắt tay 3 bước (`SYN → SYN-ACK → ACK`)** & **TCP Header (20 bytes)** (6 cờ `URG/ACK/PSH/RST/SYN/FIN`, `Header Length`, `Seq/Ack`, `rwnd`, `Urgent Pointer`), **Địa chỉ tiến trình (`IP + Port`)**, TCP vs UDP.\n' +
+              '  + **Tầng Network & Khái niệm cơ bản:** **IPv6 (đặc điểm, Base Header 40B, rút gọn & mở rộng chuẩn RFC 5952)**, **Subnet / CIDR / VLSM (mật độ `< 10` câu / đề 80 câu)**, IPv4 Header, Phân mảnh, NAT, ICMP, cùng **khái niệm cơ bản** (LAN/MAN/WAN, Intranet/Extranet/Internet, Unicast/Broadcast/Multicast/Anycast, OSI/TCP-IP, PDU, hiệu năng/độ trễ/mất gói tin).\n' +
+              '- **× Loại khỏi đề thi thử 80 câu (KHÔNG thi — gắn nhãn `[Ngoài trọng tâm KTHP]` trong gói ôn theo chương để vẫn giữ đủ 100% `MMT.pdf`):**\n' +
+              '  + **NIC (card mạng phần cứng)**, **Modem**, **cáp quang / cáp đồng trục / cáp xoắn UTP–STP (media vật lý)**, **chuẩn wireless (Wi-Fi 802.11, Bluetooth)**.\n' +
+              '  + **Đồ hình mạng (Bus / Ring / Star / Mesh)**.\n' +
+              String.raw`  + **Collision / Collision Domain chi tiết & CSMA/CD ($L_{\min}$, backoff), CSMA/CA (RTS/CTS, Hidden Terminal), ALOHA chi tiết**.` + '\n' +
+              '  + **Lập bảng định tuyến / Longest Prefix Matching (LPM) / Gộp tuyến (Route Aggregation)** cùng **Dijkstra, Bellman-Ford, RIP/OSPF/BGP chi tiết, SDN/OpenFlow, cấu trúc bên trong Router** (khớp ghi chú `Ques.pdf`: *"Chương 4: Học slide tiếng Việt, bỏ slide TA; Bỏ Dijkstra, Bellman-Ford; Bỏ SDN, cấu trúc Router"*).\n\n' +
               '**2. Chiến thuật làm bài trắc nghiệm (`MMT_OnThi_15Phut.pdf`, tr. 2):**\n' +
-              '- Tốc độ chuẩn tham khảo (đề mẫu): **57 câu / 40 phút ($\\approx 42$ giây/câu)** (với đề mẫu 70 câu mã 240 cũng cần quản trị nhịp độ tương tự).\n' +
-              '- **Lượt 1:** xử lý ngay các câu lý thuyết chắc chắn (từ khóa, port, tầng OSI, giao thức).\n' +
-              '- **Lượt 2:** quay lại các câu tính Subnet/VLSM, độ trễ, thông lượng, phân mảnh.\n' +
+              String.raw`- Quản trị nhịp độ: **80 câu / 90 phút ($\approx 67$ giây/câu)** (đề mẫu tham khảo 57 câu / 40 phút $\approx 42$ giây/câu).` + '\n' +
+              '- **Lượt 1:** xử lý ngay các câu lý thuyết chắc chắn (6 dịch vụ Application, Port, HTTP/DNS/SMTP/DHCP, Switch/CAM/Bridge/VLAN, TCP Header/3-way, IPv6, Proxy–Firewall).\n' +
+              '- **Lượt 2:** quay lại các câu tính Subnet/VLSM (`< 10` câu), độ trễ, thông lượng, phân mảnh, rút gọn/mở rộng IPv6.\n' +
               '- Đọc thật kỹ các từ phủ định (**"KHÔNG"**, **"ngoại trừ"**, **"sai"**) và tuyệt đối **không bỏ trống** câu nào.',
           },
           {
@@ -87,7 +98,7 @@ export const csc10008ReviewChapters: Chapter[] = [
 D_{\text{nodal}} &= d_{\text{proc}} + d_{\text{queue}} + d_{\text{trans}} + d_{\text{prop}} = d_{\text{proc}} + d_{\text{queue}} + \frac{L}{R} + \frac{d}{s} \\
 \text{Traffic Intensity} &= \frac{L \cdot a}{R}, \qquad \text{Throughput} = \min\!\left(R_s,\, R_c,\, \frac{R}{N}\right) \\
 h &= 32 - \text{prefix}, \qquad N_{\text{usable}} = 2^h - 2, \qquad N_{\text{subnet}} = 2^n, \qquad \text{Block} = 2^m \\
-T_{\text{non-persistent}} &= 2 \cdot \text{RTT} + \frac{L}{R}, \qquad T_{\text{persistent}} \approx 1 \cdot \text{RTT} + \frac{L}{R}\text{ (cho object sau)} \\
+T_{\text{non-persistent}} &= 2 \cdot \text{RTT} + \frac{L}{R}, \qquad T_{\text{persistent}} \approx 1 \cdot \text{RTT} + \frac{L}{R}\text{ (subsequent objects)} \\
 D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \qquad D_{\text{P2P}} \ge \max\!\left\{\frac{F}{u_s},\, \frac{F}{d_{\min}},\, \frac{NF}{u_s + \sum_{i=1}^{N} u_i}\right\}
 \end{aligned}`,
             condition: String.raw`Quy chuẩn đơn vị bắt buộc: $L$ tính bằng bit ($1\text{ Byte} = 8\text{ bit}$, $100\text{ KB} = 800\text{ Kbit}$); $R$ tính bằng bit/s; $d$ tính bằng mét; tốc độ lan truyền trên cáp $s \approx 2 \times 10^8\text{ m/s}$ (ký hiệu $c$ hoặc $S$ tùy tài liệu). Với $N = 10$ luồng chia sẻ đường trục $R$, Throughput là $\min(R_s, R_c, R/10)$.`,
@@ -129,6 +140,56 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
               ['Public vs Private IP', 'Định tuyến trên Internet / Nội bộ: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`', '`Host bit toàn 0` → **Network Addr**; `Host bit toàn 1` → **Broadcast Addr**'],
               ['Firewall vs Proxy vs NAT', 'Lọc lưu lượng theo quy tắc bảo mật / Trung gian chuyển tiếp & cache / Dịch IP', '`Lọc lưu lượng` → **Firewall**; `Trung gian / cache` → **Proxy**'],
               ['Enter Deep vs Bring Home (CDN)', 'Đặt server sâu trong nhiều access network gần user / Ít cụm lớn tại POP gần', '`Client tự chọn bitrate video` → **DASH**; `Chống nghe lén Web` → **HTTPS (443)**'],
+            ],
+          },
+          {
+            type: 'table',
+            title: '5. Tra cứu nhanh 6 Dịch vụ Tầng Application: Yêu cầu & TCP vs UDP (`MMT.pdf` tr. 12)',
+            headers: ['Dịch vụ tầng Application', 'Giao thức & Port chuẩn', 'TCP / UDP', 'Yêu cầu dịch vụ & Ghi chú KTHP'],
+            rows: [
+              ['**1. Web**', 'HTTP (`80`), HTTPS (`443` + TLS/SSL)', '**TCP** *(HTTP/3: QUIC/UDP 443)*', 'Không mất dữ liệu; HTTP stateless (Cookie/Session/Token tạo state); HTTP/1.1 persistent, HTTP/2 frame xen kẽ, HTTP/3 QUIC; Cache `If-Modified-Since` → `304`.'],
+              ['**2. Email**', 'SMTP (`25/587`), IMAP (`143`), POP3 (`110`)', '**TCP**', 'Không mất dữ liệu; SMTP = **Push** gửi thư (7-bit ASCII), POP3 tải về & mặc định xóa, IMAP giữ & đồng bộ đa thiết bị trên server.'],
+              ['**3. Truyền file**', 'FTP (`21` Control, `20` Data)', '**TCP**', 'Không mất dữ liệu; FTP tách kênh điều khiển ngoài băng (*out-of-band*) và có trạng thái (*stateful*).'],
+              ['**4. Voice / Video**', 'VoIP, Streaming (RTP/UDP)', '**UDP**', 'Chấp nhận mất gói nhẹ, thông lượng cao, nhạy độ trễ (`< 100 ms` real-time / vài giây livestream).'],
+              ['**5. Game online**', 'Game tương tác trực tuyến', '**UDP**', 'Chấp nhận mất gói nhẹ, ưu tiên độ trễ cực thấp (`< 100 ms`), không chờ truyền lại TCP.'],
+              ['**6. DNS**', 'DNS (`53`) — điều phối bởi **ICANN**', '**UDP 53** *(TCP 53: Zone Transfer)*', 'Phân cấp: `Root (13 logical) → TLD → Authoritative → Local (cache TTL)`; Recursive (Host→Local) vs Iterative (Local→Root/TLD).'],
+            ],
+          },
+          {
+            type: 'table',
+            title: '6. Tra cứu nhanh Trọng tâm KTHP: Bảng CAM, Switch (3 chế độ), Bridge, VLAN (802.1Q) & Router (`MMT.pdf` tr. 38–40)',
+            headers: ['Thành phần / Thiết bị', 'Tầng OSI & Bảng dữ liệu', 'Cơ chế cốt lõi & Tách Broadcast Domain'],
+            rows: [
+              ['**Bảng CAM** *(Content Addressable Memory)*', 'Tầng 2 · Ánh xạ **`MAC – Port`** (kèm TTL)', '4 chức năng của Switch: **tự học** (`Src MAC`), **lọc/chuyển tiếp** (`filtering/forwarding` theo `Dest MAC`), **phát tràn** (`flooding` khi chưa biết đích/Broadcast), **chống lặp** (`loop avoidance`).'],
+              ['**Switch L2 & 3 chế độ chuyển mạch**', 'Tầng 2 · Full-duplex, Bridge nhiều cổng', '**`Store-and-forward`** (đọc hết, kiểm CRC); **`Cut-through`** (đọc **14B đầu** = 8B Preamble + 6B `Dest MAC` → lý do `Dest MAC` đứng trước `Src MAC`, không kiểm lỗi); **`Fragment-free`** (đọc **64B đầu**). Mặc định chung **1 Broadcast Domain**.'],
+              ['**Bridge** (`MMT.pdf` tr. 38–39)', 'Tầng 2 · Bảng `MAC – Port` (tự động/thủ công)', 'Nối **2 nhánh vật lý**; **hủy frame** nếu nguồn & đích cùng nhánh; mở rộng mạng logic nhiều kiểu cáp; **KHÔNG tìm được đường đi tối ưu** khi có nhiều đường.'],
+              ['**VLAN (IEEE 802.1Q) & Switch L3**', 'VLAN: L2 (tag 4B `0x8100`) · Switch L3: L3', '**PHÂN TÁCH Broadcast Domain**: VLAN cô lập LAN ảo ngay trên 1 Switch vật lý; **Switch L3** tích hợp định tuyến IP cho mạng doanh nghiệp lớn.'],
+              ['**Router**', 'Tầng 3 · Địa chỉ IP (32b/128b)', 'Nối các mạng logic khác nhau, **chặn gói ARP Broadcast** → mỗi cổng Router mở ra **1 Broadcast Domain** độc lập.'],
+            ],
+          },
+          {
+            type: 'table',
+            title: '7. Tra cứu nhanh TCP Header (Tối thiểu 20 bytes) & Bắt tay 3 bước (`MMT.pdf` tr. 21–22)',
+            headers: ['Thành phần TCP', 'Kích thước / Giá trị', 'Chức năng & Điểm bẫy trắc nghiệm'],
+            rows: [
+              ['`Src Port` / `Dst Port`', '16 bit / 16 bit', 'Định danh tiến trình đầu–cuối (kết hợp IP tạo 4-tuple định danh TCP socket).'],
+              ['`Sequence Number` / `Ack Number`', '32 bit / 32 bit', '`Seq` = số thứ tự byte đầu của payload; `Ack` = số thứ tự byte kế tiếp đang mong chờ (**ACK tích lũy**).'],
+              ['`Header Length (Data Offset)`', '4 bit (đơn vị **4 bytes**)', 'Giá trị từ `5` ' + String.raw`($5\times 4 = 20\text{ B}$, không Options) đến ` + '`15` ' + String.raw`($60\text{ B}$). VD có 12B Options → ` + '`32B` → giá trị **`8`**.'],
+              ['6 cờ điều khiển (`Flags`)', 'Mỗi cờ 1 bit', '**`URG`** (Urgent Pointer hợp lệ), **`ACK`** (Ack hợp lệ), **`PSH`** (đẩy dữ liệu ngay), **`RST`** (reset kết nối), **`SYN`** (thiết lập), **`FIN`** (đóng).'],
+              ['`Window Size` / `Checksum` / `Urgent Ptr`', '16 bit / 16 bit / 16 bit', '`Window Size` (`rwnd`) cho **Flow Control**; `Checksum` bảo vệ Pseudo-header + TCP Header + Data; `Urgent Pointer` trỏ dữ liệu khẩn khi `URG=1`.'],
+              ['**Bắt tay 3 bước (3-Way Handshake)**', '3 gói (`SYN → SYN-ACK → ACK`)', '(1) Client gửi `SYN=1, Seq=x`; (2) Server trả `SYN=1, ACK=1, Seq=y, Ack=x+1`; (3) Client gửi `ACK=1, Seq=x+1, Ack=y+1` (gói ACK rỗng tốn `0` Seq). Đóng đầy đủ 2 chiều là **4 bước `FIN/ACK`**.'],
+            ],
+          },
+          {
+            type: 'table',
+            title: '8. Tra cứu nhanh IPv6 — Base Header 40B, Đặc điểm, Địa chỉ Đặc biệt & Rút gọn RFC 5952 (`IPaddress.pdf` & `MMT.pdf` tr. 7)',
+            headers: ['Hạng mục IPv6', 'Thông số / Quy tắc chuẩn', 'Ghi chú bẫy KTHP'],
+            rows: [
+              ['3 phiên bản IP & Độ dài IPv6', '`IPv4`, `IPv5 (RFC 1819)`, `IPv6`; IPv6 = **128 bit (16 B)**', 'Viết **8 nhóm × 16 bit** thập lục phân cách bằng `:`; 64-bit Network Prefix + 64-bit Interface ID.'],
+              ['**Base Header cố định 40 bytes**', '`Version (4b)`, `Traffic Class (8b)`, `Flow Label (20b)`, `Payload Length (16b)`, `Next Header (8b)`, `Hop Limit (8b)`, `Src/Dst (128b × 2)`', String.raw`Tổng $= 320\text{ bits} = \mathbf{40\text{ B}}$. ` + '`Payload Length` KHÔNG tính 40B Base Header; `Hop Limit` thay `TTL`; `Next Header` thay `Protocol`.'],
+              ['5 Đặc điểm vượt trội vs IPv4', '**Bỏ Header Checksum**, **Không phân mảnh tại Router**, **Bỏ Broadcast** (dùng Multicast/Anycast), tích hợp **IPsec**, hỗ trợ **SLAAC**', 'Chỉ phân mảnh ở **nguồn** (Path MTU Discovery, Router gửi `ICMPv6 Packet Too Big`); chuyển đổi qua IPv4 bằng **Tunneling**.'],
+              ['**Quy tắc Rút gọn RFC 5952**', '(1) Bỏ `0` đứng đầu mỗi nhóm (giữ ít nhất `1` chữ số `0`, cấm bỏ `0` cuối); (2) Dùng `::` thay chuỗi `0000` dài nhất **tối đa 1 lần**', 'Bằng độ dài → rút **chuỗi bên trái**; RFC 5952 **KHÔNG thay 1 nhóm `0000` đơn lẻ bằng `::`**. Mở rộng ngược: chèn đúng $8 - k$ nhóm `0000`.'],
+              ['**6 Địa chỉ IPv6 đặc biệt**', '`::1` (Loopback), `::` (Unspecified), `fe80::/10` (Link-Local), `ff00::/8` (Multicast), `2000::/3` (Global Unicast), `fc00::/7` (Unique Local)', 'Nhớ ngay: IPv6 **KHÔNG còn Broadcast**; `fe80::/10` chỉ chạy cục bộ trên 1 liên kết (không qua Router).'],
             ],
           },
         ],
@@ -454,21 +515,22 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
           },
         ],
         quickChecklist: [
-          'Nắm rõ cấu trúc & phạm vi từ Ques.pdf (~30 câu 1 chọn, ~50 câu nhiều chọn; bỏ Dijkstra, Bellman-Ford, SDN và cấu trúc Router ở Ch.4).',
-          'Thuộc lòng 12 con số vàng & bảng Port chuẩn: HTTP 80, HTTPS 443, FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53 (UDP/TCP), DHCP 67/68 (UDP), POP3 110, IMAP 143.',
-          'Ánh xạ tức thì 7 tầng OSI ↔ 5/4 tầng TCP/IP ↔ PDU (Message/Segment/Packet/Frame/Bit) ↔ Thiết bị (Hub/Switch/Router).',
+          'Nắm rõ Ma trận 2 nhóm phạm vi KTHP 80 câu (~30 câu 1 chọn + ~50 câu nhiều chọn; Subnet < 10 câu; loại bỏ NIC, Modem, cáp quang/media, wireless, đồ hình, Collision/CSMA chi tiết và lập bảng định tuyến/Dijkstra/Bellman-Ford/SDN/cấu trúc Router).',
+          'Thuộc lòng 6 dịch vụ tầng Application (`MMT.pdf` tr. 12: TCP vs UDP), 12 con số vàng & bảng Port chuẩn (HTTP 80, HTTPS 443, FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53 UDP/TCP, DHCP 67/68 UDP, POP3 110, IMAP 143).',
+          'Ánh xạ tức thì 7 tầng OSI ↔ 5/4 tầng TCP/IP ↔ PDU ↔ Thiết bị trọng tâm (Switch + Bảng CAM + 3 chế độ, Bridge, VLAN 802.1Q, Switch L3, Router).',
+          'Thuộc đầy đủ TCP Header 20 bytes (6 cờ, Header Length đơn vị 4B, rwnd, Urgent Pointer) & Bắt tay 3 bước, cùng IPv6 Base Header 40B, đặc điểm (IPsec, SLAAC, bỏ Checksum/Broadcast/Router fragmentation) và quy tắc rút gọn/mở rộng RFC 5952.',
           'Viết lại không cần nhìn 5 dòng công thức: Nodal Delay, Traffic Intensity, Throughput, Subnet, HTTP RTT và P2P vs CS.',
           'Phân biệt sắc nét 12 cặp khái niệm dễ nhầm (đặc biệt Bandwidth/Throughput, Transmission/Propagation, Routing/Forwarding, Firewall/Proxy/NAT).',
           'Thuộc 8 bẫy trắc nghiệm kinh điển để kiểm tra chéo các câu "KHÔNG/ngoại trừ/sai".',
-          'Nhận diện nhanh 4 công cụ mạng: `dig`, `nslookup` (DNS), `ping` (ICMP Echo), `traceroute` (theo dõi lộ trình).',
-          'Thuộc 5 chuỗi giao thức: DHCP DORA, DNS phân cấp, HTTP, SMTP và chuỗi hàm Socket TCP/UDP.',
+          'Nhận diện nhanh 4 công cụ mạng (`dig`, `nslookup`, `ping`, `traceroute`) và 5 chuỗi giao thức (DHCP DORA, DNS phân cấp, HTTP, SMTP, Socket TCP/UDP).',
         ],
         flashcards: [
           {
             id: 'csc10008-review-fc1',
-            question: 'Theo `Ques.pdf`, cấu trúc đề trắc nghiệm gồm bao nhiêu câu và phần nào ở Chương 4 được BỎ?',
-            answer: 'Khoảng **30 câu 1 chọn + 50 câu nhiều chọn**. Ở Chương 4: học slide tiếng Việt (bỏ slide TA), **BỎ Dijkstra, Bellman-Ford, SDN và cấu trúc bên trong Router**.',
-            tag: 'Phạm vi thi',
+            question: 'Nêu nhanh 2 nhóm Phạm vi của đề thi KTHP 80 câu (~30 câu 1 chọn + ~50 câu nhiều chọn)?',
+            answer:
+              '**✓ Có thi:** Switch, Router, VLAN, Bridge, MAC, bảng CAM; tầng Application (6 dịch vụ, HTTP/1.1–2–3, stateless/stateful, Port, DNS UDP/TCP, ICANN, phân cấp DNS, Web cache `If-Modified-Since`, Cookie, HTTPS, SMTP/POP3/IMAP); Proxy–Firewall; TCP bắt tay 3 bước & header 20B; IPv6 (đặc điểm, RFC 5952); Subnet (`< 10` câu) & khái niệm cơ bản. **× Không thi (`[Ngoài trọng tâm KTHP]`):** NIC, Modem, cáp quang/media, wireless, đồ hình mạng, Collision/CSMA chi tiết và lập bảng định tuyến/Dijkstra/Bellman-Ford/SDN/cấu trúc Router.',
+            tag: 'Phạm vi KTHP',
           },
           {
             id: 'csc10008-review-fc2',
@@ -524,6 +586,26 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
             answer: '**Syntax** (cấu trúc và định dạng thông điệp), **Semantics** (ý nghĩa của thông điệp) và **Timing** (thời điểm và thứ tự trao đổi thông điệp).',
             tag: 'Tổng quan',
           },
+          {
+            id: 'csc10008-review-fc10b',
+            question: 'Liệt kê 6 dịch vụ tầng Application (`MMT.pdf` tr. 12) và phân loại dịch vụ nào dùng TCP, dịch vụ nào dùng UDP?',
+            answer: '**3 dịch vụ dùng TCP:** Web (`HTTP/HTTPS`; riêng HTTP/3 dùng QUIC/UDP), Email (`SMTP/IMAP/POP3`), Truyền file (`FTP`). **3 dịch vụ dùng UDP:** Voice/Video (`VoIP, Streaming`), Game online, `DNS` (truy vấn thường UDP 53; Zone Transfer dùng TCP 53).',
+            tag: '6 dịch vụ App',
+          },
+          {
+            id: 'csc10008-review-fc10c',
+            question: 'Nêu vai trò Bảng CAM, 3 chế độ chuyển mạch của Switch và đặc điểm của Bridge (`MMT.pdf` tr. 38–39)?',
+            answer: '**Bảng CAM** lưu ánh xạ `MAC – Port` (tự học, lọc/chuyển tiếp, phát tràn, chống lặp). **3 chế độ Switch:** `Store-and-forward` (đọc hết, kiểm CRC), `Cut-through` (đọc 14B đầu → lý do `Dest MAC` đứng trước `Src MAC`, không kiểm lỗi), `Fragment-free` (64B đầu). **Bridge:** nối 2 nhánh vật lý, hủy frame cùng nhánh, không tìm được đường tối ưu.',
+            tag: 'Switch & Bridge',
+          },
+          {
+            id: 'csc10008-review-fc10d',
+            question: 'Tóm tắt IPv6 Base Header 40B, 5 đặc điểm cốt lõi và quy tắc rút gọn RFC 5952?',
+            answer:
+              '**40B cố định** (`Version 4b, Traffic Class 8b, Flow Label 20b, Payload Len 16b, Next Header 8b, Hop Limit 8b, Src/Dst 128b`). **5 đặc điểm:** bỏ Checksum, không phân mảnh tại Router, bỏ Broadcast (dùng Multicast/Anycast), tích hợp **IPsec**, hỗ trợ **SLAAC**. **RFC 5952:** bỏ `0` đầu (cấm bỏ `0` cuối), dùng `::` tối đa 1 lần cho chuỗi `0000` dài nhất ' +
+              String.raw`$\ge 2$ nhóm (bằng nhau chọn bên trái).`,
+            tag: 'IPv6 RFC 5952',
+          },
         ],
       },
       {
@@ -561,7 +643,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
               ['4 kiểu truyền', 'Unicast · Broadcast · Multicast · Anycast', '1-1 (Unicast) · 1-tất cả (Broadcast) · 1-nhóm (Multicast) · **1-một nút gần/bất kỳ trong nhóm (Anycast)**'],
               ['Chuyển mạch', 'Circuit Switching (Lớp Vật lý) vs Packet Switching (Lớp Mạng)', 'Circuit dùng **FDMA / TDMA** (mạng PSTN); Packet dùng **Mạch ảo (VC) / Datagram** (Internet)'],
               ['FDMA vs TDMA', 'Chia tần số cố định vs Chia khe thời gian', 'FDMA: đơn giản, trễ thấp, dùng trong analog **AMPS**; TDMA: tận dụng phổ tốt hơn, cần đồng bộ thời gian, dùng trong số **GSM**'],
-              ['Đồ hình (Topology)', 'Bus · Ring · Star · Mesh', '**Bus** (rẻ, đứt cáp chính sập nhiều máy) · **Ring** (1 máy hỏng ảnh hưởng cả vòng) · **Star** (dễ mở rộng, hỏng tâm sập hết) · **Mesh** (dự phòng/chịu lỗi cao nhất, tốn cáp nhất)'],
+              ['Đồ hình (Topology) `[Ngoài trọng tâm KTHP]`', 'Bus · Ring · Star · Mesh', '**Bus** (rẻ, đứt cáp chính sập nhiều máy) · **Ring** (1 máy hỏng ảnh hưởng cả vòng) · **Star** (dễ mở rộng, hỏng tâm sập hết) · **Mesh** (dự phòng/chịu lỗi cao nhất, tốn cáp nhất)'],
             ],
           },
           {
@@ -659,7 +741,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
         workedExamples: [
           {
             id: 'csc10008-review-ex9',
-            title: 'Chuyển mạch mạch (FDMA/TDMA) vs Chuyển mạch gói & Đồ hình mạng',
+            title: '[Ngoài trọng tâm KTHP] Chuyển mạch mạch (FDMA/TDMA) vs Chuyển mạch gói & Đồ hình mạng',
             difficulty: 'basic',
             problem:
               'Theo bảng so sánh phương thức truyền dữ liệu và đồ hình mạng (`MMT.pdf` tr. 5–6), phát biểu nào sau đây là **CHÍNH XÁC**?',
@@ -913,7 +995,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
           },
         ],
         quickChecklist: [
-          'Phân biệt LAN/MAN/WAN, Intranet/Extranet/Internet, Unicast/Broadcast/Multicast/Anycast, FDMA/TDMA và 4 Topology (Bus/Ring/Star/Mesh).',
+          '[Ngoài trọng tâm KTHP] Phân biệt LAN/MAN/WAN, Intranet/Extranet/Internet, Unicast/Broadcast/Multicast/Anycast (trọng tâm KTHP), cùng FDMA/TDMA và 4 Topology Bus/Ring/Star/Mesh (ngoài trọng tâm KTHP).',
           'Nhớ địa chỉ tiến trình = IP + Port và 3 dải Port (`0–1023`, `1024–49151`, `49152–65535`).',
           'Nắm chắc 7 HTTP Methods (GET/POST/HEAD/PUT/PATCH/DELETE/OPTIONS), 5 nhóm mã trạng thái (1xx–5xx) và cơ chế Conditional GET → `304 Not Modified`.',
           'Phân biệt rạch ròi SMTP (gửi, Push, 7-bit ASCII, port 25), POP3 (tải về, port 110) và IMAP (đồng bộ trên server, port 143).',
@@ -1005,7 +1087,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
             headers: ['Chuyên mục', 'Nội dung cốt lõi', 'Chi tiết hay ra câu hỏi trắc nghiệm'],
             rows: [
               ['Virtual Circuit vs Datagram', 'VC (hướng kết nối, lưu trạng thái `II, VCI, OI, VCO`); Datagram (không kết nối, không lưu trạng thái)', 'VC: **ATM, X.25, Frame-Relay**. Datagram: **Internet (IP)**. Mỗi kiến trúc mạng chỉ hỗ trợ duy nhất 1 loại dịch vụ'],
-              ['Routing Protocols', 'Interior (IGP): RIP, OSPF, EIGRP; Exterior (EGP): **BGP**', '**RIP** = Distance Vector (gửi định kỳ toàn bảng); **OSPF / IS-IS** = Link State (gửi khi có thay đổi); **EIGRP** = Advanced Distance Vector; **BGP** = Path Vector (giữa các AS)'],
+              ['Routing Protocols `[Ngoài trọng tâm KTHP]`', 'Interior (IGP): RIP, OSPF, EIGRP; Exterior (EGP): **BGP**', '**RIP** = Distance Vector (gửi định kỳ toàn bảng); **OSPF / IS-IS** = Link State (gửi khi có thay đổi); **EIGRP** = Advanced Distance Vector; **BGP** = Path Vector (giữa các AS)'],
               ['IPv4 Header (tối thiểu 20 B)', 'Version (4b), IHL (4b), ToS (8b), Total Length (16b), ID (16b), Flags (3b), Frag Offset (13b), TTL (8b), Protocol (8b), Checksum (16b), Src/Dst IP (32b)', 'Cờ phân mảnh: **`DF`** (Don\'t Fragment) và **`MF`** (More Fragments = 1 trừ mảnh cuối). `TTL` giảm 1 qua mỗi router (về 0 thì hủy). `Protocol` chỉ định TCP/UDP ở trên. `Options` tối đa 40 B'],
               ['ICMP — Mã lỗi phổ biến', 'Cấu trúc: Type (8b), Code (8b), Checksum (16b), Rest of Header', '**Type 3** (*Destination Unreachable*): Code 0 net, 1 host, 2 protocol, 3 port, 4 không thể fragment, 5 source route sai. **Type 11** (*Time Exceeded*): Code 0 TTL = 0, Code 1 quá hạn ghép mảnh. `ping` dùng Echo Request/Reply'],
               ['3 trường hợp KHÔNG gửi ICMP', 'Quy tắc chống bão gói tin lỗi (`MMT.pdf` tr. 27)', '(1) Bản thân thông điệp ICMP bị lỗi; (2) Gói tin **Broadcast hoặc Multicast**; (3) Các **fragment không phải là fragment đầu tiên**'],
@@ -1018,16 +1100,16 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
             rows: [
               ['2 tầng con (Sublayers)', '**LLC** (Logical Link Control) & **MAC** (Media Access Control)', 'LLC: điều khiển luồng, kiểm tra lỗi, ACK. MAC: quản lý quyền truy cập đường truyền & địa chỉ phần cứng **MAC (48-bit)**'],
               ['Phát hiện & Sửa lỗi', 'Parity 1D · Parity 2D · Hamming Code · Checksum', '**Parity 1D:** phát hiện số **lẻ** bit lỗi, không sửa. **Parity 2D:** phát hiện & sửa **1 bit** lỗi (giao hàng–cột). **Hamming:** sửa **1 bit**, phát hiện **2 bit**, $2^p \\ge d + p + 1$, bit parity ở vị trí $2^k$ ($1,2,4,8,\\dots$). **Checksum:** cộng tràn (wrap-around) rồi lấy **bù 1**'],
-              ['Phân chia kênh (Partitioning)', 'TDM · FDM · CDMA', 'TDM/FDM: mỗi node nhận $R/N$, không đụng độ nhưng lãng phí khi tải thấp (**2G**). **CDMA:** truyền đồng thời dùng mã riêng (**2.5G** / 3G)'],
-              ['Tranh chấp (Random Access)', 'ALOHA · CSMA · CSMA/CD · CSMA/CA', 'Pure ALOHA (gửi bất kỳ lúc nào) vs Slotted ALOHA (đầu khe thời gian, xác suất $p$). **CSMA/CD** (Ethernet có dây): nghe trước & trong khi truyền, phát **Jam Signal** + Exponential Backoff. **CSMA/CA** (không dây Wi-Fi): tránh đụng độ với **RTS/CTS**'],
-              ['Luân phiên (Taking-Turns)', 'Token Passing & Polling', 'Phù hợp mạng **tải nặng**, thiết lập được **độ ưu tiên** nhưng thiết bị đắt tiền, chậm hơn CSMA khi tải nhẹ (Token Ring)'],
+              ['Phân chia kênh (Partitioning) `[Ngoài trọng tâm KTHP]`', 'TDM · FDM · CDMA', 'TDM/FDM: mỗi node nhận $R/N$, không đụng độ nhưng lãng phí khi tải thấp (**2G**). **CDMA:** truyền đồng thời dùng mã riêng (**2.5G** / 3G)'],
+              ['Tranh chấp (Random Access) `[Ngoài trọng tâm KTHP]`', 'ALOHA · CSMA · CSMA/CD · CSMA/CA', 'Pure ALOHA (gửi bất kỳ lúc nào) vs Slotted ALOHA (đầu khe thời gian, xác suất $p$). **CSMA/CD** (Ethernet có dây): nghe trước & trong khi truyền, phát **Jam Signal** + Exponential Backoff. **CSMA/CA** (không dây Wi-Fi): tránh đụng độ với **RTS/CTS**'],
+              ['Luân phiên (Taking-Turns) `[Ngoài trọng tâm KTHP]`', 'Token Passing & Polling', 'Phù hợp mạng **tải nặng**, thiết lập được **độ ưu tiên** nhưng thiết bị đắt tiền, chậm hơn CSMA khi tải nhẹ (Token Ring)'],
               ['Giao thức ARP', 'IP $\\to$ MAC **trong cùng đường mạng LAN**', 'Bảng ARP (`IP, MAC, TTL`) lưu trong **RAM**. **ARP Request gửi Broadcast** (`FF:FF:FF:FF:FF:FF`); **ARP Reply gửi Unicast** về máy nguồn'],
               ['Ethernet Frame (IEEE 802.3)', 'Preamble (8B: 7B `10101010` + 1B SOF `10101011`), **Dst MAC (6B) → Src MAC (6B)**, Type/Len (2B), Data+Pad (46–1500B), CRC (4B)', 'Nếu Data $< 46\\text{ B}$ phải chèn **Pad**; $> 1500\\text{ B}$ phải phân đoạn ở tầng trên. **Dst MAC đứng TRƯỚC Src MAC** để chuyển mạch nhanh Cut-through! Ký hiệu `10BaseT` (T=xoắn đôi, F=quang, 2/5=đồng trục)'],
             ],
           },
           {
             type: 'table',
-            title: '3. So sánh 8 Phương tiện truyền dẫn (Bảng nguyên bản MMT.pdf tr. 34–36)',
+            title: '3. [Ngoài trọng tâm KTHP] So sánh 8 Phương tiện truyền dẫn (Bảng nguyên bản MMT.pdf tr. 34–36)',
             headers: ['Phương tiện', 'Chi phí', 'Tốc độ', 'Suy hao (Atten)', 'Nhiễu (Interfere)', 'Bảo mật / Đặc điểm kỹ thuật'],
             rows: [
               ['UTP (Xoắn đôi không bọc)', 'Low (Rẻ nhất)', '1–100 Mbps', 'High', 'High (dễ EMI)', 'Low · Max `100 m`, đầu nối **RJ-45** (`T568A/T568B`), xoắn càng chặt càng ít nhiễu xuyên âm'],
@@ -1045,18 +1127,18 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
             title: '4. Phân tầng Thiết bị mạng & Miền Đụng độ (CD) – Miền Quảng bá (BD) (MMT.pdf tr. 36–40)',
             headers: ['Thiết bị', 'Tầng OSI', 'Cơ chế & Đặc trưng kỹ thuật', 'Ảnh hưởng tới CD & BD'],
             rows: [
-              ['Modem (Modulate/Demodulate)', 'Tầng 1 (Physical)', 'Điều chế Digital $\\to$ Analog và Giải điều chế Analog $\\to$ Digital qua mạng điện thoại', 'Biến đổi bản chất tín hiệu vật lý'],
-              ['Repeater', 'Tầng 1 (Physical)', 'Khuếch đại tín hiệu nối 2 nhánh mạng (không đọc nội dung; số lượng giới hạn vì khuếch đại cả nhiễu)', '**Mở rộng** Collision Domain (không tách CD/BD)'],
-              ['Hub (Passive / Active / Intelligent)', 'Tầng 1 (Physical)', 'Broadcast mọi cổng (shared link, **half-duplex**); Active Hub như Repeater nhiều cổng; không tách mạng khác loại', '**Mở rộng** Collision Domain (toàn bộ cổng chung 1 CD & 1 BD)'],
-              ['Bridge', 'Tầng 2 (Data Link)', 'Nối 2 nhánh vật lý, bảng `MAC – Port`, lọc frame nếu nguồn và đích cùng segment; chậm & đắt hơn Repeater', '**Phân tách** Collision Domain (mỗi nhánh 1 CD), vẫn chung 1 BD'],
-              ['Switch (L2)', 'Tầng 2 (Data Link)', 'Bridge nhiều port, **full-duplex**, bảng **CAM (`MAC–Port`)**, self-learning; 3 chế độ: **Store-and-forward**, **Cut-through (14B)**, **Fragment-free**', '**Phân tách** Collision Domain (mỗi port 1 CD), vẫn chung 1 BD (trừ khi chia **VLAN** / Switch L3)'],
-              ['Router (và Switch L3)', 'Tầng 3 (Network)', 'Nối các mạng logic khác nhau dựa trên IP, chạy giao thức định tuyến (OSPF/RIP/BGP) và Forwarding theo bảng định tuyến', '**Phân tách cả** Collision Domain **và** Broadcast Domain (mỗi cổng Router là 1 BD riêng)'],
-              ['NIC & Access Point (AP)', 'L1–L2', 'NIC chuyển tín hiệu máy tính $\\leftrightarrow$ đường truyền; AP cung cấp truy cập Wi-Fi (hoạt động chia sẻ kênh vô tuyến tương tự Hub, hiện đại tích hợp Router)', 'AP không dây chia sẻ kênh truyền sóng vô tuyến (chung miền tranh chấp)'],
+              ['Modem (Modulate/Demodulate) `[Ngoài KTHP]`', 'Tầng 1 (Physical)', String.raw`Điều chế Digital $\to$ Analog và Giải điều chế Analog $\to$ Digital qua mạng điện thoại`, 'Biến đổi bản chất tín hiệu vật lý'],
+              ['Repeater', 'Tầng 1 (Physical)', 'Khuếch đại tín hiệu nối 2 nhánh mạng (không đọc nội dung; số lượng giới hạn vì khuếch đại cả nhiễu)', '**Mở rộng** Collision Domain `[Ngoài KTHP]` (không tách CD/BD)'],
+              ['Hub (Passive / Active / Intelligent)', 'Tầng 1 (Physical)', 'Broadcast mọi cổng (shared link, **half-duplex**); Active Hub như Repeater nhiều cổng; không tách mạng khác loại', '**Mở rộng** Collision Domain `[Ngoài KTHP]` (toàn bộ cổng chung 1 CD & 1 BD)'],
+              ['Bridge', 'Tầng 2 (Data Link)', 'Nối 2 nhánh vật lý, bảng `MAC – Port` (tự động/thủ công), lọc hủy frame cùng segment, không tìm đường tối ưu; chậm & đắt hơn Repeater', '**Phân tách** Collision Domain `[Ngoài KTHP]`, vẫn chung 1 BD'],
+              ['Switch (L2)', 'Tầng 2 (Data Link)', 'Bridge nhiều port, **full-duplex**, bảng **CAM (`MAC–Port`)**, self-learning/filtering/forwarding/flooding/chống lặp; 3 chế độ: **Store-and-forward**, **Cut-through (14B)**, **Fragment-free (64B)**', 'Mặc định chung 1 BD (**chỉ tách BD khi chia VLAN 802.1Q / Switch L3**!)'],
+              ['Router (và Switch L3)', 'Tầng 3 (Network)', 'Nối các mạng logic khác nhau dựa trên IP, chạy giao thức định tuyến và Forwarding theo bảng định tuyến', '**Phân tách Broadcast Domain** (mỗi cổng Router là 1 BD riêng, chặn ARP Broadcast)'],
+              ['NIC & Access Point (AP) `[Ngoài KTHP]`', 'L1–L2', String.raw`NIC chuyển tín hiệu máy tính $\leftrightarrow$ đường truyền; AP cung cấp truy cập Wi-Fi (hoạt động chia sẻ kênh vô tuyến tương tự Hub, hiện đại tích hợp Router)`, 'AP không dây chia sẻ kênh truyền sóng vô tuyến (chung miền tranh chấp)'],
             ],
           },
           {
             type: 'diagram',
-            title: 'Phân biệt nhanh Collision Domain (CD) và Broadcast Domain (BD) qua Hub – Switch – Router',
+            title: '[Ngoài trọng tâm KTHP] Phân biệt nhanh Collision Domain (CD — ngoài KTHP) và Broadcast Domain (BD — trọng tâm KTHP) qua Hub – Switch – Router',
             mermaid: `flowchart LR
     H1["PC1 + PC2 nối vào Hub"] -->|"Chung 1 CD"| SW["Switch L2 (Mỗi cổng = 1 CD riêng)"]
     PC3["PC3 nối trực tiếp Switch"] -->|"CD riêng"| SW
@@ -1085,13 +1167,15 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
               content:
                 '[Gợi ý tư duy] Để trả lời chuẩn 100% các câu hỏi trắc nghiệm chuyên sâu theo chuẩn RFC/Kurose–Ross:\n' +
                 '1. **Trường `IHL` (Header Length 4-bit) trong IPv4 (`MMT.pdf` tr. 25):** 4 bit chỉ biểu diễn được từ $0$ đến $15$, nên đơn vị của `IHL` là **word 32-bit (= 4 byte)** chứ không phải 1 byte! Giá trị chuẩn `IHL = 5` tương ứng $5 \\times 4 = 20\\text{ bytes}$ (tối đa `IHL = 15` $\\Rightarrow 60\\text{ bytes}$).\n' +
-                '2. **Cơ chế `RTS/CTS` trong Wi-Fi CSMA/CA (`MMT.pdf` tr. 31):** Bên gửi phát `RTS` (Request to Send) $\\to$ **bên nhận (AP) lập tức phản hồi `CTS` (Clear to Send) TRƯỚC khi bên gửi truyền dữ liệu** để các trạm ẩn (hidden terminals) biết và tạm im lặng, tránh xung đột khi truyền frame dữ liệu.',
+                '2. **[Ngoài trọng tâm KTHP] Cơ chế `RTS/CTS` trong Wi-Fi CSMA/CA (`MMT.pdf` tr. 31):** Bên gửi phát `RTS` (Request to Send) ' +
+                String.raw`$\to$` +
+                ' **bên nhận (AP) lập tức phản hồi `CTS` (Clear to Send) TRƯỚC khi bên gửi truyền dữ liệu** để các trạm ẩn (hidden terminals) biết và tạm im lặng, tránh xung đột khi truyền frame dữ liệu.',
             },
           ],
           derivations: [
             {
               type: 'bullets',
-              title: 'Quy tắc 3 giây đếm số Collision Domain (CD) & Broadcast Domain (BD) trên sơ đồ mạng',
+              title: '[Ngoài trọng tâm KTHP] Quy tắc 3 giây đếm số Collision Domain (CD — ngoài KTHP) & Broadcast Domain (BD — trọng tâm KTHP) trên sơ đồ mạng',
               items: [
                 '**Bước 1 (Đếm Broadcast Domain):** Tìm tất cả các **Router** (và Switch L3 / VLAN nếu đề nói rõ). Mỗi cổng đang kết nối của Router mở ra **1 Broadcast Domain** riêng biệt (một mạng LAN chỉ có Switch và Hub thì luôn có đúng **1 Broadcast Domain**).',
                 '**Bước 2 (Đếm Collision Domain):** Xóa bỏ **Repeater** và **Hub** trong đầu (vì chúng chỉ kéo dài dây, không chia CD). Mỗi cổng đang kết nối của **Switch, Bridge, Router** tạo thành **1 Collision Domain** riêng! (Lưu ý: nhiều PC nối vào cùng 1 Hub rồi cắm vào 1 cổng Switch thì toàn bộ nhánh Hub đó tính là **1 CD** duy nhất).',
@@ -1100,7 +1184,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
           ],
           patterns: [
             {
-              signal: 'Câu hỏi nhắc tới `BGP`, `OSPF`, `RIP`, `EIGRP` và hỏi phạm vi Interior/Exterior hay thuật toán Link State/Distance Vector.',
+              signal: '[Ngoài trọng tâm KTHP] Câu hỏi nhắc tới `BGP`, `OSPF`, `RIP`, `EIGRP` và hỏi phạm vi Interior/Exterior hay thuật toán Link State/Distance Vector.',
               method: 'Tách nhanh: **Exterior** duy nhất trong nhóm là **BGP** (Path Vector); 3 giao thức **Interior** gồm **RIP** (Distance Vector), **OSPF** (Link State) và **EIGRP** (Advanced Distance Vector).',
             },
             {
@@ -1112,7 +1196,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
               method: 'Parity 1D: chỉ phát hiện số **lẻ** bit lỗi (KHÔNG sửa). Parity 2D: phát hiện & sửa 1 bit. **Hamming Code**: sửa 1 bit, phát hiện 2 bit (nhanh hơn Parity 2D).',
             },
             {
-              signal: 'Câu hỏi mô tả môi trường truyền dẫn (185m, 500m, 100m, LED/LASER, miễn nhiễu EMI, đầu nối RJ-45).',
+              signal: '[Ngoài trọng tâm KTHP] Câu hỏi mô tả môi trường truyền dẫn (185m, 500m, 100m, LED/LASER, miễn nhiễu EMI, đầu nối RJ-45).',
               method: '`185 m` $\\to$ Coax Thinnet (`10BASE2`); `500 m` $\\to$ Coax Thicknet (`10BASE5`); `100 m` + `RJ-45` $\\to$ UTP/STP; Miễn EMI + `LED` (đa mode) / `LASER` (đơn mode) + `PIN photodiode` $\\to$ **Cáp quang**.',
             },
           ],
@@ -1120,7 +1204,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
         workedExamples: [
           {
             id: 'csc10008-review-ex17',
-            title: 'Phân loại Giao thức Định tuyến: RIP, OSPF, EIGRP và BGP',
+            title: '[Ngoài trọng tâm KTHP] Phân loại Giao thức Định tuyến: RIP, OSPF, EIGRP và BGP',
             difficulty: 'basic',
             problem:
               'Trong các giao thức định tuyến động sau đây (`Tong_hop` Phần 10.2 & `MMT.pdf` tr. 25), cặp phân loại nào là **CHÍNH XÁC**?',
@@ -1147,7 +1231,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
               },
             ],
             pitfalls: [
-              'Chú ý theo `Ques.pdf` Ch.4: đề thi **bỏ** bài tập chạy tay thuật toán Dijkstra/Bellman-Ford, nhưng **vẫn thi lý thuyết nhận diện** các giao thức định tuyến RIP, OSPF, EIGRP, BGP như trong `Tong_hop` Phần 10.2!',
+              'Theo phạm vi KTHP 80 câu (loại bỏ lập bảng định tuyến, Dijkstra/Bellman-Ford, RIP/OSPF/BGP), câu này mang nhãn `[Ngoài trọng tâm KTHP]` nhưng vẫn được giữ nguyên từ `MMT.pdf` tr. 25 & `Tong_hop` Phần 10.2 để tra cứu đầy đủ!',
             ],
           },
           {
@@ -1246,7 +1330,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
           },
           {
             id: 'csc10008-review-ex21',
-            title: 'Giao thức Điều khiển truy cập đường truyền: TDM/CDMA, ALOHA, CSMA/CD, CSMA/CA & Token Passing',
+            title: '[Ngoài trọng tâm KTHP] Giao thức Điều khiển truy cập đường truyền: TDM/CDMA, ALOHA, CSMA/CD, CSMA/CA & Token Passing',
             difficulty: 'medium',
             problem:
               'Trong các phương pháp điều khiển truy cập môi trường chia sẻ (`MMT.pdf` tr. 29–32), ghép nối nào sau đây là **CHÍNH XÁC**?',
@@ -1310,7 +1394,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
           },
           {
             id: 'csc10008-review-ex23',
-            title: 'Phương tiện truyền dẫn: Đồng trục, Xoắn đôi UTP/STP & Cáp quang (MMT.pdf tr. 34–36)',
+            title: '[Ngoài trọng tâm KTHP] Phương tiện truyền dẫn: Đồng trục, Xoắn đôi UTP/STP & Cáp quang (MMT.pdf tr. 34–36)',
             difficulty: 'basic',
             problem:
               'Theo Chuyên đề 08 (`MMT.pdf` tr. 34–36), nhận định nào sau đây là **SAI** về các loại phương tiện truyền dẫn hữu tuyến?',
@@ -1341,7 +1425,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
           },
           {
             id: 'csc10008-review-ex24',
-            title: 'Thiết bị mạng & Đếm Miền Đụng độ (CD) – Miền Quảng bá (BD) (MMT.pdf tr. 36–40)',
+            title: '[Ngoài trọng tâm KTHP] Thiết bị mạng & Đếm Miền Đụng độ (CD) – Miền Quảng bá (BD) (MMT.pdf tr. 36–40)',
             difficulty: 'medium',
             problem:
               'Một mạng LAN gồm **1 Router** nối tới **2 Switch L2** ở hai cổng khác nhau. Switch 1 nối trực tiếp với `3 PC` và `1 Hub` (Hub này nối thêm `4 PC`). Switch 2 nối trực tiếp với `2 PC`. Hỏi toàn hệ thống này có bao nhiêu **Broadcast Domain (BD)** và bao nhiêu **Collision Domain (CD)**?',
@@ -1370,26 +1454,26 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
               },
             ],
             pitfalls: [
-              'Hai bẫy lớn nhất khi đếm CD: (1) **Quên tính đoạn dây nối giữa Router và Switch** (mỗi đoạn dây nối giữa 2 cổng L2/L3 là 1 CD độc lập!); (2) Tách nhầm các cổng của Hub thành từng CD riêng.',
+              'Lưu ý phạm vi KTHP 80 câu: **đếm Broadcast Domain (Switch + VLAN + Router)** là **Trọng tâm KTHP**, còn phần **đếm Collision Domain (CD)** mang nhãn `[Ngoài trọng tâm KTHP]`. Hai bẫy khi đếm CD (để tham khảo đủ `MMT.pdf`): (1) Quên tính đoạn dây nối giữa Router và Switch; (2) Tách nhầm các cổng của Hub thành từng CD riêng.',
             ],
           },
         ],
         quickChecklist: [
-          'Phân biệt Virtual Circuit (ATM, X.25, Frame-Relay) với Datagram Network (Internet) và 4 giao thức định tuyến (RIP, OSPF, EIGRP, BGP).',
+          '[Ngoài trọng tâm KTHP] Phân biệt Virtual Circuit (ATM, X.25, Frame-Relay) với Datagram Network (Internet) và 4 giao thức định tuyến (RIP, OSPF, EIGRP, BGP).',
           'Nhớ ý nghĩa các trường IPv4 Header: IHL (đơn vị word 32-bit), Total Length, ID, DF/MF, Fragment Offset, TTL, Protocol, Header Checksum.',
           'Thuộc mã ICMP Type 3 (Code 0–5), Type 11 (Code 0–1) và 3 trường hợp KHÔNG gửi ICMP.',
           'Phân biệt năng lực phát hiện/sửa lỗi của Parity 1D, Parity 2D, Hamming Code ($2^p \\ge d+p+1$) và Checksum bù 1.',
-          'Phân biệt 3 họ MAC access: Channel Partitioning (TDM/FDM/CDMA), Random Access (ALOHA/CSMA-CD/CSMA-CA), Taking-Turns (Token/Polling).',
+          '[Ngoài trọng tâm KTHP] Phân biệt 3 họ MAC access: Channel Partitioning (TDM/FDM/CDMA), Random Access (ALOHA/CSMA-CD/CSMA-CA), Taking-Turns (Token/Polling).',
           'Thuộc cơ chế ARP (Request Broadcast → Reply Unicast, RAM table) và thứ tự `Dst MAC → Src MAC` trong Ethernet Frame 802.3 (Cut-through 14 byte).',
-          'Thuộc thông số cáp Thinnet 185m, Thicknet 500m, UTP/STP 100m RJ-45, Quang LED (đa mode) / LASER (đơn mode) / PIN photodiode.',
-          'Đếm thành thạo Collision Domain và Broadcast Domain trên mọi sơ đồ có Hub, Repeater, Bridge, Switch L2 và Router.',
+          '[Ngoài trọng tâm KTHP] Thuộc thông số cáp Thinnet 185m, Thicknet 500m, UTP/STP 100m RJ-45, Quang LED (đa mode) / LASER (đơn mode) / PIN photodiode.',
+          '[Ngoài trọng tâm KTHP] Đếm thành thạo Collision Domain (ngoài KTHP) và Broadcast Domain (trọng tâm KTHP) trên mọi sơ đồ có Hub, Repeater, Bridge, Switch L2 và Router.',
         ],
         flashcards: [
           {
             id: 'csc10008-review-fc19',
-            question: 'Nêu phạm vi (Interior/Exterior) và loại thuật toán của RIP, OSPF, EIGRP và BGP?',
+            question: '[Ngoài trọng tâm KTHP] Nêu phạm vi (Interior/Exterior) và loại thuật toán của RIP, OSPF, EIGRP và BGP?',
             answer: '**RIP:** Interior, Distance Vector · **OSPF:** Interior, Link State · **EIGRP:** Interior, Advanced Distance Vector · **BGP:** **Exterior**, Path Vector (định tuyến giữa các AS).',
-            tag: 'Định tuyến',
+            tag: 'Định tuyến [Ngoài KTHP]',
           },
           {
             id: 'csc10008-review-fc20',
@@ -1423,24 +1507,24 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
           },
           {
             id: 'csc10008-review-fc25',
-            question: 'Nêu chiều dài tối đa của `10BASE2`, `10BASE5`, `UTP/STP`, và nguồn phát ánh sáng của cáp quang đa mode vs đơn mode?',
+            question: '[Ngoài trọng tâm KTHP] Nêu chiều dài tối đa của `10BASE2`, `10BASE5`, `UTP/STP`, và nguồn phát ánh sáng của cáp quang đa mode vs đơn mode?',
             answer: '`10BASE2` (Thinnet): **`185 m`** · `10BASE5` (Thicknet): **`500 m`** · UTP/STP: **`100 m`** (đầu nối RJ-45) · Cáp quang: **Đa mode dùng `LED`**, **Đơn mode dùng `LASER`**, đầu thu Rx dùng **`PIN photodiode`**.',
-            tag: 'Truyền dẫn',
+            tag: 'Truyền dẫn [Ngoài KTHP]',
           },
           {
             id: 'csc10008-review-fc26',
-            question: 'Thiết bị nào mở rộng CD, thiết bị nào tách CD, và thiết bị nào tách cả BD?',
+            question: '[Ngoài trọng tâm KTHP] Thiết bị nào mở rộng CD, thiết bị nào tách CD (ngoài KTHP), và thiết bị nào tách cả BD (trọng tâm KTHP)?',
             answer: '**Mở rộng CD:** Repeater, Hub (Tầng 1). **Tách CD (nhưng vẫn chung BD):** Bridge, Switch L2 (Tầng 2). **Tách cả CD lẫn BD:** Router, Switch L3 và Switch chia VLAN (Tầng 3).',
-            tag: 'Thiết bị mạng',
+            tag: 'Thiết bị mạng [CD: Ngoài KTHP]',
           },
         ],
       },
       {
         id: 'CSC10008-review-t4',
         title:
-          'Ngân hàng Bài tập Tính toán Trắc nghiệm — IPv4 Subnetting, VLSM & Bảng Định tuyến',
+          'Ngân hàng Bài tập Tính toán Trắc nghiệm — IPv4 Subnetting & VLSM (< 10 câu KTHP) · [Ngoài trọng tâm KTHP] Bảng Định tuyến',
         summary:
-          'Giải chi tiết và kiểm chứng 100% toàn bộ bài tập chia mạng con từ exercise.pdf (3 bài luyện tập + 2 quy trình chuẩn hóa Kiểu 1 & Kiểu 2), 3 bài Subnet/VLSM từ MMT_OnThi_15Phut.pdf, Phần 3 Tong_hop và bài tập cấu hình định tuyến tĩnh R1–R2 từ MMT.pdf (tr. 25).',
+          'Giải chi tiết và kiểm chứng 100% toàn bộ bài tập chia mạng con (Trong phạm vi KTHP, mật độ < 10 câu/đề 80 câu) từ exercise.pdf (3 bài luyện tập + 2 quy trình chuẩn hóa Kiểu 1 & Kiểu 2), 3 bài Subnet/VLSM từ MMT_OnThi_15Phut.pdf, Phần 3 Tong_hop và bài tập cấu hình định tuyến tĩnh R1–R2 [Ngoài trọng tâm KTHP] từ MMT.pdf (tr. 25).',
         keywords: [
           'ipv4',
           'subnetting',
@@ -1458,6 +1542,14 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
           'next hop',
         ],
         coreTheory: [
+          {
+            type: 'callout',
+            variant: 'info',
+            title: 'Phạm vi KTHP 80 câu: IPv4 Subnetting & VLSM (< 10 câu) · [Ngoài trọng tâm KTHP] Lập bảng định tuyến tĩnh',
+            content:
+              '- **✓ Trong phạm vi KTHP (mật độ `< 10` câu / đề 80 câu):** Các bài tính Subnet Mask, Network ID, Broadcast, số host khả dụng ($2^h - 2$), chia Subnet đều (Kiểu 1 & Kiểu 2) và chia VLSM tối ưu (`ex25–ex31`).\n' +
+              '- **× `[Ngoài trọng tâm KTHP]`:** Bài tập cấu hình **bảng định tuyến tĩnh** (`ex32`, `MMT.pdf` tr. 25) được giữ nguyên đầy đủ học liệu nhưng KHÔNG ra trong đề thi thử 80 câu.',
+          },
           {
             type: 'table',
             title: '1. Bảng tra nhanh Subnet Mask `/24` → `/32` & Các lớp IPv4 đặc biệt (MMT_OnThi_15Phut.pdf tr. 2 & Tong_hop Phần 3)',
@@ -1549,7 +1641,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
               method: 'Sắp xếp yêu cầu **giảm dần theo số host** $\\to$ cấp các block lớn trước (`/26` block 64), nối tiếp ngay sau Broadcast là block nhỏ hơn (`/27` block 32).',
             },
             {
-              signal: 'Đề cho sơ đồ 2 Router `R1–R2` nối `LAN 1` và `LAN 2`, yêu cầu điền bảng định tuyến tĩnh `(Destination, Out Interface, Next Hop)`.',
+              signal: '[Ngoài trọng tâm KTHP] Đề cho sơ đồ 2 Router `R1–R2` nối `LAN 1` và `LAN 2`, yêu cầu điền bảng định tuyến tĩnh `(Destination, Out Interface, Next Hop)`.',
               method: 'Đứng tại `R1` muốn tới mạng xa `LAN 2`: `Destination` = địa chỉ mạng `LAN 2`; `Out Interface` = IP cổng ra **của chính R1** hướng về R2; `Next Hop` = IP cổng vào **của R2** ở đầu bên kia dây nối.',
             },
           ],
@@ -1794,7 +1886,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
           },
           {
             id: 'csc10008-review-ex32',
-            title: '[MMT.pdf — Bài tập Định tuyến tĩnh R1–R2, tr. 25] Cấu hình bảng định tuyến cho LAN 1 và LAN 2',
+            title: '[Ngoài trọng tâm KTHP] [MMT.pdf — Bài tập Định tuyến tĩnh R1–R2, tr. 25] Cấu hình bảng định tuyến cho LAN 1 và LAN 2',
             difficulty: 'medium',
             problem:
               'Cho sơ đồ mạng trong `MMT.pdf` (tr. 25): **LAN 1** (`192.168.7.0/24`) nối vào cổng `192.168.7.1/24` của **Router R1**; **Router R1** nối với **Router R2** qua đường mạng `172.29.50.0/24` với cổng R1 là `172.29.50.7/24` và cổng R2 là `172.29.50.8/24`; **LAN 2** (`192.168.8.0/24`) nối vào cổng `192.168.8.1/24` của **Router R2**. Dòng định tuyến tĩnh đúng cần cấu hình tại **R1** (để LAN 1 tới được LAN 2) và tại **R2** (để LAN 2 tới được LAN 1) là gì?',
@@ -1833,7 +1925,7 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
           'Nhớ quy tắc VLSM: luôn sắp xếp các mạng con theo số host giảm dần trước khi gán block địa chỉ.',
           'Tính nhanh Network Address & Broadcast Address ở mọi prefix (`/17–/24` cắt octet 3, `/25–/30` cắt octet 4) mà không bị nhầm chỉ số subnet thứ $k$.',
           'Phân biệt chính xác IP Public, Private (`10/8`, `172.16/12`, `192.168/16`), Loopback (`127/8`) và Multicast (`224–239`).',
-          'Đọc bảng định tuyến tĩnh: phân biệt đúng `Destination Network`, `Out Interface` (cổng của mình) và `Next Hop` (cổng router kế).',
+          '[Ngoài trọng tâm KTHP] Đọc bảng định tuyến tĩnh: phân biệt đúng `Destination Network`, `Out Interface` (cổng của mình) và `Next Hop` (cổng router kế).',
           'Hiểu rõ trường hợp số subnet không phải lũy thừa của 2 (phải làm tròn lên lũy thừa 2 gần nhất, phần thừa để dự phòng).',
         ],
         flashcards: [
@@ -1875,9 +1967,9 @@ D_{\text{CS}} &\ge \max\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{\min}}\right\}, \q
           },
           {
             id: 'csc10008-review-fc33',
-            question: 'Trong bảng định tuyến tĩnh của Router R1 nối với R2, phân biệt `Out Interface` và `Next Hop`?',
+            question: '[Ngoài trọng tâm KTHP] Trong bảng định tuyến tĩnh của Router R1 nối với R2, phân biệt `Out Interface` và `Next Hop`?',
             answer: '`Out Interface` là địa chỉ/cổng đi ra **của chính R1**; `Next Hop` là địa chỉ IP cổng đi vào **của router kế tiếp (R2)** trên cùng liên kết vật lý.',
-            tag: 'Định tuyến tĩnh',
+            tag: 'Định tuyến tĩnh [Ngoài KTHP]',
           },
           {
             id: 'csc10008-review-fc34',

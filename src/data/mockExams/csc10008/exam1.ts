@@ -5,20 +5,20 @@ export const csc10008Exam1: MockExam = {
   subjectCode: 'CSC10008',
   title: 'Đề luyện chuẩn #01 — Nền tảng & Toàn diện Mạng máy tính',
   subtitle:
-    '80 câu trắc nghiệm (30 câu 1 chọn + 50 câu Nhiều lựa chọn) · 90 phút · Phủ chuẩn phạm vi Ch.1–Ch.5 theo Ques.pdf',
+    '80 câu trắc nghiệm (30 câu 1 chọn + 50 câu Nhiều lựa chọn) · 90 phút · Phạm vi KTHP chuẩn hóa · Subnet < 10 câu · Loại bỏ NIC, Modem, cáp quang, wireless, đồ hình, Collision/CSMA chi tiết và lập bảng định tuyến',
   yearLabel:
-    'Bộ 5 Đề chuẩn 80 câu / 90 phút (Biên soạn từ 25 PDF CSC10008 · Cấu trúc Ques.pdf)',
+    'Bộ 5 Đề chuẩn 80 câu / 90 phút (Phạm vi KTHP chuẩn hóa CSC10008 · MMT.pdf & 25 tài liệu môn học)',
   format: 'mcq',
   durationMinutes: 90,
   totalPoints: 10,
   isDemo: false,
   basedOnPastExams: false,
   instructions: [
-    'Đề gồm **80 câu trắc nghiệm** làm trong **90 phút**, tổng điểm **10.0 điểm** (`0.125 điểm/câu`), thiết kế bám sát định hướng `Ques.pdf` và hệ thống 25 tài liệu CSC10008.',
-    '**Phần I — Câu 1–30 (`mcq_single`, `3.75 điểm`):** Trắc nghiệm **1 lựa chọn đúng duy nhất**, phủ đầy đủ lý thuyết nền tảng và bài toán tính toán trọng tâm Ch.1–Ch.5.',
-    '**Phần II — Câu 31–80 (`mcq_multi`, `6.25 điểm`):** Trắc nghiệm **nhiều lựa chọn**, mỗi câu có **2 đến 3 phát biểu ĐÚNG** — chỉ đạt điểm khi chọn đúng và đủ tất cả các phát biểu đúng (không thiếu, không dư).',
-    '**Phạm vi chuẩn hóa theo `Ques.pdf`:** Phủ trọn Ch.1–Ch.5 (Tầng Mạng chỉ bám slide tiếng Việt; đã **loại bỏ hoàn toàn** Dijkstra, Bellman-Ford, SDN/OpenFlow và cấu trúc bên trong Router).',
-    '**Lưu ý minh bạch về An ninh mạng:** Mục *An ninh mạng (slide tiếng Anh)* hiện chưa có tệp slide riêng trong `materials/CSC10008/`, nên các câu bảo mật chỉ bám phần đã có trong học liệu (Cookies & An toàn mạng, Firewall, Proxy, HTTPS/TLS, SSH vs Telnet).',
+    'Đề gồm **80 câu trắc nghiệm** làm trong **90 phút**, tổng điểm **10.0 điểm** (`0.125 điểm/câu`), biên soạn theo **Phạm vi KTHP chuẩn hóa** dựa trên `MMT.pdf` và hệ thống học liệu CSC10008.',
+    '**Phần I — Câu 1–30 (`mcq_single`, `3.75 điểm`):** Trắc nghiệm **1 lựa chọn đúng duy nhất**, bao phủ lý thuyết trọng tâm và bài toán tính toán cốt lõi (hiệu năng, HTTP RTT, P2P/C-S, TCP Seq/Ack & RTT & Congestion, IPv4 Fragmentation, Subnet `< 10` câu, IPv6 RFC 5952, CRC, Hamming, bảng CAM Switch).',
+    '**Phần II — Câu 31–80 (`mcq_multi`, `6.25 điểm`):** Trắc nghiệm **nhiều lựa chọn**, gồm đúng **25 câu 2 đáp án đúng** và **25 câu 3 đáp án đúng** — chỉ đạt điểm khi chọn đúng và đủ tất cả các phát biểu đúng (không thiếu, không dư).',
+    '**Phạm vi KTHP chuẩn hóa (`Subnet < 10 câu`):** Tập trung vào Switch, Router, VLAN, Bridge, địa chỉ MAC, bảng CAM; tầng Application (6 dịch vụ, HTTP/1.1–2–3, stateful/stateless, Port, DNS UDP/TCP, ICANN, phân cấp DNS, Web Cache `If-Modified-Since`, Cookie, HTTPS, SMTP/POP3/IMAP); Proxy–Firewall; TCP bắt tay 3 bước & Header; IPv6 (đặc điểm, rút gọn); Subnet (`< 10` câu) và khái niệm cơ bản. Đã **loại bỏ hoàn toàn** NIC, Modem, cáp quang/media vật lý, chuẩn wireless, đồ hình mạng, Collision/CSMA chi tiết, lập bảng định tuyến/LPM/Route Aggregation, Dijkstra, Bellman-Ford, SDN/OpenFlow và cấu trúc bên trong Router.',
+    '**Lưu ý minh bạch về An ninh mạng:** Các câu bảo mật bám sát phần đã có trong học liệu CSC10008 (Cookies & An toàn mạng, Firewall L3/L4 vs L7, Forward/Reverse/Transparent Proxy, HTTPS/TLS, SSH vs Telnet, SYN Flood/SYN Cookies).',
   ],
   questions: [
     // =========================================================================
@@ -214,47 +214,55 @@ d_{\text{nodal}} &= d_{\text{proc}} + d_{\text{queue}} + d_{\text{trans}} + d_{\
       kind: 'mcq_single',
       points: 0.125,
       prompt:
-        'Cho sơ đồ mạng gồm **1 Router trung tâm** (3 cổng Ethernet đang nối mạng), **2 Switch Layer 2** (chưa chia VLAN) và **2 Hub Layer 1** như hình dưới đây. Hệ thống mạng này có tổng cộng bao nhiêu **Collision Domain (CD)** và bao nhiêu **Broadcast Domain (BD)**?',
+        'Cho một **Switch Layer 2** có **bảng CAM (`Content Addressable Memory`) ban đầu hoàn toàn rỗng**, kết nối 4 máy trạm `A, B, C, D` lần lượt vào các cổng `Port 1..4` như hình dưới đây. Xét tuần tự 2 khung Ethernet Unicast: **(Bước 1)** `Host A` gửi khung tới `Host C` (`Src = MAC_A, Dst = MAC_C`), ngay sau đó **(Bước 2)** `Host C` gửi khung phản hồi về `Host A` (`Src = MAC_C, Dst = MAC_A`). Sau khi hoàn tất cả 2 bước, nội dung **bảng CAM** và tập cổng nhận được khung ở từng bước là gì?',
       promptDiagram: `flowchart TB
-    R["Router trung tam (3 cong)"]
-    R --- SW1["Switch 1 (L2)"]
-    R --- HUB2["Hub 2 (L1)"]
-    R --- SW2["Switch 2 (L2)"]
-    SW1 --- PC1["PC1"]
-    SW1 --- PC2["PC2"]
-    SW1 --- HUB1["Hub 1 (L1)"]
-    HUB1 --- G1["PC3, PC4, PC5 (3 PC)"]
-    HUB2 --- G2["PC6..PC9 (4 PC)"]
-    SW2 --- PC10["PC10"]
-    SW2 --- PC11["PC11"]
-    SW2 --- PC12["PC12"]`,
+    SW["Switch Layer 2 (Bang CAM ban dau rong)"]
+    SW ---|"Port 1"| A["Host A (MAC_A)"]
+    SW ---|"Port 2"| B["Host B (MAC_B)"]
+    SW ---|"Port 3"| C["Host C (MAC_C)"]
+    SW ---|"Port 4"| D["Host D (MAC_D)"]`,
       options: [
-        { label: 'A', text: '`7` Collision Domains và `3` Broadcast Domains', isCorrect: false },
-        { label: 'B', text: '`9` Collision Domains và `3` Broadcast Domains', isCorrect: true },
-        { label: 'C', text: '`14` Collision Domains và `3` Broadcast Domains', isCorrect: false },
-        { label: 'D', text: '`9` Collision Domains và `1` Broadcast Domain', isCorrect: false },
+        {
+          label: 'A',
+          text: 'Bảng CAM chỉ lưu `(MAC_C → Port 3)`; Bước 1 Forwarding trực tiếp ra `Port 3`; Bước 2 Flooding ra `Port 1, Port 2, Port 4`.',
+          isCorrect: false,
+        },
+        {
+          label: 'B',
+          text: 'Bảng CAM có `2` mục `(MAC_A → Port 1)` và `(MAC_C → Port 3)`; Bước 1 **Flooding** ra `Port 2, Port 3, Port 4`; Bước 2 **Forwarding** duy nhất ra `Port 1`.',
+          isCorrect: true,
+        },
+        {
+          label: 'C',
+          text: 'Bảng CAM học đủ cả `4` mục `(MAC_A..MAC_D)`; Bước 1 **Flooding** ra cả `4` cổng (`Port 1..Port 4`); Bước 2 **Forwarding** ra `Port 1`.',
+          isCorrect: false,
+        },
+        {
+          label: 'D',
+          text: 'Bảng CAM có `2` mục `(MAC_A → Port 1)` và `(MAC_C → Port 3)`; Bước 1 Switch **Filtering (hủy)** khung vì chưa biết `MAC_C` nên `Host C` không nhận được khung.',
+          isCorrect: false,
+        },
       ],
       thinkingSteps: [
-        'Chỉ **Router** tách Broadcast Domain (Switch L2 chưa chia VLAN và Hub không tách BD) ⇒ Router có `3` cổng kết nối nên có đúng `3` BD.',
-        'Mỗi liên kết nối vào cổng Switch/Router là `1` CD riêng (kể cả `Router–SW1` và `Router–SW2`!), còn toàn bộ cụm Hub + các PC gắn vào nó chỉ gộp thành `1` CD duy nhất.',
+        'Switch luôn tự học (**Self-learning**) vào bảng **CAM** từ địa chỉ **`Src MAC`** + cổng vào của mỗi khung đi tới.',
+        'Bước 1 (`A → C`): học `(MAC_A → Port 1)`, tra `MAC_C` chưa có ⇒ **Flooding** ra mọi cổng trừ cổng vào (`Port 2, 3, 4`). Bước 2 (`C → A`): học `(MAC_C → Port 3)`, tra `MAC_A` đã có ở `Port 1` ⇒ **Forwarding** duy nhất ra `Port 1`.',
       ],
       solutionSteps: [
         {
           type: 'bullets',
-          title: 'Đếm chi tiết từng nhánh (Đáp án B: 9 CD · 3 BD)',
+          title: 'Truy vết bảng CAM và chuyển tiếp từng bước (Đáp án B)',
           items: [
-            '**Broadcast Domain = 3:** Tương ứng 3 cổng đang kết nối của Router trung tâm.',
-            '**Nhánh 1 (`Router – SW1`):** `1` (link `R–SW1`) + `2` (`PC1, PC2`) + `1` (toàn bộ cụm `SW1–Hub1–PC3..PC5`) = **`4` CD**.',
-            '**Nhánh 2 (`Router – Hub2`):** Toàn bộ cụm `R–Hub2–PC6..PC9` dùng chung **`1` CD**.',
-            '**Nhánh 3 (`Router – SW2`):** `1` (link `R–SW2`) + `3` (`PC10, PC11, PC12`) = **`4` CD**. Tổng: `4 + 1 + 4 = 9` CD. Loại **A** (quên 2 link `R–SW1`, `R–SW2`); loại **C** (tách nhầm cổng của Hub); loại **D** (quên Router tách BD).',
+            '**Bước 1 (`Host A → Host C`, vào `Port 1`):** Switch ghi `(MAC_A → Port 1)` vào bảng CAM. Vì `MAC_C` chưa tồn tại trong bảng CAM, Switch thực hiện **Flooding** đẩy khung ra tất cả cổng còn lại (`Port 2, Port 3, Port 4`, **không** gửi ngược ra `Port 1`).',
+            '**Bước 2 (`Host C → Host A`, vào `Port 3`):** Switch ghi `(MAC_C → Port 3)` vào bảng CAM. Tra `MAC_A` thấy ánh xạ ở `Port 1` (khác cổng vào `Port 3`) ⇒ Switch thực hiện **Forwarding** đích danh duy nhất ra **`Port 1`**.',
+            '**Kết luận:** Chọn **B**. Loại **A** (học nhầm từ `Dst MAC` và đảo 2 bước); loại **C** (`Host B, D` chưa phát khung nào nên Switch không thể học và Flooding không gửi ngược cổng vào); loại **D** (chưa có `Dst MAC` trong bảng CAM thì **Flooding**, không phải Filtering).',
           ],
         },
       ],
       pitfalls: [
-        'Bẫy kinh điển: quên đếm đoạn dây nối trực tiếp `Router–Switch` là một Collision Domain riêng.',
+        'Hai bẫy phổ biến với bảng CAM: (1) Flooding **không bao giờ** gửi ngược lại cổng nhận vào; (2) Chỉ khi `Dst MAC` nằm trên **cùng cổng vào** Switch mới hủy (**Filtering**), còn chưa biết thì phải **Flooding**.',
       ],
       relatedTopicId: 'CSC10008-c1-t4',
-      sourceTag: 'Đề chuẩn #01 · Ch.1 Thiết bị mạng',
+      sourceTag: 'Đề chuẩn #01 · Ch.1 Switch & Bảng CAM',
     },
 
     // ----------------------- CHƯƠNG 2 (CÂU 6–12) -----------------------------
@@ -946,32 +954,33 @@ N_{\max}^{(\text{SR})} &= 2^{4 - 1} = 8 \qquad (N_{\text{send}} + N_{\text{recv}
       kind: 'mcq_single',
       points: 0.125,
       prompt:
-        'Một Router có bảng định tuyến gồm 4 mục CIDR:\n- `192.168.0.0/22` → **Interface 0**\n- `192.168.2.0/24` → **Interface 1**\n- `192.168.2.128/25` → **Interface 2**\n- `0.0.0.0/0` (Default) → **Interface 3**\n\nTheo quy tắc **Longest Prefix Matching (LPM)**, hai gói tin có IP đích lần lượt là `192.168.2.150` và `192.168.3.10` sẽ được chuyển tiếp ra cặp cổng nào?',
+        'Cho địa chỉ **IPv6** đầy đủ 128-bit: `2001:0db8:0000:0000:0042:0000:0000:0000`. Theo quy tắc rút gọn chuẩn hóa **RFC 5952** (bỏ chữ số `0` đầu mỗi nhóm 16-bit và dùng `::` đúng 1 lần thay cho chuỗi nhóm `0` liên tiếp **dài nhất**), dạng rút gọn chuẩn nhất là phương án nào?',
       options: [
-        { label: 'A', text: '`Interface 1` và `Interface 3`', isCorrect: false },
-        { label: 'B', text: '`Interface 2` và `Interface 0`', isCorrect: true },
-        { label: 'C', text: '`Interface 0` và `Interface 0`', isCorrect: false },
-        { label: 'D', text: '`Interface 2` và `Interface 3`', isCorrect: false },
+        { label: 'A', text: '`2001:db8::42:0:0:0`', isCorrect: false },
+        { label: 'B', text: '`2001:db8:0:0:42::`', isCorrect: true },
+        { label: 'C', text: '`2001:db8::42::`', isCorrect: false },
+        { label: 'D', text: '`201:db8:0:0:42::`', isCorrect: false },
       ],
       thinkingSteps: [
-        'Xác định phạm vi của `192.168.0.0/22`: bước nhảy ở octet 3 là ' +
-          String.raw`$2^{24-22} = 4$` +
-          ', phủ toàn bộ `192.168.0.0 – 192.168.3.255`.',
-        'So khớp từng IP đích và chọn mục có độ dài tiền tố (`/prefix`) lớn nhất.',
+        'Bước 1 — Bỏ chữ số `0` đứng đầu mỗi nhóm 16-bit (giữ ít nhất `1` chữ số `0`, không xóa số `0` ở giữa/cuối): `2001:db8:0:0:42:0:0:0`.',
+        'Bước 2 — So sánh độ dài 2 chuỗi nhóm `0` liên tiếp: chuỗi bên trái dài **`2` nhóm** (`0:0`), chuỗi bên phải dài **`3` nhóm** (`0:0:0`) ⇒ theo RFC 5952 bắt buộc thay chuỗi dài nhất bên phải bằng `::` ⇒ `2001:db8:0:0:42::`.',
       ],
       solutionSteps: [
         {
           type: 'bullets',
-          title: 'So khớp LPM cho 2 gói tin (Đáp án B)',
+          title: 'Chuẩn hóa rút gọn IPv6 theo RFC 5952 (Đáp án B)',
           items: [
-            '**Gói 1 (`192.168.2.150`):** Khớp cả `/22`, `/24`, `/25` (`128..255`) và `/0`. Tiền tố dài nhất là **`/25`** ⇒ **`Interface 2`**.',
-            '**Gói 2 (`192.168.3.10`):** Không khớp `/24` hay `/25` (octet 3 khác `2`), nhưng nằm trong `192.168.0.0/22` (`0..3`) và `/0`. Tiền tố dài nhất là **`/22`** ⇒ **`Interface 0`**.',
-            'Chọn **B**. Loại **A, C** (dừng sớm ở prefix ngắn hơn); loại **D** (quên `192.168.3.10` thuộc `/22`).',
+            '**Rút gọn chữ số `0` đầu mỗi nhóm:** `2001:0db8:0000:0000:0042:0000:0000:0000` → `2001:db8:0:0:42:0:0:0`.',
+            '**Chọn chuỗi nhóm `0` dài nhất để thay `::`:** Chuỗi cuối gồm `3` nhóm `0` liên tiếp (dài hơn chuỗi `2` nhóm `0` ở giữa) ⇒ thay chuỗi cuối thành `::` cho kết quả chuẩn RFC 5952 là **`2001:db8:0:0:42::`**.',
+            'Chọn **B**. Loại **A** (nén chuỗi ngắn hơn `2` nhóm thay vì chuỗi dài nhất `3` nhóm — sai chuẩn RFC 5952); loại **C** (dùng `::` hai lần — bất hợp lệ); loại **D** (xóa nhầm chữ số `0` ở giữa `2001`).',
           ],
         },
       ],
-      relatedTopicId: 'CSC10008-c4-t3',
-      sourceTag: 'Đề chuẩn #01 · Ch.4 Routing Table LPM',
+      pitfalls: [
+        'Chỉ khi hai chuỗi `0` có độ dài **bằng nhau** mới ưu tiên chuỗi bên trái; khi chuỗi bên phải **dài hơn** (`3 > 2`), RFC 5952 bắt buộc thay chuỗi dài hơn bằng `::`!',
+      ],
+      relatedTopicId: 'CSC10008-c4-t4',
+      sourceTag: 'Đề chuẩn #01 · Ch.4 IPv6 RFC 5952',
     },
     {
       id: 'mock-csc10008-e1-q23',
@@ -1134,32 +1143,55 @@ c_4 &= b_4 \oplus b_5 \oplus b_6 \oplus b_7 = 0 \oplus 1 \oplus 1 \oplus 0 = 0 \
       section: 'Phần I — Trắc nghiệm 1 lựa chọn (Câu 1–30 · 0.125 điểm/câu = 3.75 điểm)',
       kind: 'mcq_single',
       points: 0.125,
-      prompt: String.raw`Một mạng LAN chạy giao thức **CSMA/CD** có tốc độ truyền $R = 10\ \text{Mbps}$, khoảng cách tối đa giữa hai trạm là $d = 2\,500\ \text{m}$ và vận tốc lan truyền tín hiệu $s = 2 \times 10^8\ \text{m/s}$. Để đảm bảo phát hiện đụng độ thành công, kích thước khung tối thiểu $L_{\min}$ (tính theo **bit**) bằng bao nhiêu, và sau lần đụng độ thứ **$n = 4$**, tập giá trị nguyên $K$ trong **Binary Exponential Backoff** là tập nào?`,
+      prompt:
+        'Trong quá trình thiết lập kết nối **TCP bắt tay 3 bước (`SYN → SYN-ACK → ACK`)**, Client gửi gói bước 1 `SYN` (`Seq = 1000, Len = 0`) và Server phản hồi bước 2 `SYN-ACK` (`Seq = 5200, Ack = 1001, Len = 0`). Sau đó Client hoàn tất bước 3 bằng gói `ACK` thuần (`Len = 0`), rồi gửi ngay một TCP segment mang **`400` bytes dữ liệu đầu tiên** và được Server gửi gói `ACK` (`Len = 0`) xác nhận. Bộ giá trị đúng của **(1) gói bước 3 (`ACK` thuần)**, **(2) segment `400` bytes của Client**, và **(3) gói `ACK` xác nhận của Server** lần lượt là gì?',
       options: [
-        { label: 'A', text: String.raw`$L_{\min} = 250\ \text{bits}$ · $K \in \{0, 1, \dots, 15\}$`, isCorrect: true },
-        { label: 'B', text: String.raw`$L_{\min} = 125\ \text{bits}$ · $K \in \{0, 1, \dots, 15\}$`, isCorrect: false },
-        { label: 'C', text: String.raw`$L_{\min} = 250\ \text{bits}$ · $K \in \{0, 1, \dots, 16\}$`, isCorrect: false },
-        { label: 'D', text: String.raw`$L_{\min} = 500\ \text{bits}$ · $K \in \{1, 2, \dots, 16\}$`, isCorrect: false },
+        {
+          label: 'A',
+          text: '(1) `ACK=1 (SYN=0), Seq=1001, Ack=5201` · (2) `ACK=1, Seq=1001, Ack=5201` · (3) `ACK=1, Seq=5201, Ack=1401`',
+          isCorrect: true,
+        },
+        {
+          label: 'B',
+          text: '(1) `ACK=1 (SYN=0), Seq=1001, Ack=5201` · (2) `ACK=1, Seq=1002, Ack=5201` · (3) `ACK=1, Seq=5201, Ack=1402`',
+          isCorrect: false,
+        },
+        {
+          label: 'C',
+          text: '(1) `SYN=1, ACK=1, Seq=1001, Ack=5200` · (2) `ACK=1, Seq=1001, Ack=5200` · (3) `ACK=1, Seq=5200, Ack=1401`',
+          isCorrect: false,
+        },
+        {
+          label: 'D',
+          text: '(1) `ACK=1 (SYN=0), Seq=1000, Ack=5201` · (2) `ACK=1, Seq=1000, Ack=5201` · (3) `ACK=1, Seq=5201, Ack=1400`',
+          isCorrect: false,
+        },
       ],
       thinkingSteps: [
-        String.raw`Áp dụng điều kiện phát hiện đụng độ CSMA/CD: $L_{\min}/R = 2d/s \implies L_{\min} = \dfrac{2 d R}{s}$.`,
-        String.raw`Binary Exponential Backoff với $n = 4 \le 10$: $K \in \{0, 1, \dots, 2^4 - 1\} = \{0, 1, \dots, 15\}$.`,
+        'Cờ `SYN` tiêu tốn **`1` số thứ tự ảo** ở cả hai chiều (`1000 → 1001` cho Client và `5200 → 5201` cho Server), còn gói `ACK` thuần (`Len = 0, SYN = 0, FIN = 0`) tiêu tốn **`0` số thứ tự**!',
+        'Do đó segment `400` bytes đầu tiên của Client vẫn bắt đầu tại `Seq = 1001` (gồm các byte `1001..1400`), nên Server trả `Ack = 1001 + 400 = 1401`.',
       ],
       solutionSteps: [
         {
-          type: 'formula',
-          title: 'Tính L_min và tập chọn K trong CSMA/CD (Đáp án A)',
-          formula: String.raw`\begin{aligned}
-d_{\text{prop}} &= \frac{2\,500}{2 \times 10^8} = 12.5\ \mu\text{s}, \qquad 2\,d_{\text{prop}} = 25\ \mu\text{s} \\
-L_{\min} &= \frac{2 d R}{s} = 25 \times 10^{-6} \times 10 \times 10^6 = 250\ \text{bits} \\
-n = 4 &\implies K \in \{0, 1, \dots, 2^{\min(4, 10)} - 1\} = \{0, 1, \dots, 15\}
-\end{aligned}`,
-          condition:
-            'Chọn A. Loại B (quên nhân 2 cho thời gian khứ hồi 2*d/s); loại C, D (nhầm cận trên của K là 2^4 = 16 thay vì 2^4 - 1 = 15 hoặc sai L_min).',
+          type: 'table',
+          title: 'Truy vết đầy đủ TCP 3-Way Handshake + 400 bytes đầu tiên (Đáp án A)',
+          headers: ['Bước', 'Chiều', 'Cờ bật', 'Seq', 'Ack', 'Payload (Len)'],
+          rows: [
+            ['Bước 1', 'Client → Server', '`SYN=1`', '`1000`', '—', '`0 B` (`SYN` tốn `1`)'],
+            ['Bước 2', 'Server → Client', '`SYN=1, ACK=1`', '`5200`', '`1001`', '`0 B` (`SYN` tốn `1`)'],
+            ['**Bước 3 (1)**', 'Client → Server', '**`ACK=1` (`SYN=0`)**', '**`1001`**', '**`5201`**', '`0 B` (`ACK` tốn `0`)'],
+            ['**Dữ liệu (2)**', 'Client → Server', '**`ACK=1`**', '**`1001`**', '**`5201`**', '`400 B` (`1001..1400`)'],
+            ['**Xác nhận (3)**', 'Server → Client', '**`ACK=1`**', '**`5201`**', '**`1401`**', '`0 B` (`1001 + 400`)'],
+          ],
+          content:
+            'Chọn **A**. Loại **B** (bẫy nhầm gói `ACK` thuần ở bước 3 tiêu tốn `1` số thứ tự làm lệch thành `1002/1402`); loại **C** (quên `SYN` của Server tốn `1` số thứ tự và bật thừa `SYN=1` ở bước 3); loại **D** (quên `SYN` của Client tốn `1` số thứ tự).',
         },
       ],
-      relatedTopicId: 'CSC10008-c5-t3',
-      sourceTag: 'Đề chuẩn #01 · Ch.5 CSMA/CD',
+      pitfalls: [
+        'Bẫy kinh điển nhất của TCP Handshake: gói `ACK` thuần bước 3 tiêu tốn **`0` số thứ tự**, nên segment dữ liệu đầu tiên ngay sau đó giữ nguyên **`Seq = ISN_client + 1 = 1001`** chứ KHÔNG tăng lên `1002`!',
+      ],
+      relatedTopicId: 'CSC10008-c3-t3',
+      sourceTag: 'Đề chuẩn #01 · Ch.3 TCP 3-Way Handshake',
     },
     {
       id: 'mock-csc10008-e1-q28',
@@ -1168,46 +1200,45 @@ n = 4 &\implies K \in \{0, 1, \dots, 2^{\min(4, 10)} - 1\} = \{0, 1, \dots, 15\}
       kind: 'mcq_single',
       points: 0.125,
       prompt:
-        'So sánh các giao thức điều khiển đa truy cập (**MAC**) trên môi trường truyền dùng chung, phát biểu nào sau đây **ĐÚNG**?',
+        'Dựa theo tài liệu `MMT.pdf` (tr. 33 & 38–39) về **3 chế độ chuyển mạch của Switch**, lý do sắp xếp địa chỉ trong **khung Ethernet**, và sự khác biệt giữa **Bridge** với **Switch**, phát biểu nào sau đây **ĐÚNG**?',
       options: [
         {
           label: 'A',
-          text: String.raw`Hiệu suất cực đại của **Pure ALOHA** ($37\%$) cao gấp đôi **Slotted ALOHA** ($18\%$) vì không phải chờ đầu khe thời gian.`,
+          text: 'Chế độ **Cut-through** đọc đủ toàn bộ khung và kiểm tra `CRC-32` trước khi chuyển tiếp; còn **Bridge** có khả năng tự tìm đường đi tối ưu khi giữa hai nhánh có nhiều tuyến song song.',
           isCorrect: false,
         },
         {
           label: 'B',
-          text: 'Trong **CDMA**, bit `0` được ánh xạ sang giá trị `0` và bit `1` ánh xạ sang `+1` trước khi nhân với chuỗi mã chip.',
+          text: 'Khung Ethernet đặt `Src MAC` đứng trước `Dest MAC` giống gói tin IP; chế độ **Fragment-free** chỉ đọc `14 bytes` đầu tiên rồi đẩy đi ngay không kiểm tra độ dài khung.',
           isCorrect: false,
         },
         {
           label: 'C',
-          text:
-            String.raw`**Slotted ALOHA** đạt hiệu suất cực đại $1/e \approx 37\%$ (gấp đôi Pure ALOHA $1/(2e) \approx 18\%$); **Wi-Fi (802.11)** dùng **CSMA/CA** kết hợp ACK tầng 2 và tùy chọn ` +
-            '`RTS/CTS` để khắc phục bài toán trạm ẩn (*Hidden Terminal*).',
+          text: 'Khung Ethernet đặt **`Dest MAC` đứng trước `Src MAC`** để Switch ở chế độ **Cut-through** chỉ cần đọc **`14 bytes` đầu** (`8 B` Preamble + `6 B` `Dest MAC`) là chuyển tiếp ngay (nhanh nhưng không kiểm lỗi); **Store-and-forward** đọc hết khung và kiểm lỗi `FCS`; **Fragment-free** đọc `64 bytes` đầu; còn **Switch** là một **Bridge nhiều cổng** dùng bảng **CAM**, hỗ trợ full-duplex (trong khi **Bridge** chỉ nối 2 nhánh vật lý và không tìm được đường tối ưu).',
           isCorrect: true,
         },
         {
           label: 'D',
-          text: String.raw`**TDMA** và **FDMA** đạt hiệu suất tối đa $100\%$ ngay cả khi chỉ có $1$ nút duy nhất có dữ liệu cần gửi trên toàn mạng.`,
+          text: 'Khi máy gửi và máy nhận nằm trên **cùng một nhánh mạng (segment)**, **Bridge** vẫn chuyển khung sang nhánh còn lại; còn **Switch Layer 2** hoạt động ở Tầng 1 nên không duy trì bảng ánh xạ địa chỉ MAC.',
           isCorrect: false,
         },
       ],
       thinkingSteps: [
-        String.raw`Slotted ALOHA ($1/e \approx 37\%$) gấp đôi Pure ALOHA ($1/(2e) \approx 18\%$); Wi-Fi dùng **CSMA/CA** (` +
-          '`RTS/CTS`, ACK) do không thể nghe đụng độ khi phát và gặp Hidden Terminal.',
-        'Trong CDMA, bit `0` ánh xạ sang **`-1`** (không phải `0`); còn TDMA/FDMA khi chỉ 1 nút phát thì nút đó vẫn bị giới hạn tối đa ' +
-          String.raw`$R/N$.`,
+        'Đối chiếu `MMT.pdf` tr. 33 & 39: `Dest MAC` đặt trước `Src MAC` riêng ở Tầng Data Link để **Cut-through** chỉ đọc `14 bytes` (`8 B` Preamble + `6 B` `Dest MAC`) là chuyển đi ngay; **Store-and-forward** đọc toàn bộ khung và kiểm lỗi `FCS`; **Fragment-free** đọc `64 bytes` đầu.',
+        'Đối chiếu `MMT.pdf` tr. 38–39: **Bridge** nối 2 nhánh, hủy khung nếu trạm nhận cùng segment, không tìm đường tối ưu; **Switch** là Bridge nhiều cổng dùng bảng **CAM (`MAC–Port`)**, hỗ trợ full-duplex.',
       ],
       solutionSteps: [
         {
           type: 'text',
           content:
-            'Chọn **C**. Loại **A** (đảo ngược hiệu suất Slotted và Pure ALOHA); loại **B** (trong CDMA bit `0` ánh xạ sang `-1` để phân biệt với trạng thái im lặng `0`); loại **D** (đó là nhược điểm cố hữu của nhóm Channel Partitioning khi tải nhẹ).',
+            'Chọn **C**. Loại **A** (đảo ngược Cut-through với Store-and-forward, đồng thời Bridge không tìm được đường đi tối ưu); loại **B** (khung Ethernet đặt `Dest MAC` trước `Src MAC`, còn `14 bytes` là của Cut-through chứ không phải Fragment-free `64 bytes`); loại **D** (Bridge hủy khung cùng segment và Switch hoạt động ở Tầng 2/3 với bảng CAM).',
         },
       ],
-      relatedTopicId: 'CSC10008-c5-t3',
-      sourceTag: 'Đề chuẩn #01 · Ch.5 MAC Protocols',
+      pitfalls: [
+        'Phân biệt thứ tự địa chỉ theo tầng (`MMT.pdf` tr. 33): Tầng 4 (`Src Port → Dst Port`), Tầng 3 (`Src IP → Dst IP`), riêng **Tầng 2 Ethernet (`Dest MAC → Src MAC`)** để tối ưu chế độ Cut-through `14 bytes`!',
+      ],
+      relatedTopicId: 'CSC10008-c5-t4',
+      sourceTag: 'Đề chuẩn #01 · Ch.5 Switch Modes & Bridge',
     },
     {
       id: 'mock-csc10008-e1-q29',
@@ -1456,46 +1487,46 @@ n = 4 &\implies K \in \{0, 1, \dots, 2^{\min(4, 10)} - 1\} = \{0, 1, \dots, 15\}
       kind: 'mcq_multi',
       points: 0.125,
       prompt:
-        '**(Chọn tất cả các phát biểu ĐÚNG)** Về **4 Đồ hình mạng (Bus, Star, Ring, Mesh)** và khái niệm đồ hình vật lý/logic:',
+        '**(Chọn tất cả các phát biểu ĐÚNG)** Về **các khái niệm cơ bản mạng máy tính** (`LAN/MAN/WAN`, `Intranet/Extranet/Internet` và 4 kiểu truyền dữ liệu theo `MMT.pdf` tr. 4–5):',
       options: [
         {
           label: 'A',
-          text: 'Trong đồ hình **Star**, chỉ cần 1 máy tính trạm đầu cuối bị hỏng card mạng là toàn bộ hệ thống mạng lập tức ngừng hoạt động.',
-          isCorrect: false,
-        },
-        {
-          label: 'B',
-          text: 'Đồ hình **Bus** tiết kiệm cáp nhưng khó khoanh vùng sự cố, hai đầu cáp trục cần **Terminator** và đứt cáp trục sẽ ảnh hưởng nhiều máy; đồ hình **Mesh** có độ dự phòng cao nhất nhưng chi phí cáp rất đắt.',
+          text: 'Theo phạm vi địa lý, **LAN** (phòng máy/công ty) có tốc độ cao, chi phí thấp, ít lỗi; **MAN** (quận/thành phố) có tốc độ, chi phí và tỷ lệ lỗi ở mức trung bình; **WAN** (quốc gia/quốc tế) có tốc độ thấp hơn, chi phí cao và nhiều lỗi hơn.',
           isCorrect: true,
         },
         {
+          label: 'B',
+          text: '**Intranet** là mạng mở công khai toàn cầu không cần kiểm soát truy cập, còn **Extranet** chỉ cho phép duy nhất các máy tính nội bộ trong cùng một phòng máy liên lạc với nhau mà không cần xác thực.',
+          isCorrect: false,
+        },
+        {
           label: 'C',
-          text: 'Đồ hình vật lý (*Physical Topology*) và đồ hình logic (*Logical Topology*) luôn luôn phải trùng nhau tuyệt đối trên mọi thiết bị mạng.',
+          text: 'Trong 4 kiểu truyền dữ liệu, **Anycast** gửi đồng thời tới **tất cả** mọi nút trong mạng LAN, còn **Unicast** gửi tới một nhóm nút đã đăng ký chung địa chỉ nhóm.',
           isCorrect: false,
         },
         {
           label: 'D',
-          text: 'Trong đồ hình **Star**, điểm yếu lớn nhất là **Single Point of Failure** tại thiết bị trung tâm; còn trong đồ hình **Ring**, 1 máy hoặc 1 đoạn cáp hỏng có thể làm gián đoạn cả vòng.',
+          text: 'Theo phạm vi hoạt động, **Intranet** là mạng nội bộ, **Extranet** là mạng nội bộ cho phép đối tác bên ngoài truy cập qua **xác thực**, còn **Internet** là mạng toàn cầu; theo kiểu truyền: **Unicast** (`1 → 1`), **Broadcast** (`1 → tất cả`), **Multicast** (`1 → cả nhóm`) và **Anycast** (`1 → 1 nút đại diện trong nhóm`).',
           isCorrect: true,
         },
       ],
       thinkingSteps: [
-        'B và D khớp đúng bảng ưu/nhược điểm 4 Topology trên Slide 44 (`01 - Overview.pdf`).',
-        'A sai vì ở Star chỉ hỏng **nút trung tâm** mới sập mạng (1 máy trạm hỏng không ảnh hưởng); C sai vì mạng dùng Hub đi dây vật lý **Star** nhưng hoạt động logic kiểu **Bus**!',
+        'A và D khớp hoàn toàn bảng phân loại `LAN/MAN/WAN`, `Intranet/Extranet/Internet` và 4 kiểu truyền (`Unicast/Broadcast/Multicast/Anycast`) trong `MMT.pdf` tr. 4.',
+        'B tráo đổi khái niệm `Internet`/`Intranet`/`Extranet`; C tráo đổi `Anycast` với `Broadcast` và `Unicast` với `Multicast`.',
       ],
       solutionSteps: [
         {
           type: 'bullets',
-          title: 'Đáp án đúng: B, D',
+          title: 'Đáp án đúng: A, D',
           items: [
-            '**B, D — ĐÚNG:** Chính xác theo đặc điểm Bus (Terminator), Mesh (dự phòng cao nhất, đắt nhất), Star (phụ thuộc nút trung tâm) và Ring (1 nút hỏng ảnh hưởng cả vòng).',
-            '**A — SAI:** Trong Star, 1 máy trạm hỏng không ảnh hưởng các máy khác.',
-            '**C — SAI:** Đồ hình vật lý (cách đi dây) và đồ hình logic (đường đi dữ liệu) có thể khác nhau (VD: mạng dùng Hub đấu dây Star nhưng phát quảng bá như Bus).',
+            '**A, D — ĐÚNG:** Chính xác theo phân loại mạng theo địa lý (`LAN/MAN/WAN`), theo phạm vi hoạt động (`Intranet/Extranet/Internet`) và 4 phương thức truyền dữ liệu (`Unicast, Broadcast, Multicast, Anycast`).',
+            '**B — SAI:** Mạng công khai toàn cầu là **Internet**; **Intranet** là mạng nội bộ và **Extranet** mở rộng có xác thực cho đối tác bên ngoài.',
+            '**C — SAI:** Truyền `1 → tất cả` là **Broadcast**, `1 → cả nhóm` là **Multicast**, còn **Unicast** là `1 → 1` và **Anycast** là `1 → 1 nút trong nhóm`.',
           ],
         },
       ],
       relatedTopicId: 'CSC10008-c1-t1',
-      sourceTag: 'Đề chuẩn #01 · Ch.1 Đồ hình mạng',
+      sourceTag: 'Đề chuẩn #01 · Ch.1 Khái niệm cơ bản',
     },
     {
       id: 'mock-csc10008-e1-q35',
@@ -1645,46 +1676,46 @@ n = 4 &\implies K \in \{0, 1, \dots, 2^{\min(4, 10)} - 1\} = \{0, 1, \dots, 15\}
       kind: 'mcq_multi',
       points: 0.125,
       prompt:
-        '**(Chọn tất cả các phát biểu ĐÚNG)** Xét các **phương tiện truyền dẫn hữu tuyến và vô tuyến** (`Network media.pdf` & `MMT.pdf`):',
+        '**(Chọn tất cả các phát biểu ĐÚNG)** Xét **6 dịch vụ tầng Application theo `MMT.pdf` (tr. 12)**, yêu cầu dịch vụ ánh xạ sang **TCP / UDP** và hệ thống **Port chuẩn**:',
       options: [
         {
           label: 'A',
-          text: 'Chiều dài tối đa chuẩn của cáp xoắn đôi **UTP/STP** là `100 m` (dùng đầu nối **RJ-45**), cáp đồng trục **Thinnet (`10BASE2`)** là `185 m` và **Thicknet (`10BASE5`)** là `500 m`.',
-          isCorrect: true,
+          text: 'Các dịch vụ **Web (`HTTP/HTTPS`)**, **Email (`SMTP/IMAP/POP3`)** và **Truyền file (`FTP`)** chấp nhận mất gói tin nên sử dụng **UDP** để truyền nhanh nhất có thể.',
+          isCorrect: false,
         },
         {
           label: 'B',
-          text: '**Cáp quang** truyền bằng xung ánh sáng nên miễn nhiễm nhiễu điện từ (EMI), suy hao rất thấp, bảo mật cao; bộ phát **Tx** dùng **LED** cho đa mode (Multi-mode) và **LASER** cho đơn mode (Single-mode), bộ thu **Rx** dùng **PIN photodiode**.',
+          text: 'Theo bảng 6 dịch vụ tầng Application (`MMT.pdf` tr. 12), **Web (`HTTP/HTTPS`)**, **Email (`SMTP/IMAP/POP3`)** và **Truyền file (`FTP`)** không chấp nhận mất dữ liệu nên dùng **TCP** (riêng HTTP/3 chạy trên QUIC/UDP); còn **Voice/Video (`VoIP, Streaming`)**, **Game online** và **DNS** (truy vấn thường) ưu tiên tốc độ/độ trễ thấp nên dùng **UDP**.',
           isCorrect: true,
         },
         {
           label: 'C',
-          text: 'Cáp xoắn đôi (**UTP**) xoắn hai dây đồng lại với nhau nhằm tăng suy hao tín hiệu và tăng nhiễu xuyên âm (*crosstalk*).',
-          isCorrect: false,
+          text: 'Số hiệu **Port** dài **16 bit (`0–65535`)** chia 3 dải (`0–1023` Well-known, `1024–49151` Registered, `49152–65535` Dynamic); các cổng chuẩn quan trọng gồm `HTTP (TCP 80)`, `HTTPS (TCP 443)`, `FTP (TCP 21/20)`, `SMTP (TCP 25)`, `POP3 (TCP 110)`, `IMAP (TCP 143)`, `DNS (UDP/TCP 53)` và `DHCP (UDP 67/68)`.',
+          isCorrect: true,
         },
         {
           label: 'D',
-          text: 'Phương tiện truyền dẫn vô tuyến (Radio, Viba, Vệ tinh) có độ bảo mật cao nhất (chống nghe lén tuyệt đối) và không bị ảnh hưởng bởi thời tiết.',
+          text: 'Các ứng dụng thời gian thực như **Voice/Video (VoIP)** và **Game tương tác** không hề nhạy cảm với độ trễ thời gian (cho phép trễ hàng chục giây) nhưng tuyệt đối không được mất dù chỉ 1 gói tin.',
           isCorrect: false,
         },
       ],
       thinkingSteps: [
-        'A và B chính xác tuyệt đối các con số (`100 m`, `185 m`, `500 m`) và công nghệ quang (`LED` đa mode, `LASER` đơn mode, `PIN photodiode`).',
-        'C sai (xoắn dây để **giảm** nhiễu EMI và crosstalk); D sai (vô tuyến dễ bị nghe lén và chịu ảnh hưởng thời tiết/môi trường).',
+        'B khớp đúng bảng 6 dịch vụ tầng Application và ánh xạ TCP/UDP trong `MMT.pdf` tr. 12; C khớp đúng phân dải Port (`MMT.pdf` tr. 11) và bảng Port chuẩn.',
+        'A đảo ngược nhóm TCP và UDP; D đảo ngược hoàn toàn yêu cầu của ứng dụng thời gian thực (nhạy cảm độ trễ `< 100 ms` nhưng chịu được mất gói nhẹ).',
       ],
       solutionSteps: [
         {
           type: 'bullets',
-          title: 'Đáp án đúng: A, B',
+          title: 'Đáp án đúng: B, C',
           items: [
-            '**A, B — ĐÚNG:** Khớp hoàn toàn thông số hữu tuyến và cáp quang trong tài liệu môn học.',
-            '**C — SAI:** Xoắn cặp dây đồng giúp **triệt nhiễu ngoài và giảm crosstalk**.',
-            '**D — SAI:** Truyền dẫn vô tuyến dễ bị nghe lén (bảo mật thấp hơn cáp quang) và bị ảnh hưởng bởi thời tiết, vật cản.',
+            '**B, C — ĐÚNG:** Chính xác ánh xạ 6 dịch vụ tầng Application sang TCP/UDP (`MMT.pdf` tr. 12) cùng 3 dải Port và bảng Port chuẩn.',
+            '**A — SAI:** Web (HTTP/1.1, HTTP/2), Email và FTP đòi hỏi **không mất dữ liệu** nên dùng **TCP**, không dùng UDP.',
+            '**D — SAI:** Voice/Video thời gian thực và Game tương tác **nhạy cảm độ trễ** (thường yêu cầu `< 100 ms`) nhưng **chấp nhận mất nhẹ** dữ liệu.',
           ],
         },
       ],
-      relatedTopicId: 'CSC10008-c1-t4',
-      sourceTag: 'Đề chuẩn #01 · Ch.1 Network Media',
+      relatedTopicId: 'CSC10008-c2-t1',
+      sourceTag: 'Đề chuẩn #01 · Ch.2 6 Dịch vụ & Port',
     },
     {
       id: 'mock-csc10008-e1-q39',
@@ -1693,46 +1724,46 @@ n = 4 &\implies K \in \{0, 1, \dots, 2^{\min(4, 10)} - 1\} = \{0, 1, \dots, 15\}
       kind: 'mcq_multi',
       points: 0.125,
       prompt:
-        '**(Chọn tất cả các phát biểu ĐÚNG)** Về **Thiết bị mạng theo tầng OSI** và **chế độ chuyển mạch của Switch** (`Thietbimang.pdf` & `MMT.pdf`):',
+        '**(Chọn tất cả các phát biểu ĐÚNG)** Về **Bridge, Switch (L2/L3), VLAN (IEEE 802.1Q) và Router** (`MMT.pdf` tr. 38–40):',
       options: [
         {
           label: 'A',
-          text: '**Repeater** và **Hub** hoạt động ở Tầng 2 (Data Link), có khả năng đọc địa chỉ MAC để lọc khung và chia nhỏ Collision Domain.',
-          isCorrect: false,
+          text: '**Bridge** (Tầng 2) nối 2 nhánh mạng vật lý, duy trì bảng `MAC – Port` (khởi tạo tự động hoặc thủ công), **hủy khung** nếu máy nhận cùng nhánh với máy gửi nhằm giảm lưu lượng, nhưng **không có khả năng tìm đường đi tối ưu** khi có nhiều tuyến.',
+          isCorrect: true,
         },
         {
           label: 'B',
-          text: 'Trong chế độ **Cut-through**, Switch luôn nhận đầy đủ cả khung Ethernet và kiểm tra lỗi FCS ở cuối khung xong mới chuyển tiếp ra cổng đích.',
+          text: '**Switch Layer 2** mặc định (chưa chia VLAN) tự động cô lập **Broadcast Domain** trên từng cổng nên khung Broadcast từ `Port 1` không bao giờ truyền sang các cổng còn lại.',
           isCorrect: false,
         },
         {
           label: 'C',
-          text: '**Modem** (Tầng 1) điều chế/giải điều chế tín hiệu Digital ↔ Analog để truyền qua mạng điện thoại; **Repeater** (Tầng 1) khuếch đại tín hiệu để kéo dài dây cáp nhưng mở rộng Collision Domain.',
-          isCorrect: true,
+          text: '**Router** hoạt động ở Tầng 2 sử dụng địa chỉ MAC và bảng CAM để kết nối các máy trong cùng một mạng LAN, còn **Switch** hoạt động ở Tầng 1 không đọc địa chỉ MAC.',
+          isCorrect: false,
         },
         {
           label: 'D',
-          text: '**Switch L2** (bảng CAM: MAC–Port) phân tách Collision Domain trên từng cổng nhưng giữ chung 1 Broadcast Domain (trừ khi cấu hình **VLAN**); còn **Router** (Tầng 3) phân tách cả Collision Domain lẫn Broadcast Domain.',
+          text: '**Switch Layer 2** là một Bridge nhiều cổng hỗ trợ **full-duplex**, duy trì **bảng CAM (`Content Addressable Memory`: `MAC – Port`)** với 3 chế độ chuyển mạch (`Store-and-forward`, `Cut-through`, `Fragment-free`); để phân tách **Broadcast Domain**, ta dùng **Router** (Tầng 3), **Switch Layer 3** (tích hợp định tuyến) hoặc chia **VLAN (IEEE 802.1Q)** trên Switch.',
           isCorrect: true,
         },
       ],
       thinkingSteps: [
-        'A sai (Repeater & Hub ở Tầng 1, mở rộng CD); B sai (nhận đủ khung & kiểm lỗi FCS là **Store-and-forward**, còn **Cut-through** chỉ đọc `14 byte` đầu gồm Preamble + Dest MAC rồi chuyển ngay không kiểm lỗi).',
-        'C và D mô tả chuẩn xác Modem, Repeater, Switch L2/VLAN và Router.',
+        'A mô tả chính xác mọi đặc điểm của **Bridge** trong `MMT.pdf` tr. 38–39; D mô tả chính xác **Switch L2/L3**, bảng **CAM**, 3 chế độ chuyển mạch và 3 giải pháp tách **Broadcast Domain** (`Router`, `Switch L3`, `VLAN 802.1Q`).',
+        'B sai vì Switch L2 chưa chia VLAN giữ chung 1 Broadcast Domain (Flooding mọi khung Broadcast); C tráo tầng và sai chức năng của Router và Switch.',
       ],
       solutionSteps: [
         {
           type: 'bullets',
-          title: 'Đáp án đúng: C, D',
+          title: 'Đáp án đúng: A, D',
           items: [
-            '**C, D — ĐÚNG:** Khớp chuẩn phân loại tầng OSI và ảnh hưởng lên Collision/Broadcast Domain của từng thiết bị.',
-            '**A — SAI:** Repeater và Hub thuộc Tầng 1 (Physical), không đọc MAC và mở rộng Collision Domain.',
-            '**B — SAI:** Đảo ngược định nghĩa giữa **Cut-through** (nhanh, chỉ đọc 14 byte đầu, không kiểm lỗi) và **Store-and-forward** (đọc hết khung và kiểm lỗi FCS).',
+            '**A, D — ĐÚNG:** Khớp hoàn toàn lý thuyết Bridge, Switch L2/L3, bảng CAM, 3 chế độ chuyển mạch và các thiết bị phân tách Broadcast Domain (`MMT.pdf` tr. 38–40).',
+            '**B — SAI:** Switch Layer 2 mặc định **không** tách Broadcast Domain (phải cấu hình **VLAN** hoặc dùng **Router / Switch L3**).',
+            '**C — SAI:** **Router** ở Tầng 3 xử lý địa chỉ IP nối các mạng logic khác nhau; **Switch L2** ở Tầng 2 dùng địa chỉ MAC và bảng CAM.',
           ],
         },
       ],
       relatedTopicId: 'CSC10008-c1-t4',
-      sourceTag: 'Đề chuẩn #01 · Ch.1 Thiết bị mạng',
+      sourceTag: 'Đề chuẩn #01 · Ch.1 Switch, Bridge, VLAN & Router',
     },
 
     // ----------------------- CHƯƠNG 2 (CÂU 40–50 · 11 CÂU) -------------------
@@ -2999,51 +3030,46 @@ n = 4 &\implies K \in \{0, 1, \dots, 2^{\min(4, 10)} - 1\} = \{0, 1, \dots, 15\}
       kind: 'mcq_multi',
       points: 0.125,
       prompt:
-        '**(Chọn tất cả các phát biểu ĐÚNG)** Xét kỹ thuật **Gộp tuyến (Route Aggregation / Supernetting)** và quy tắc **Longest Prefix Matching (LPM)** trên bảng định tuyến:',
+        '**(Chọn tất cả các phát biểu ĐÚNG)** Về **đặc điểm cốt lõi của IPv6**, **3 phiên bản IP** và cấu trúc **IPv6 Base Header cố định 40 bytes**:',
       options: [
         {
           label: 'A',
-          text: 'Bốn khối mạng liên tiếp `192.168.8.0/24`, `192.168.9.0/24`, `192.168.10.0/24` và `192.168.11.0/24` có thể gộp thành một tuyến duy nhất là **`192.168.8.0/22`** giúp thu gọn bảng định tuyến.',
+          text: 'Theo `MMT.pdf` (tr. 7), họ giao thức IP có 3 phiên bản (`IPv4`, `IPv5 — RFC 1819`, `IPv6`); trong đó **IPv6** dài **128 bit**, **bỏ Broadcast** (thay bằng **Multicast** và **Anycast**), tích hợp bảo mật **IPsec** và hỗ trợ tự cấu hình không trạng thái **SLAAC** (*Stateless Address Autoconfiguration*).',
           isCorrect: true,
         },
         {
           label: 'B',
-          text: 'Khi địa chỉ IP đích khớp với nhiều dòng trong bảng định tuyến, Router luôn ưu tiên chọn dòng có tiền tố **ngắn nhất** (như `0.0.0.0/0`) hoặc dòng đứng đầu tiên trong bảng.',
+          text: 'Trong **IPv6 Base Header (`40 bytes`)**, trường `Flow Label` dài `8 bit` dùng thay thế cho `TTL`, đồng thời mỗi Router trung gian phải phân mảnh gói IPv6 nếu vượt MTU và tính lại `Header Checksum` ở từng chặng.',
           isCorrect: false,
         },
         {
           label: 'C',
-          text: 'Nếu một tổ chức (`200.23.18.0/23`) đổi sang ISP B trong khi ISP A vẫn quảng bá tuyến gộp `200.23.16.0/20`, ISP B chỉ cần quảng bá tuyến cụ thể hơn **`200.23.18.0/23`** để các Router Internet chọn đúng đường nhờ LPM (`/23 > /20`).',
+          text: '**IPv6 Base Header (`40 bytes`)** gồm 8 trường cố định: `Version (4b)`, `Traffic Class (8b)`, **`Flow Label (20b)`**, `Payload Length (16b)`, **`Next Header (8b)`**, **`Hop Limit (8b)`** (thay `TTL`), `Source Address (128b)` và `Destination Address (128b)` — bỏ hoàn toàn `Header Checksum` và không phân mảnh tại Router trung gian.',
           isCorrect: true,
         },
         {
           label: 'D',
-          text: 'Gộp 8 mạng `/23` liên tiếp bắt đầu từ `200.23.16.0/23` sẽ tạo thành tiền tố `200.23.16.0/26`.',
+          text: 'Trường `Payload Length` trong IPv6 Header tính bao gồm cả `40 bytes` Base Header, và mạng IPv6 bắt buộc phải chạy **NAT** mới có thể cấp địa chỉ cho thiết bị truy cập Internet.',
           isCorrect: false,
         },
       ],
       thinkingSteps: [
-        String.raw`Gộp $4 = 2^2$ mạng ` +
-          '`/24` bắt đầu tại `8` (bội của 4: `8..11`) làm giảm prefix đi `2` bit: `24 - 2 = /22` (`192.168.8.0/22`) → A đúng; C đúng kịch bản More Specific Route (`NetworkLayer.pdf`).',
-        'B ngược hoàn toàn LPM (chọn tiền tố **dài nhất**, không phụ thuộc thứ tự dòng); D cộng nhầm prefix thành `/26` thay vì **trừ** 3 bit thành `/20`!',
+        'A đúng 3 phiên bản IP (`IPv4, IPv5 RFC 1819, IPv6`), 128-bit, bỏ Broadcast (thay bằng Multicast/Anycast), hỗ trợ IPsec và SLAAC; C đúng đủ 8 trường của 40-byte IPv6 Base Header (`4+8+20+16+8+8+128+128 = 320 bits = 40 B`).',
+        'B sai ba lỗi (`Flow Label` là **20 bit**, `Hop Limit` 8 bit mới thay `TTL`, và IPv6 không có Header Checksum cũng không phân mảnh tại Router); D sai vì `Payload Length` **không** gồm 40B Base Header và IPv6 loại bỏ nhu cầu phụ thuộc NAT.',
       ],
       solutionSteps: [
         {
           type: 'bullets',
           title: 'Đáp án đúng: A, C',
           items: [
-            String.raw`**A, C — ĐÚNG:** Gộp $4 = 2^2$ mạng ` +
-              '`/24` (`8..11`) ra `192.168.8.0/22`; LPM đảm bảo tuyến cụ thể `/23` thắng tuyến gộp `/20`.',
-            '**B — SAI:** LPM luôn chọn mục có độ dài tiền tố **lớn nhất (dài nhất)**; `0.0.0.0/0` chỉ được chọn cuối cùng khi không khớp mục nào khác.',
-            String.raw`**D — SAI:** Gộp $8 = 2^3$ mạng ` +
-              '`/23` phải **giảm** prefix đi 3 bit (' +
-              String.raw`$23 - 3 = 20$` +
-              ') thành `200.23.16.0/20`.',
+            '**A, C — ĐÚNG:** Khớp chính xác 3 phiên bản IP (`MMT.pdf` tr. 7), các tính năng cốt lõi của IPv6 (`Multicast/Anycast`, `IPsec`, `SLAAC`, bỏ Checksum, bỏ phân mảnh tại Router) và bảng 8 trường `40 bytes` Base Header.',
+            '**B — SAI:** `Flow Label` dài **`20 bit`** (định danh luồng gói), trường thay `TTL` là **`Hop Limit (8 bit)`**, và Router IPv6 không tính Header Checksum cũng không phân mảnh.',
+            '**D — SAI:** `Payload Length` chỉ tính độ dài dữ liệu (và Extension Headers) **sau** 40B Base Header; không gian $2^{128}$ địa chỉ của IPv6 giúp khôi phục kết nối đầu–cuối mà không cần NAT.',
           ],
         },
       ],
-      relatedTopicId: 'CSC10008-c4-t3',
-      sourceTag: 'Đề chuẩn #01 · Ch.4 Supernetting & LPM',
+      relatedTopicId: 'CSC10008-c4-t4',
+      sourceTag: 'Đề chuẩn #01 · Ch.4 IPv6 Base Header & Đặc điểm',
     },
     {
       id: 'mock-csc10008-e1-q67',
@@ -3244,45 +3270,45 @@ n = 4 &\implies K \in \{0, 1, \dots, 2^{\min(4, 10)} - 1\} = \{0, 1, \dots, 15\}
       kind: 'mcq_multi',
       points: 0.125,
       prompt:
-        '**(Chọn tất cả các phát biểu ĐÚNG)** Về vai trò, nơi cài đặt và các dịch vụ của **Tầng Liên kết dữ liệu (Data Link Layer)**:',
+        '**(Chọn tất cả các phát biểu ĐÚNG)** Về **Web Cache (`If-Modified-Since` & `304 Not Modified`)**, **Cookie trên nền HTTP stateless** và giao thức **HTTPS** (`MMT.pdf` tr. 13–14):',
       options: [
         {
           label: 'A',
-          text: 'Tầng Liên kết dữ liệu đảm nhiệm truyền **Frame** giữa hai nút kề nhau (*hop-by-hop*) bằng địa chỉ MAC, gồm 2 chức năng cốt lõi là **Điều khiển truy cập đường truyền (MAC)** và **Điều khiển liên kết (LLC)**.',
+          text: '**HTTP** là giao thức **stateless** (mỗi request độc lập nên đơn giản, dễ mở rộng); để quản lý trạng thái phiên (*stateful*), web sử dụng **Cookie / Session / Token**, tuy nhiên cần lưu ý vấn đề **An toàn mạng** (nguy cơ nghe lén đánh cắp phiên *Session Hijacking* hoặc *third-party tracking*).',
           isCorrect: true,
         },
         {
           label: 'B',
-          text: 'Tầng Liên kết dữ liệu được cài đặt chủ yếu bằng **phần cứng trên Card mạng (NIC / Adapter)** (xử lý framing, MAC, kiểm lỗi CRC), kết hợp một phần mềm driver nhỏ giao tiếp với hệ điều hành.',
+          text: 'Để xác thực đối tượng lưu trong **Web Cache**, Proxy/Client gửi `Conditional GET` kèm header **`If-Modified-Since:`**; nếu đối tượng trên Origin Server chưa đổi, Server trả mã **`304 Not Modified`** (không kèm body) giúp tiết kiệm băng thông.',
           isCorrect: true,
         },
         {
           label: 'C',
-          text: 'Chế độ **Half-duplex** cho phép hai đầu dây truyền và nhận **đồng thời** cùng một lúc, còn **Full-duplex** chỉ cho phép một đầu truyền tại mỗi thời điểm.',
+          text: '**HTTPS** chạy mặc định trên **UDP cổng `80`**, và khi đối tượng trong Web Cache chưa thay đổi, Origin Server bắt buộc gửi lại toàn bộ tệp kèm mã **`404 Not Found`**.',
           isCorrect: false,
         },
         {
           label: 'D',
-          text: 'Dịch vụ truyền tin cậy tầng 2 (*Reliable Delivery*) hiếm khi dùng trên Ethernet cáp đồng/quang (tỷ lệ lỗi thấp, để TCP xử lý), nhưng thường dùng trên mạng vô tuyến **Wi-Fi (802.11)** do kênh vô tuyến nhiễu cao.',
+          text: '**HTTPS (`HTTP + TLS/SSL`, mặc định TCP cổng `443`)** mã hóa toàn bộ thông điệp HTTP (kể cả mật khẩu và Cookie) và xác thực máy chủ, khắc phục rủi ro lộ thông tin dạng rõ trên HTTP thuần.',
           isCorrect: true,
         },
       ],
       thinkingSteps: [
-        'A (hop-by-hop, MAC/LLC), B (phần cứng trên NIC + driver) và D (Wi-Fi dùng Reliable Delivery tầng 2 còn Ethernet thì không) đều chuẩn Ch.5 Topic 1.',
-        'C đảo ngược định nghĩa **Half-duplex** (không đồng thời) và **Full-duplex** (truyền nhận đồng thời, như Ethernet qua Switch hiện đại).',
+        'A (HTTP stateless + Cookie/Session/Token + rủi ro An toàn mạng), B (`If-Modified-Since` → `304 Not Modified` body rỗng) và D (`HTTPS = HTTP + TLS/SSL`, TCP `443`) đều khớp chuẩn `MMT.pdf` tr. 13–14.',
+        'C sai kép: HTTPS dùng **TCP cổng `443`** (không phải UDP 80) và đối tượng chưa đổi trả **`304 Not Modified`** không kèm body (không phải `404`).',
       ],
       solutionSteps: [
         {
           type: 'bullets',
           title: 'Đáp án đúng: A, B, D',
           items: [
-            '**A, B, D — ĐÚNG:** Chính xác mục tiêu tầng Data Link, triển khai trên NIC và lý do Wi-Fi cần ACK tầng 2.',
-            '**C — SAI:** **Full-duplex** mới cho phép truyền và nhận đồng thời; **Half-duplex** chỉ cho phép truyền luân phiên một chiều tại mỗi thời điểm.',
+            '**A, B, D — ĐÚNG:** Chính xác bản chất HTTP stateless/Cookie, cơ chế Conditional GET (`If-Modified-Since` → `304 Not Modified`) và HTTPS (`TLS/SSL`, port `443`).',
+            '**C — SAI:** HTTPS chạy trên **TCP cổng `443`**; đối tượng chưa thay đổi trả về mã **`304 Not Modified`** với phần thân rỗng.',
           ],
         },
       ],
-      relatedTopicId: 'CSC10008-c5-t1',
-      sourceTag: 'Đề chuẩn #01 · Ch.5 Data Link Services',
+      relatedTopicId: 'CSC10008-c2-t2',
+      sourceTag: 'Đề chuẩn #01 · Ch.2 Web Cache, Cookie & HTTPS',
     },
     {
       id: 'mock-csc10008-e1-q72',
@@ -3448,45 +3474,45 @@ n = 4 &\implies K \in \{0, 1, \dots, 2^{\min(4, 10)} - 1\} = \{0, 1, \dots, 15\}
       kind: 'mcq_multi',
       points: 0.125,
       prompt:
-        '**(Chọn tất cả các phát biểu ĐÚNG)** Về **3 nhóm giao thức Đa truy cập (Multiple Access — MAC)** trên kênh quảng bá:',
+        '**(Chọn tất cả các phát biểu ĐÚNG)** Về **hệ thống DNS nâng cao** (vai trò **ICANN**, `UDP 53` vs `TCP 53`, phân cấp DNS, `Recursive` vs `Iterative` và các bản ghi tài nguyên):',
       options: [
         {
           label: 'A',
-          text: 'Nhóm **Truy cập ngẫu nhiên (*Random Access*)** như ALOHA và CSMA luôn loại bỏ hoàn toàn khả năng xảy ra đụng độ trên kênh truyền dùng chung.',
-          isCorrect: false,
-        },
-        {
-          label: 'B',
-          text: 'Nhóm **Phân chia kênh (*Channel Partitioning*: TDMA, FDMA, CDMA)** không xảy ra đụng độ và công bằng khi tải nặng, nhưng lãng phí băng thông khi tải nhẹ vì mỗi nút bị giới hạn phần băng thông được chia.',
+          text: 'Tổ chức **ICANN** (*Internet Corporation for Assigned Names and Numbers*) chịu trách nhiệm điều phối hệ thống tên miền toàn cầu (quản lý **Root DNS**, cấp phát các miền cấp cao **TLD**) và phối hợp phân bổ không gian địa chỉ IP.',
           isCorrect: true,
         },
         {
+          label: 'B',
+          text: 'Trong cơ chế phân giải DNS, truy vấn **Iterative (tuần tự)** buộc máy chủ DNS nhận yêu cầu phải tự đi hỏi trọn chuỗi máy chủ khác đến khi có IP cuối cùng trả về, còn truy vấn **Recursive (đệ quy)** chỉ trả về địa chỉ Name Server gần đích hơn.',
+          isCorrect: false,
+        },
+        {
           label: 'C',
-          text: String.raw`Nhóm **Truy cập ngẫu nhiên (*Random Access*: ALOHA, CSMA, CSMA/CD, CSMA/CA)** cho phép 1 nút duy nhất sử dụng toàn bộ tốc độ $R$ khi tải nhẹ, nhưng cần cơ chế xử lý/tránh đụng độ khi nhiều nút cùng phát.`,
+          text: 'Hệ thống phân cấp DNS gồm **Root (`13` máy chủ logic) → TLD → Authoritative → Local DNS**; ở tầng giao vận, DNS dùng **UDP cổng `53`** cho truy vấn thường và **TCP cổng `53`** cho **Zone Transfer** (đồng bộ giữa Primary NS và Secondary NS).',
           isCorrect: true,
         },
         {
           label: 'D',
-          text: 'Nhóm **Luân phiên (*Taking Turns*: Polling và Token Passing)** có nhược điểm chung là chi phí phụ (*polling/token overhead*), độ trễ chờ lượt và **điểm lỗi đơn** (hỏng Master trong Polling hoặc mất thẻ bài trong Token Passing).',
+          text: 'Các bản ghi DNS cốt lõi gồm: **`A`** (tên miền → IPv4), **`AAAA`** (tên miền → IPv6), **`CNAME`** (bí danh tên miền), **`MX`** (Mail Server), **`NS`** (Name Server của zone) và **`PTR`** (phân giải ngược IP → tên miền).',
           isCorrect: true,
         },
       ],
       thinkingSteps: [
-        'B, C, D tóm tắt chuẩn xác ưu/nhược điểm của cả 3 nhóm MAC trong Ch.5 Topic 3.',
-        'A sai vì nhóm Random Access cho phép các nút phát tự do nên **có thể xảy ra đụng độ** (và cần cơ chế phát hiện/phục hồi đụng độ).',
+        'A (vai trò ICANN), C (phân cấp Root 13 logical → TLD → Authoritative → Local + UDP 53 truy vấn thường vs TCP 53 Zone Transfer theo `MMT.pdf` tr. 16) và D (6 bản ghi `A/AAAA/CNAME/MX/NS/PTR`) đều đúng 100%.',
+        'B đảo ngược hoàn toàn định nghĩa **Recursive** (server tự đi tìm câu trả lời cuối cùng) và **Iterative** (server trả địa chỉ Name Server gần nhất để bên hỏi tự đi hỏi tiếp).',
       ],
       solutionSteps: [
         {
           type: 'bullets',
-          title: 'Đáp án đúng: B, C, D',
+          title: 'Đáp án đúng: A, C, D',
           items: [
-            '**B, C, D — ĐÚNG:** Chính xác đặc trưng đánh đổi hiệu năng của Channel Partitioning, Random Access và Taking Turns.',
-            '**A — SAI:** Random Access chấp nhận khả năng xảy ra đụng độ và định nghĩa quy tắc phục hồi sau đụng độ.',
+            '**A, C, D — ĐÚNG:** Chính xác vai trò ICANN, phân cấp DNS, cặp giao thức UDP/TCP cổng 53 (`MMT.pdf` tr. 16) và ý nghĩa các bản ghi `A, AAAA, CNAME, MX, NS, PTR`.',
+            '**B — SAI:** **Recursive** là server tự đi phân giải đến kết quả cuối cùng; **Iterative** là server trả gợi ý Name Server kế tiếp cho bên truy vấn tự hỏi tiếp.',
           ],
         },
       ],
-      relatedTopicId: 'CSC10008-c5-t3',
-      sourceTag: 'Đề chuẩn #01 · Ch.5 MAC Categories',
+      relatedTopicId: 'CSC10008-c2-t4',
+      sourceTag: 'Đề chuẩn #01 · Ch.2 DNS & ICANN',
     },
     {
       id: 'mock-csc10008-e1-q76',
@@ -3495,47 +3521,46 @@ n = 4 &\implies K \in \{0, 1, \dots, 2^{\min(4, 10)} - 1\} = \{0, 1, \dots, 15\}
       kind: 'mcq_multi',
       points: 0.125,
       prompt:
-        '**(Chọn tất cả các phát biểu ĐÚNG)** Xét cơ chế **CSMA/CD** và thuật toán **Binary Exponential Backoff** trên Ethernet có dây (IEEE 802.3):',
+        '**(Chọn tất cả các phát biểu ĐÚNG)** Xét **cấu trúc TCP Header 20 bytes (`MMT.pdf` tr. 21–22)**, 6 cờ điều khiển và cơ chế **mở / đóng kết nối TCP**:',
       options: [
         {
           label: 'A',
-          text: String.raw`Dù CSMA đã lắng nghe kênh rỗi trước khi truyền (*listen before talk*), đụng độ vẫn xảy ra do **độ trễ lan truyền $d_{\text{prop}} > 0$**; khi phát hiện đụng độ, CSMA/CD dừng sớm và phát **Jam signal (` +
-            '`48 bit`)** để mọi trạm nhận biết.',
+          text: '**TCP Header cơ bản (`20 bytes`)** gồm `Source/Dest Port (16b)`, `Sequence Number (32b)`, `Acknowledgment Number (32b)`, **`Header Length (4b)`** (đơn vị 4 bytes), 6 cờ **`URG, ACK, PSH, RST, SYN, FIN`**, **`Receive Window / rwnd (16b)`**, **`Checksum (16b)`** và **`Urgent Pointer (16b)`**.',
           isCorrect: true,
         },
         {
           label: 'B',
-          text: String.raw`Trong Binary Exponential Backoff của Ethernet, sau lần đụng độ thứ $n = 12$ liên tiếp, giá trị tối đa của $K$ là $2^{12} - 1 = 4\,095$.`,
+          text: 'Trong 6 cờ TCP Header, cờ **`RST`** dùng để mở kết nối mới trong bắt tay 3 bước, cờ **`FIN`** dùng để báo dữ liệu khẩn cấp kèm `Urgent Pointer`, còn cờ **`PSH`** dùng để đóng kết nối.',
           isCorrect: false,
         },
         {
           label: 'C',
-          text: String.raw`Hiệu suất xấp xỉ của CSMA/CD là $E = \dfrac{1}{1 + 5\,(d_{\text{prop}}/d_{\text{trans}})}$, nghĩa là khi $d_{\text{prop}}$ tăng lớn lên thì hiệu suất tăng tiệm cận $100\%$.`,
+          text: 'Do TCP là giao thức bán song công (*half-duplex*), quá trình thiết lập kết nối cần **4 bước** còn đóng kết nối hợp lệ hai chiều chỉ cần duy nhất **1 gói `RST`** mà hai bên không cần xác nhận `ACK`.',
           isCorrect: false,
         },
         {
           label: 'D',
-          text: String.raw`Trong Binary Exponential Backoff, số mũ $m = \min(n, 10)$ bị chặn trần ở $10$ (nên tại $n = 12$, $K_{\max} = 2^{10} - 1 = 1\,023$), NIC chờ $K \times 512$ bit-times và hủy truyền (*abort*) nếu đụng độ vượt quá **$16$ lần**.`,
+          text: 'TCP thiết lập kết nối bằng **bắt tay 3 bước (`SYN → SYN-ACK → ACK`)** để đồng bộ số thứ tự khởi đầu (ISN) và chuẩn bị tài nguyên; do hoạt động song công toàn phần (*full-duplex*), đóng kết nối đầy đủ hai chiều thực hiện theo **4 bước** (mỗi chiều gửi độc lập cặp `FIN → ACK`).',
           isCorrect: true,
         },
       ],
       thinkingSteps: [
-        'A (`d_prop > 0` gây đụng độ, dừng sớm + phát `Jam signal` 48 bit) và D (`m = min(n, 10)`, `K_max = 1023` tại `n = 12`, hủy sau `16` lần) đúng 100%.',
-        'B quên chặn trần ở `10`; C ngược chiều: `d_prop` nằm ở tử số trong mẫu số nên `d_prop` càng tăng thì hiệu suất càng **giảm** (tiệm cận `1` khi `d_prop → 0` hoặc `d_trans → ∞`).',
+        'A liệt kê chính xác đầy đủ các trường trong 20-byte TCP Header (`16+16+32+32+4+6+6+16+16+16 = 160 bits = 20 B`); D phân biệt chuẩn 3-way Handshake và 4-way Teardown trên kênh full-duplex.',
+        'B tráo đổi sai chức năng của `RST` (reset/ngắt bất thường), `FIN` (đóng kết nối), `URG` (dữ liệu khẩn cấp) và `PSH` (đẩy dữ liệu ngay); C sai vì TCP là full-duplex, mở 3 bước và đóng hợp lệ 4 bước.',
       ],
       solutionSteps: [
         {
           type: 'bullets',
           title: 'Đáp án đúng: A, D',
           items: [
-            '**A, D — ĐÚNG:** Chính xác nguyên nhân đụng độ trong CSMA, vai trò Jam signal 48 bit và quy tắc chặn trần `min(n, 10)` / abort 16 lần của Backoff.',
-            '**B — SAI:** Số mũ bị chặn ở `10` nên với `n = 12`, `K_max = 2^10 - 1 = 1023` (không phải `4095`).',
-            String.raw`**C — SAI:** $d_{\text{prop}}$ tăng làm mẫu số $1 + 5\,(d_{\text{prop}}/d_{\text{trans}})$ tăng, khiến hiệu suất **giảm mạnh**.`,
+            '**A, D — ĐÚNG:** Khớp hoàn toàn cấu trúc 20 bytes TCP Header (`MMT.pdf` tr. 21–22), đủ 6 cờ điều khiển và cơ chế mở 3 bước / đóng 4 bước full-duplex.',
+            '**B — SAI:** `SYN` mở kết nối, `FIN` đóng kết nối, `RST` thiết lập lại/ngắt đột ngột, `URG` báo `Urgent Pointer` hợp lệ, `PSH` yêu cầu đẩy dữ liệu ngay lên tầng ứng dụng.',
+            '**C — SAI:** TCP hỗ trợ **full-duplex**, mở bằng **3-way handshake** và đóng chuẩn bằng **4-way teardown (`FIN/ACK`)**.',
           ],
         },
       ],
-      relatedTopicId: 'CSC10008-c5-t3',
-      sourceTag: 'Đề chuẩn #01 · Ch.5 CSMA/CD & Backoff',
+      relatedTopicId: 'CSC10008-c3-t3',
+      sourceTag: 'Đề chuẩn #01 · Ch.3 TCP Header & Handshake',
     },
     {
       id: 'mock-csc10008-e1-q77',
@@ -3544,49 +3569,45 @@ n = 4 &\implies K \in \{0, 1, \dots, 2^{\min(4, 10)} - 1\} = \{0, 1, \dots, 15\}
       kind: 'mcq_multi',
       points: 0.125,
       prompt:
-        '**(Chọn tất cả các phát biểu ĐÚNG)** Về **CSMA/CA trên Wi-Fi (IEEE 802.11)** và **mã hóa trực giao CDMA**:',
+        '**(Chọn tất cả các phát biểu ĐÚNG)** Về **Proxy–Firewall chuyên sâu** (phân loại Firewall L3/L4 vs L7, 3 mô hình Proxy, Web Cache và khác biệt với NAT):',
       options: [
         {
           label: 'A',
-          text: 'Wi-Fi (802.11) không dùng CSMA/CD vì công suất tín hiệu phát mạnh hơn rất nhiều tín hiệu thu tại ăng-ten (không thể vừa phát vừa nghe đụng độ) và tồn tại **bài toán trạm ẩn (*Hidden Terminal Problem*)**.',
+          text: '**Packet-filtering Firewall (Tầng 3/4)** lọc gói tin dựa trên địa chỉ IP, Port, giao thức và cờ TCP (nhanh nhưng không hiểu ngữ nghĩa ứng dụng); còn **Application Firewall (Tầng 7)** phân tích sâu nội dung giao thức ứng dụng (như URL, header HTTP, lệnh dịch vụ).',
           isCorrect: true,
         },
         {
           label: 'B',
-          text: 'Để tránh đụng độ trên kênh không dây, **CSMA/CA** sử dụng khoảng chờ DIFS/backoff, xác nhận **ACK ở tầng 2** và cơ chế bắt tay tùy chọn **`RTS/CTS`** nhằm đặt chỗ kênh truyền và giải quyết bài toán trạm ẩn.',
+          text: '**Forward Proxy** đứng phía Client đại diện truy cập Internet (ẩn IP Client, kiểm soát truy cập, cache); **Reverse Proxy** đứng phía trước cụm Server (che giấu máy chủ nội bộ, cân bằng tải, cache); còn **Transparent Proxy** được hạ tầng mạng tự chuyển hướng mà Client **không cần tự cấu hình** trên trình duyệt.',
           isCorrect: true,
         },
         {
           label: 'C',
-          text:
-            'Trong **CDMA** (`Datalinklayer.pdf` Slide 75), mỗi trạm dùng một chuỗi mã chip trực giao độ dài ' +
-            String.raw`$M$ với $d_i \in \{-1, +1\}$` +
-            ' (bit `0` → `-1`, bit `1` → `+1`), mã hóa ' +
-            String.raw`$Z_{i,m} = d_i \cdot c_m$ và giải mã bằng $d_i = \dfrac{1}{M}\sum_{m=1}^{M} S_m \cdot c_m$.`,
+          text: 'Khác với **NAT** (Tầng 3/4 chỉ dịch trực tiếp địa chỉ IP/Port trên gói tin, **không** lưu Web Cache), **Proxy Server** (Tầng 7) chấm dứt kết nối từ Client và mở kết nối riêng tới Origin Server nên có thể **lưu Web Cache** và kiểm soát chính sách ở mức ứng dụng.',
           isCorrect: true,
         },
         {
           label: 'D',
-          text: 'Trong **CDMA**, hai trạm có chuỗi mã trực giao tuyệt đối không được phép truyền đồng thời trên cùng dải tần số tại cùng một thời điểm.',
+          text: '**Reverse Proxy** có chức năng chính là cấp phát địa chỉ IP động cho các máy trong LAN, còn **Packet-filtering Firewall** tự động giải mã toàn bộ nội dung HTML và Cookie trong tầng ứng dụng.',
           isCorrect: false,
         },
       ],
       thinkingSteps: [
-        'A, B (lý do Wi-Fi dùng CSMA/CA, Hidden Terminal, `RTS/CTS`, ACK) và C (công thức CDMA Slide 75) đúng 100%.',
-        'D sai hoàn toàn bản chất CDMA: điểm mạnh của CDMA là cho phép nhiều trạm mang mã trực giao **truyền đồng thời trên cùng dải tần** mà bên nhận vẫn tách sạch từng tín hiệu!',
+        'A (Firewall L3/L4 vs L7), B (Forward vs Reverse vs Transparent Proxy) và C (khác biệt cốt lõi giữa Proxy L7 có Web Cache với NAT L3/L4) đều chính xác 100%.',
+        'D sai kép: cấp phát IP động là của **DHCP**, và Packet-filtering Firewall hoạt động ở L3/L4 nên **không** phân tích nội dung HTML/Cookie tầng 7.',
       ],
       solutionSteps: [
         {
           type: 'bullets',
           title: 'Đáp án đúng: A, B, C',
           items: [
-            '**A, B, C — ĐÚNG:** Chính xác cơ chế CSMA/CA (Wi-Fi 802.11) và công thức mã hóa/giải mã CDMA.',
-            '**D — SAI:** Nhờ tính trực giao của mã chip, nhiều trạm CDMA có thể truyền **đồng thời** trên cùng phổ tần và tín hiệu nhiễu từ trạm khác tự triệt tiêu khi nhân tích vô hướng.',
+            '**A, B, C — ĐÚNG:** Phân biệt sắc nét Packet-filtering vs Application Firewall, 3 mô hình Proxy (Forward/Reverse/Transparent) và sự khác biệt giữa Proxy Server với NAT.',
+            '**D — SAI:** Cấp IP động là chức năng của **DHCP**; kiểm tra sâu nội dung HTML/Cookie ở Tầng 7 thuộc về **Application Firewall / Proxy**, không phải Packet-filtering Firewall.',
           ],
         },
       ],
-      relatedTopicId: 'CSC10008-c5-t3',
-      sourceTag: 'Đề chuẩn #01 · Ch.5 CSMA/CA & CDMA',
+      relatedTopicId: 'CSC10008-c2-t2',
+      sourceTag: 'Đề chuẩn #01 · Ch.2 Proxy–Firewall Chuyên sâu',
     },
     {
       id: 'mock-csc10008-e1-q78',
@@ -3595,41 +3616,41 @@ n = 4 &\implies K \in \{0, 1, \dots, 2^{\min(4, 10)} - 1\} = \{0, 1, \dots, 15\}
       kind: 'mcq_multi',
       points: 0.125,
       prompt:
-        '**(Chọn tất cả các phát biểu ĐÚNG)** Xét **Địa chỉ MAC (48-bit)** và giao thức phân giải địa chỉ **ARP**:',
+        '**(Chọn tất cả các phát biểu ĐÚNG)** Xét **Địa chỉ MAC (48-bit)**, phân biệt **MAC vs IP** và giao thức phân giải địa chỉ **ARP**:',
       options: [
         {
           label: 'A',
-          text: 'Địa chỉ MAC dài **48 bit (6 bytes)** có cấu trúc **phẳng (flat)** và **di động** (gồm 3 bytes đầu **OUI** do **IEEE** cấp và 3 bytes sau do hãng sản xuất NIC gán); địa chỉ Broadcast tầng 2 là `FF-FF-FF-FF-FF-FF`.',
+          text: 'Địa chỉ **MAC** (Tầng 2) dài **48 bit (6 bytes)**, có cấu trúc **phẳng (*flat*)** và **di động (*portable*)** gồm **3 bytes đầu OUI** do **IEEE** cấp cho nhà sản xuất và **3 bytes sau** định danh duy nhất cho giao diện mạng; địa chỉ Broadcast tầng 2 là **`FF:FF:FF:FF:FF:FF`**.',
           isCorrect: true,
         },
         {
           label: 'B',
-          text: '**ARP** phân giải từ địa chỉ IP sang địa chỉ MAC trong cùng subnet: **`ARP Request`** gửi dạng **Broadcast** (không vượt qua Router), còn **`ARP Reply`** gửi dạng **Unicast**; ánh xạ `<IP; MAC; TTL>` được lưu tạm trong **ARP Table (RAM)**.',
+          text: '**ARP** phân giải từ địa chỉ IP sang địa chỉ MAC trong cùng một mạng LAN: **`ARP Request`** gửi dạng **Broadcast** (không vượt qua Router), còn **`ARP Reply`** gửi dạng **Unicast**; ánh xạ `<IP; MAC; TTL>` được lưu tạm trong **ARP Table (RAM)**.',
           isCorrect: true,
         },
         {
           label: 'C',
-          text: 'Khi Host A muốn gửi gói tin tới Host B nằm ở một **subnet khác**, Host A sẽ phát `ARP Request` qua Router sang mạng của B để lấy trực tiếp địa chỉ MAC của Host B.',
+          text: 'Khi Host A muốn gửi gói tin tới Host B nằm ở một **mạng con khác**, Host A sẽ phát `ARP Request` vượt qua Router sang mạng của B để lấy trực tiếp địa chỉ MAC của Host B.',
           isCorrect: false,
         },
         {
           label: 'D',
-          text: 'Khi chuyển một card mạng (NIC) sang cắm ở một mạng LAN khác, địa chỉ MAC ghi cứng trong ROM của NIC đó tự động đổi theo địa chỉ mạng con mới giống địa chỉ IP.',
+          text: 'Địa chỉ **MAC** có cấu trúc phân cấp theo vùng mạng nên tự động thay đổi mỗi khi thiết bị di chuyển sang mạng LAN khác, trong khi địa chỉ **IP** luôn cố định không đổi theo mạng.',
           isCorrect: false,
         },
       ],
       thinkingSteps: [
-        'A (MAC 48-bit, phẳng, di động, OUI IEEE, `FF-FF-FF-FF-FF-FF`) và B (ARP Request Broadcast → Reply Unicast, ARP Table trong RAM) đúng 100%.',
-        'C sai vì Router chặn Broadcast tầng 2 nên A chỉ ARP hỏi **MAC của Default Gateway**; D sai vì địa chỉ MAC mang tính **di động (portable)** không đổi khi sang LAN khác.',
+        'A (MAC 48-bit, phẳng, di động, OUI IEEE, Broadcast `FF:FF:FF:FF:FF:FF`) và B (ARP Request Broadcast → Reply Unicast, ARP Table trong RAM) đúng 100%.',
+        'C sai vì Router chặn Broadcast tầng 2 nên A chỉ ARP hỏi **MAC của Default Gateway**; D đảo ngược hoàn toàn đặc tính giữa **MAC** (phẳng, di động, không đổi khi chuyển LAN) và **IP** (phân cấp, thay đổi theo mạng con).',
       ],
       solutionSteps: [
         {
           type: 'bullets',
           title: 'Đáp án đúng: A, B',
           items: [
-            '**A, B — ĐÚNG:** Chính xác cấu trúc địa chỉ MAC và quy trình hỏi–đáp/lưu đệm của ARP.',
-            '**C — SAI:** Khi đích khác subnet, Host A chỉ gửi ARP hỏi địa chỉ MAC của **Default Gateway (Router)** trong cùng LAN.',
-            '**D — SAI:** Địa chỉ IP thay đổi theo subnet (phân cấp), còn địa chỉ MAC gắn cố định theo phần cứng NIC (phẳng, di động).',
+            '**A, B — ĐÚNG:** Chính xác cấu trúc địa chỉ MAC 48-bit (OUI IEEE, `FF:FF:FF:FF:FF:FF`) và quy trình hỏi–đáp/lưu đệm của ARP.',
+            '**C — SAI:** Khi đích ở mạng con khác, Host A chỉ gửi ARP hỏi địa chỉ MAC của **Default Gateway (Router)** trong cùng LAN.',
+            '**D — SAI:** Địa chỉ **IP** mới có cấu trúc phân cấp và thay đổi theo mạng con; địa chỉ **MAC** phẳng và di động theo thiết bị.',
           ],
         },
       ],
@@ -3643,45 +3664,45 @@ n = 4 &\implies K \in \{0, 1, \dots, 2^{\min(4, 10)} - 1\} = \{0, 1, \dots, 15\}
       kind: 'mcq_multi',
       points: 0.125,
       prompt:
-        '**(Chọn tất cả các phát biểu ĐÚNG)** Về **cấu trúc khung Ethernet (IEEE 802.3)**, bảng **EtherType** và các **chuẩn Ethernet** (`Datalinklayer.pdf`):',
+        '**(Chọn tất cả các phát biểu ĐÚNG)** Về **cấu trúc khung Ethernet (IEEE 802.3)**, **EtherType**, **bảng CAM** và **Switch Cut-through / VLAN 802.1Q**:',
       options: [
         {
           label: 'A',
-          text: 'Khung Ethernet mở đầu bằng **`8 bytes` Preamble + SFD** (`7 B` `10101010` + `1 B` `10101011`), tiếp theo là **`Dest MAC (6 B)` đứng TRƯỚC `Src MAC (6 B)`**, `Type/Length (2 B)`, `Data + Pad (46–1500 B)` và `CRC-32 (4 B)`.',
+          text: 'Khung Ethernet mở đầu bằng **`8 bytes` Preamble + SFD**, tiếp theo là **`Dest MAC (6 B)` đứng TRƯỚC `Src MAC (6 B)`**, `EtherType/Length (2 B)`, `Data + Pad (46–1500 B)` và `CRC-32 / FCS (4 B)`; chính việc đặt `Dest MAC` trước giúp Switch **Cut-through** chỉ cần đọc **`14 bytes` đầu** là tra **bảng CAM** chuyển tiếp ngay.',
           isCorrect: true,
         },
         {
           label: 'B',
-          text: 'Ethernet là giao thức hướng kết nối, tin cậy ở tầng 2: mỗi khi nhận khung hợp lệ, NIC nhận luôn gửi trả khung `ACK` về cho NIC gửi và yêu cầu truyền lại nếu sai CRC.',
+          text: 'Ethernet là giao thức hướng kết nối, truyền tin cậy ở Tầng 2: mỗi khi nhận khung hợp lệ, bên nhận luôn gửi khung `ACK` tầng 2 và yêu cầu gửi lại ngay nếu phát hiện lỗi `CRC-32`.',
           isCorrect: false,
         },
         {
           label: 'C',
-          text: 'Các giá trị **EtherType** phổ biến gồm: `0x0800` (**IPv4**), `0x0806` (**ARP**), `0x8100` (**IEEE 802.1Q VLAN**) và `0x86DD` (**IPv6**); nếu payload nhỏ hơn `46 bytes` phải chèn **Pad** để khung (không tính Preamble) đạt tối thiểu **`64 bytes`**.',
+          text: 'Các giá trị **EtherType** chuẩn gồm: **`0x0800` (IPv4)**, **`0x0806` (ARP)**, **`0x8100` (VLAN IEEE 802.1Q)** và **`0x86DD` (IPv6)**; nếu dữ liệu nhỏ hơn `46 bytes` phải chèn **Pad** để chiều dài khung (không tính Preamble) đạt tối thiểu **`64 bytes`**.',
           isCorrect: true,
         },
         {
           label: 'D',
-          text: 'Các chuẩn `10BASE-T`, `100BASE-TX` và `1000BASE-T` chạy trên cáp xoắn đôi **UTP** tối đa **`100 m`**, còn `1000BASE-LX` chạy trên **cáp quang** đạt khoảng cách tới **`5000 m`**.',
+          text: 'Trên **Switch hỗ trợ VLAN (IEEE 802.1Q)**, các cổng **Trunk** nối giữa các Switch chèn thêm thẻ **802.1Q (`4 bytes`, chứa `TPID = 0x8100` và `12-bit VLAN ID`)**, giúp tách biệt **Broadcast Domain** và bảng **CAM** theo từng VLAN ngay tại Tầng 2.',
           isCorrect: true,
         },
       ],
       thinkingSteps: [
-        'A (cấu trúc khung + `Dest MAC` trước `Src MAC`), C (bảng EtherType Slide 68 + Pad `46 B` / khung tối thiểu `64 B`) và D (chuẩn `10/100/1000BASE-T` 100 m vs `1000BASE-LX` 5000 m) đúng 100%.',
-        'B sai hoàn toàn vì Ethernet chuẩn là **không kết nối (*connectionless*) và không tin cậy (*unreliable*)**: sai CRC thì NIC hủy khung lặng lẽ, không gửi ACK/NAK tầng 2!',
+        'A (cấu trúc Ethernet Frame + lý do `Dest MAC` trước `Src MAC` cho Cut-through `14 B` & bảng CAM), C (bảng EtherType `0x0800, 0x0806, 0x8100, 0x86DD` + Pad `46 B` / min `64 B`) và D (VLAN 802.1Q tag `4 B` tách Broadcast Domain & bảng CAM) đúng 100%.',
+        'B sai vì Ethernet chuẩn là **không kết nối (*connectionless*) và không tin cậy (*unreliable*)**: sai `CRC-32` thì hủy bỏ khung lặng lẽ, không gửi ACK/NAK tầng 2.',
       ],
       solutionSteps: [
         {
           type: 'bullets',
           title: 'Đáp án đúng: A, C, D',
           items: [
-            '**A, C, D — ĐÚNG:** Chính xác cấu trúc khung Ethernet, bảng EtherType và thông số chuẩn công nghệ Ethernet.',
-            '**B — SAI:** Ethernet không thiết lập kết nối và không gửi ACK/NAK tầng 2; khi sai CRC-32, NIC hủy bỏ frame (để TCP tầng trên khôi phục nếu cần).',
+            '**A, C, D — ĐÚNG:** Chính xác cấu trúc khung Ethernet 802.3, tối ưu Cut-through `14 bytes`, bảng EtherType và cơ chế gắn thẻ VLAN 802.1Q trên cổng Trunk.',
+            '**B — SAI:** Ethernet không thiết lập kết nối và không gửi ACK/NAK tầng 2; khung lỗi `CRC-32` bị hủy bỏ và để giao thức tầng trên (như TCP) khôi phục nếu cần.',
           ],
         },
       ],
       relatedTopicId: 'CSC10008-c5-t4',
-      sourceTag: 'Đề chuẩn #01 · Ch.5 Ethernet Frame',
+      sourceTag: 'Đề chuẩn #01 · Ch.5 Ethernet Frame, CAM & VLAN',
     },
     {
       id: 'mock-csc10008-e1-q80',

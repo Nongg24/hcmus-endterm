@@ -11,9 +11,9 @@ export const csc10008Part4Chapters: Chapter[] = [
       // =========================================================================
       {
         id: 'CSC10008-c4-t1',
-        title: 'Kiến trúc Tầng Mạng: Data Plane vs Control Plane, Cấu tạo Router & SDN OpenFlow',
+        title: 'Kiến trúc Tầng Mạng: Forwarding vs Routing · [Ngoài trọng tâm KTHP] Cấu tạo Router & SDN OpenFlow',
         summary:
-          'Phân biệt Chuyển tiếp (Forwarding — Data Plane) và Định tuyến (Routing — Control Plane), hai mô hình dịch vụ VC vs Datagram, kiến trúc bên trong Router (Input/Output Ports, Switching Fabric, Longest Prefix Matching, HOL Blocking), Generalized Forwarding (OpenFlow) và Middleboxes / IP Hourglass.',
+          'Phân biệt Chuyển tiếp (Forwarding — Data Plane) và Định tuyến (Routing — Control Plane), hai mô hình dịch vụ VC vs Datagram (trọng tâm nền tảng), kèm kiến trúc bên trong Router (Input/Output Ports, Switching Fabric, Longest Prefix Matching, HOL Blocking), Generalized Forwarding (OpenFlow) và Middleboxes / IP Hourglass [Ngoài trọng tâm KTHP].',
         keywords: [
           'network layer',
           'data plane',
@@ -36,6 +36,14 @@ export const csc10008Part4Chapters: Chapter[] = [
           'end-to-end argument',
         ],
         coreTheory: [
+          {
+            type: 'callout',
+            variant: 'warning',
+            title: '[Ngoài trọng tâm KTHP] Phạm vi ôn thi Chủ đề 1 (Theo Ques.pdf & cấu trúc đề 80 câu)',
+            content:
+              '- **✓ Trong trọng tâm KTHP:** Khái niệm nền tảng về **Chuyển tiếp (Forwarding) vs Định tuyến (Routing)**, hai mô hình **Virtual Circuit vs Datagram Network** (`MMT.pdf` tr. 23–24) và vai trò thiết bị **Router** (nối các mạng logic khác nhau theo IP, phân tách Broadcast Domain).\n' +
+              '- **× `[Ngoài trọng tâm KTHP]` (vẫn giữ nguyên 100% theo `NetworkLayer.pdf` để tham khảo, KHÔNG ra trong đề thi thử 80 câu):** **Cấu trúc bên trong Router** (Input/Output Ports, 3 cơ chế **Switching Fabric**, HOL Blocking), **Longest Prefix Matching (LPM)** trên bảng chuyển tiếp và **Generalized Forwarding / SDN OpenFlow** (theo ghi chú `Ques.pdf`: *"Bỏ SDN, cấu trúc Router"*).',
+          },
           {
             type: 'table',
             title: '1. Hai chức năng cốt lõi của Tầng Mạng: Data Plane vs Control Plane',
@@ -60,7 +68,7 @@ export const csc10008Part4Chapters: Chapter[] = [
           },
           {
             type: 'diagram',
-            title: 'Sơ đồ kiến trúc bên trong một Router điển hình',
+            title: '[Ngoài trọng tâm KTHP] Sơ đồ kiến trúc bên trong một Router điển hình',
             mermaid: `flowchart LR
     subgraph DP["Data Plane (Phần cứng - ns)"]
       IP1["Input Port 1: Line + Link + Lookup"]
@@ -79,7 +87,7 @@ export const csc10008Part4Chapters: Chapter[] = [
           },
           {
             type: 'bullets',
-            title: '3. Bốn thành phần bên trong Router & Quy tắc Longest Prefix Matching',
+            title: '3. [Ngoài trọng tâm KTHP] Bốn thành phần bên trong Router (Switch Fabric) & Quy tắc Longest Prefix Matching',
             items: [
               '**Input Ports (Cổng vào):** Gồm 3 khối nối tiếp: (1) *Line termination* (tầng Vật lý), (2) *Link-layer protocol* (tách khung tầng Liên kết), (3) *Lookup, forwarding, queueing* — tra cứu bảng chuyển tiếp phân tán (*decentralized switching*) dựa trên địa chỉ IP đích bằng bộ nhớ chuyên dụng **TCAM** trong thời gian hằng $O(1)$.',
               '**Longest Prefix Matching (Khớp tiền tố dài nhất):** Khi địa chỉ IP đích khớp với **nhiều** mục trong bảng chuyển tiếp, Router **luôn chọn mục có độ dài tiền tố (prefix length) dài nhất** (cụ thể nhất).',
@@ -90,7 +98,7 @@ export const csc10008Part4Chapters: Chapter[] = [
           },
           {
             type: 'table',
-            title: 'So sánh 3 cơ chế Switching Fabric trong Router',
+            title: '[Ngoài trọng tâm KTHP] So sánh 3 cơ chế Switching Fabric trong Router',
             headers: ['Cơ chế', 'Nguyên lý hoạt động', 'Giới hạn thông lượng & Đặc điểm'],
             rows: [
               ['1. Qua bộ nhớ (Via Memory)', 'CPU định tuyến chép gói từ cổng vào → RAM hệ thống → cổng ra (2 lần qua bus bộ nhớ).', 'Chậm nhất: bị giới hạn bởi băng thông bộ nhớ ($B/2$); chỉ xử lý 1 gói tại 1 thời điểm.'],
@@ -100,7 +108,7 @@ export const csc10008Part4Chapters: Chapter[] = [
           },
           {
             type: 'bullets',
-            title: '4. Generalized Forwarding (SDN / OpenFlow), Middleboxes & Nguyên lý Kiến trúc Internet',
+            title: '4. [Ngoài trọng tâm KTHP] Generalized Forwarding (SDN / OpenFlow), Middleboxes & Nguyên lý Kiến trúc Internet',
             items: [
               '**Generalized Forwarding & OpenFlow (`NetworkLayer.pdf` p.40–44):** Khái quát hóa bảng chuyển tiếp thành **Flow Table** theo mô hình **`Match + Action + Stats (counters) + Priority`**. Router/Switch SDN có thể so khớp (*match*) nhiều trường ở cả **3 tầng** (Link: *Ingress Port, MAC src/dst, Eth type, VLAN*; Network: *IP Src/Dst, IP Proto, ToS*; Transport: *TCP/UDP Src/Dst Port*) và thực thi 4 hành động (*action*): **(1) Forward** ra cổng, **(2) Drop** gói tin, **(3) Modify** trường trong header, **(4) Encapsulate & send to Controller**.',
               '**Hợp nhất thiết bị mạng bằng OpenFlow:** Một bộ chuyển mạch OpenFlow có thể đóng vai trò **Router** (match longest IP dst prefix → forward), **Switch L2** (match MAC dst → forward/flood), **Firewall** (match IP/TCP port → permit/drop), hoặc **NAT** (match IP+port → rewrite IP+port).',
@@ -121,7 +129,7 @@ export const csc10008Part4Chapters: Chapter[] = [
             {
               type: 'callout',
               variant: 'intuition',
-              title: '[Gợi ý tư duy] Hình dung trực quan HOL Blocking như kẹt xe ở làn thu phí',
+              title: '[Ngoài trọng tâm KTHP] [Gợi ý tư duy] Hình dung trực quan HOL Blocking như kẹt xe ở làn thu phí',
               content:
                 '[Gợi ý tư duy] Tưởng tượng hai xe xếp hàng ở cùng một cửa vào (Input Port): xe trước muốn rẽ vào lối ra số 1 (đang kẹt vì một xe từ cửa khác cũng rẽ vào lối 1), còn xe sau chỉ muốn đi thẳng ra lối số 2 (đang hoàn toàn trống!). Dù lối 2 trống, xe sau vẫn phải đứng chờ xe trước — đó chính là **Head-of-the-Line (HOL) Blocking** tại cổng vào!',
             },
@@ -129,7 +137,7 @@ export const csc10008Part4Chapters: Chapter[] = [
           derivations: [
             {
               type: 'bullets',
-              title: 'Vì sao Internet chọn Datagram Network (Best-Effort) và Longest Prefix Matching?',
+              title: '[Ngoài trọng tâm KTHP] Vì sao Internet chọn Datagram Network (Best-Effort) và Longest Prefix Matching?',
               items: [
                 '**Đơn giản hóa lõi mạng:** Vì Router không phải lưu trạng thái cho hàng triệu kết nối như mạng VC, lõi Internet mở rộng (*scale*) tới hàng tỷ thiết bị và tự phục hồi nhanh khi một liên kết đứt (Control Plane chỉ cần cập nhật bảng chuyển tiếp).',
                 '**Tại sao cần Longest Prefix Matching (LPM)?** Nhờ phân cấp địa chỉ CIDR (xem Chủ đề 3), một ISP có thể quảng bá 1 tiền tố lớn (ví dụ `/20`), còn tổ chức tách sang ISP khác quảng bá tiền tố con cụ thể hơn (`/23`). Quy tắc LPM đảm bảo lưu lượng luôn đi tới đúng đích cụ thể nhất mà không phá vỡ khả năng gộp tuyến toàn cầu.',
@@ -138,17 +146,17 @@ export const csc10008Part4Chapters: Chapter[] = [
           ],
           patterns: [
             {
-              signal: 'Đề cho bảng chuyển tiếp với các tiền tố nhị phân/CIDR chồng lấn và 1 địa chỉ IP đích, hỏi cổng ra (Interface).',
+              signal: '[Ngoài trọng tâm KTHP] Đề cho bảng chuyển tiếp với các tiền tố nhị phân/CIDR chồng lấn và 1 địa chỉ IP đích, hỏi cổng ra (Interface).',
               method: 'Đổi IP đích sang nhị phân (ít nhất ở octet có sự khác biệt), liệt kê TẤT CẢ các dòng khớp, rồi chọn dòng có **số bit tiền tố khớp lớn nhất** (mạng cụ thể nhất).',
               note: 'Không dừng ở dòng khớp đầu tiên! Phải kiểm tra hết bảng để tìm prefix dài nhất; nếu không khớp dòng nào mới chọn Default Route (`0.0.0.0/0` / `otherwise`).',
             },
             {
-              signal: 'Đề hỏi bảng luật OpenFlow (`Match -> Action`) tương ứng với chức năng thiết bị nào (Router, Switch, Firewall, NAT).',
+              signal: '[Ngoài trọng tâm KTHP] Đề hỏi bảng luật OpenFlow (`Match -> Action`) tương ứng với chức năng thiết bị nào (Router, Switch, Firewall, NAT).',
               method: 'Nhìn cột Match & Action: `IP Dst -> port` = Router; `MAC Dst -> port` = Switch L2; `TCP d-port 22` hoặc `IP Src -> drop` = Firewall; `rewrite IP/Port` = NAT.',
               note: 'Trong OpenFlow, dấu `*` là wildcard (khớp mọi giá trị); khi nhiều luật khớp cùng lúc thì luật có `Priority` cao hơn thắng.',
             },
             {
-              signal: 'Đề hỏi tại sao gói tin vẫn bị mất/trễ khi Switching Fabric chạy chậm hơn tổng tốc độ các cổng vào.',
+              signal: '[Ngoài trọng tâm KTHP] Đề hỏi tại sao gói tin vẫn bị mất/trễ khi Switching Fabric chạy chậm hơn tổng tốc độ các cổng vào.',
               method: 'So sánh $R_{\\text{fabric}}$ với $N \\cdot R_{\\text{line}}$: nếu $R_{\\text{fabric}} < N \\cdot R_{\\text{line}}$ xảy ra **Input Queueing** và **HOL Blocking**; nếu nhiều cổng vào cùng gửi tới 1 cổng ra duy nhất dù fabric nhanh gấp $N$ lần vẫn xảy ra **Output Queueing** (tràn bộ đệm → Drop-tail).',
               note: 'Mất gói có thể xảy ra ở CẢ input buffer lẫn output buffer, nhưng trên thực tế chủ yếu xảy ra do tràn **output buffer**.',
             },
@@ -157,7 +165,7 @@ export const csc10008Part4Chapters: Chapter[] = [
         workedExamples: [
           {
             id: 'csc10008-c4-ex1',
-            title: 'Trắc nghiệm Longest Prefix Matching (LPM) trên bảng chuyển tiếp Router',
+            title: '[Ngoài trọng tâm KTHP] Trắc nghiệm Longest Prefix Matching (LPM) trên bảng chuyển tiếp Router',
             difficulty: 'medium',
             problem:
               'Một Router có bảng chuyển tiếp gồm 4 mục tiền tố CIDR sau:\n' +
@@ -205,7 +213,7 @@ export const csc10008Part4Chapters: Chapter[] = [
           },
           {
             id: 'csc10008-c4-ex2',
-            title: 'Trắc nghiệm Luật OpenFlow (Match + Action) trong SDN (`NetworkLayer.pdf`)',
+            title: '[Ngoài trọng tâm KTHP] Trắc nghiệm Luật OpenFlow (Match + Action) trong SDN (`NetworkLayer.pdf`)',
             difficulty: 'basic',
             problem:
               'Trong slide `NetworkLayer.pdf` (trang 42), một thiết bị chuyển mạch OpenFlow được cấu hình dòng luật Flow Table:\n' +
@@ -240,7 +248,7 @@ export const csc10008Part4Chapters: Chapter[] = [
           },
           {
             id: 'csc10008-c4-ex3',
-            title: 'Trắc nghiệm Kiến trúc Router, Switching Fabric & HOL Blocking',
+            title: '[Ngoài trọng tâm KTHP] Trắc nghiệm Kiến trúc Router, Switching Fabric & HOL Blocking',
             difficulty: 'medium',
             problem:
               'Phát biểu nào sau đây là **ĐÚNG** về kiến trúc bên trong Router và hiện tượng nghẽn hàng đợi?',
@@ -277,8 +285,8 @@ export const csc10008Part4Chapters: Chapter[] = [
         quickChecklist: [
           'Phân biệt rõ **Forwarding (Data Plane — cục bộ, phần cứng, ns)** vs **Routing (Control Plane — toàn mạng, phần mềm, ms)**.',
           'Nắm rõ khác biệt giữa mạng **Virtual Circuit (hướng kết nối, có trạng thái)** và **Datagram (phi hướng kết nối, IP Best-Effort)**.',
-          'Thuộc 3 cơ chế Switching Fabric (**Memory < Bus < Crossbar**), hiểu **HOL Blocking** và quy tắc **Longest Prefix Matching**.',
-          'Đọc hiểu luật **OpenFlow (`Match + Action + Priority + Stats`)**, khái niệm **Middleboxes (RFC 3234)**, **IP Hourglass** và **End-to-End Argument**.',
+          'Thuộc 3 cơ chế Switching Fabric (**Memory < Bus < Crossbar**), hiểu **HOL Blocking** và quy tắc **Longest Prefix Matching** `[Ngoài trọng tâm KTHP]`.',
+          'Đọc hiểu luật **OpenFlow (`Match + Action + Priority + Stats`)**, khái niệm **Middleboxes (RFC 3234)**, **IP Hourglass** và **End-to-End Argument** `[Ngoài trọng tâm KTHP]`.',
         ],
         flashcards: [
           {
@@ -297,31 +305,31 @@ export const csc10008Part4Chapters: Chapter[] = [
           },
           {
             id: 'csc10008-c4-fc3',
-            question: 'Trong 3 cơ chế Switching Fabric (Memory, Bus, Crossbar), cơ chế nào cho phép truyền nhiều gói tin song song cùng lúc?',
+            question: '[Ngoài trọng tâm KTHP] Trong 3 cơ chế Switching Fabric (Memory, Bus, Crossbar), cơ chế nào cho phép truyền nhiều gói tin song song cùng lúc?',
             answer:
               '**Crossbar (Interconnection Network):** gồm $2N$ bus nối $N$ cổng vào với $N$ cổng ra, cho phép nhiều gói tin đồng thời đi qua kết cấu chuyển mạch miễn là chúng hướng tới các **cổng ra khác nhau**.',
-            tag: 'Router Architecture',
+            tag: 'Router Architecture [Ngoài KTHP]',
           },
           {
             id: 'csc10008-c4-fc4',
-            question: 'Hiện tượng HOL Blocking (Head-of-the-Line Blocking) trong Router xảy ra ở đâu và do nguyên nhân gì?',
+            question: '[Ngoài trọng tâm KTHP] Hiện tượng HOL Blocking (Head-of-the-Line Blocking) trong Router xảy ra ở đâu và do nguyên nhân gì?',
             answer:
               'Xảy ra tại **hàng đợi cổng vào (Input Queue)**: gói tin đứng đầu hàng đợi bị chặn vì cổng ra đích của nó đang bận, kéo theo các gói đứng sau trong cùng hàng đợi vào phải chờ dù cổng ra của chúng đang rảnh.',
-            tag: 'Router Queueing',
+            tag: 'Router Queueing [Ngoài KTHP]',
           },
           {
             id: 'csc10008-c4-fc5',
-            question: 'Quy tắc Longest Prefix Matching (LPM) xử lý thế nào khi 1 địa chỉ IP đích khớp nhiều mục trong bảng chuyển tiếp?',
+            question: '[Ngoài trọng tâm KTHP] Quy tắc Longest Prefix Matching (LPM) xử lý thế nào khi 1 địa chỉ IP đích khớp nhiều mục trong bảng chuyển tiếp?',
             answer:
               'Router luôn chọn mục có **tiền tố khớp dài nhất (prefix length lớn nhất — mạng cụ thể nhất)**, bất kể thứ tự sắp xếp các dòng trong bảng.',
-            tag: 'Forwarding',
+            tag: 'Forwarding / LPM [Ngoài KTHP]',
           },
           {
             id: 'csc10008-c4-fc6',
-            question: '4 hành động (Actions) chuẩn của một mục Flow Table trong OpenFlow (SDN) là gì?',
+            question: '[Ngoài trọng tâm KTHP] 4 hành động (Actions) chuẩn của một mục Flow Table trong OpenFlow (SDN) là gì?',
             answer:
               '1. **Forward** gói tin ra cổng chỉ định; 2. **Drop** (hủy gói tin); 3. **Modify** (sửa trường trong header như NAT); 4. **Encapsulate & forward to Controller** (gửi lên bộ điều khiển SDN xử lý).',
-            tag: 'SDN / OpenFlow',
+            tag: 'SDN / OpenFlow [Ngoài KTHP]',
           },
           {
             id: 'csc10008-c4-fc7',
@@ -658,9 +666,9 @@ L_i &= D_i + H
       // =========================================================================
       {
         id: 'CSC10008-c4-t3',
-        title: 'Địa chỉ IPv4, Phân lớp (Classful), CIDR, Chia Subnet, VLSM & Gộp tuyến',
+        title: 'Địa chỉ IPv4, Phân lớp (Classful), CIDR, Chia Subnet & VLSM · [Ngoài trọng tâm KTHP] Gộp tuyến & LPM',
         summary:
-          'Hệ thống địa chỉ IPv4 32-bit, phân lớp A/B/C/D/E, dải Private IP & đặc biệt, ký hiệu CIDR, bảng tra nhanh Subnet Mask / bước nhảy, quy trình chia Subnet đều & VLSM giải trọn bộ bài tập `IPSubnet.pdf` và gộp tuyến (Route Aggregation) từ `NetworkLayer.pdf`.',
+          'Hệ thống địa chỉ IPv4 32-bit, phân lớp A/B/C/D/E, dải Private IP & đặc biệt, ký hiệu CIDR, bảng tra nhanh Subnet Mask / bước nhảy, quy trình chia Subnet đều & VLSM (Trong phạm vi KTHP, mật độ < 10 câu/đề 80 câu) giải trọn bộ bài tập `IPSubnet.pdf`, kèm Gộp tuyến bảng định tuyến (Route Aggregation / LPM) [Ngoài trọng tâm KTHP] từ `NetworkLayer.pdf`.',
         keywords: [
           'ipv4 addressing',
           'mac address',
@@ -679,6 +687,14 @@ L_i &= D_i + H
           'icann',
         ],
         coreTheory: [
+          {
+            type: 'callout',
+            variant: 'info',
+            title: 'Phạm vi KTHP 80 câu: Subnetting / CIDR / VLSM (< 10 câu) · [Ngoài trọng tâm KTHP] Lập bảng định tuyến, LPM & Gộp tuyến',
+            content:
+              '- **✓ Trong phạm vi KTHP (mật độ `< 10` câu / đề 80 câu):** Cấu trúc địa chỉ IPv4 32-bit, phân lớp A/B/C/D/E, dải Private IP / Loopback, tổ chức **ICANN**, ký hiệu CIDR, tính Network ID / Broadcast / số host hợp lệ ($2^h - 2$), chia **Subnet đều** và **VLSM**.\n' +
+              '- **× `[Ngoài trọng tâm KTHP]` (vẫn giữ nguyên 100% theo `NetworkLayer.pdf`, KHÔNG ra trong đề thi thử 80 câu):** Phần **Lập bảng định tuyến**, **Longest Prefix Matching (LPM)** và **Gộp tuyến bảng định tuyến (Route Aggregation / Supernetting)** ở Mục 5 bên dưới.',
+          },
           {
             type: 'bullets',
             title: '1. Bản chất Địa chỉ IPv4 (32 bit) vs Địa chỉ MAC (48 bit — `IPaddress.pdf`)',
@@ -751,7 +767,7 @@ L_i &= D_i + H
           },
           {
             type: 'bullets',
-            title: '5. Gộp tuyến (Route Aggregation / Supernetting) & Tuyến cụ thể hơn (`NetworkLayer.pdf` p.30–31)',
+            title: '5. [Ngoài trọng tâm KTHP] Gộp tuyến bảng định tuyến (Route Aggregation / Supernetting) & Longest Prefix Matching (`NetworkLayer.pdf` p.30–31)',
             items: [
               '**Phân cấp địa chỉ & Gộp tuyến:** ISP `Fly-By-Night-ISP` sở hữu khối `200.23.16.0/20` và cấp ra 8 khối `/23` cho `Organization 0..7` (`200.23.16.0/23`, `200.23.18.0/23`, ..., `200.23.30.0/23`). Thay vì quảng bá 8 tuyến lẻ ra Internet, ISP chỉ cần quảng bá **1 tuyến gộp duy nhất** `200.23.16.0/20` (giảm kích thước bảng định tuyến toàn cầu!).',
               '**Xử lý di chuyển tổ chức (More Specific Route):** Khi `Organization 1` (`200.23.18.0/23`) đổi sang dùng nhà mạng `ISPs-R-Us` mà vẫn giữ nguyên dải IP, `Fly-By-Night-ISP` vẫn quảng bá `200.23.16.0/20`, còn `ISPs-R-Us` quảng bá thêm tuyến cụ thể **`200.23.18.0/23`**. Nhờ quy tắc **Longest Prefix Matching** (`/23 > /20`), các Router Internet tự động định tuyến gói gửi tới `Organization 1` qua `ISPs-R-Us`!',
@@ -954,7 +970,7 @@ L_i &= D_i + H
           },
           {
             id: 'csc10008-c4-ex10',
-            title: 'Chia subnet đều `172.29.0.0/16` (`IPSubnet.pdf` Slide 26) & Gộp tuyến CIDR (`NetworkLayer.pdf` p.30–31)',
+            title: 'Chia subnet đều `172.29.0.0/16` (`IPSubnet.pdf` Slide 26) · [Ngoài trọng tâm KTHP] Liên hệ Gộp tuyến CIDR',
             difficulty: 'basic',
             problem:
               'Cho khối mạng `172.29.0.0/16` được chia thành các mạng con đều nhau bằng cách **mượn 4 bit** từ phần Host (theo Ví dụ 1 trong `IPSubnet.pdf` Slide 26). Subnet Mask mới và địa chỉ Broadcast của mạng con **thứ 4** (tính từ mạng con đầu tiên `0000` là thứ 1) là gì?',
@@ -984,7 +1000,7 @@ L_i &= D_i + H
               },
               {
                 type: 'text',
-                title: 'Liên hệ Route Aggregation (`NetworkLayer.pdf` p.30)',
+                title: '[Ngoài trọng tâm KTHP] Liên hệ Route Aggregation (`NetworkLayer.pdf` p.30)',
                 content: 'Ngược lại với chia subnet: gộp 8 khối `/23` liên tiếp `200.23.16.0/23` .. `200.23.30.0/23` lại giảm prefix đi $\\log_2 8 = 3$ bit thành 1 tuyến gộp duy nhất `200.23.16.0/20`. **Đáp án đúng: A.**',
               },
             ],
@@ -997,7 +1013,7 @@ L_i &= D_i + H
           'Thuộc nằm lòng 3 dải Private IP (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), Loopback (`127.0.0.0/8`) và ranh giới lớp A/B/C/D/E.',
           'Thuộc bảng CIDR `/19`–`/30` (Mask, bước nhảy Magic Number, số host $2^{32-n}-2$).',
           'Tính nhanh Network ID, Broadcast, First/Last Host và phân chia VLSM không chồng lấn theo thứ tự giảm dần.',
-          'Hiểu rõ Route Aggregation (gộp tuyến) và cách Longest Prefix Matching xử lý trường hợp More Specific Route.',
+          'Hiểu rõ Route Aggregation (gộp tuyến) và cách Longest Prefix Matching xử lý trường hợp More Specific Route `[Ngoài trọng tâm KTHP]`.',
         ],
         flashcards: [
           {
@@ -1044,17 +1060,17 @@ L_i &= D_i + H
           },
           {
             id: 'csc10008-c4-fc21',
-            question: 'Để gộp 8 mạng `/23` liên tiếp bắt đầu từ `200.23.16.0/23` thành 1 tuyến duy nhất (Route Aggregation), tiền tố gộp là gì?',
+            question: '[Ngoài trọng tâm KTHP] Để gộp 8 mạng `/23` liên tiếp bắt đầu từ `200.23.16.0/23` thành 1 tuyến duy nhất (Route Aggregation), tiền tố gộp là gì?',
             answer:
               'Gộp $8 = 2^3$ mạng con làm giảm độ dài prefix đi $3$ bit ($23 - 3 = 20$) $\\implies$ **`200.23.16.0/20`**.',
-            tag: 'Route Aggregation',
+            tag: 'Route Aggregation [Ngoài KTHP]',
           },
           {
             id: 'csc10008-c4-fc22',
-            question: 'Nếu một tổ chức (`200.23.18.0/23`) chuyển từ ISP A (`200.23.16.0/20`) sang ISP B nhưng vẫn giữ nguyên dải IP, Internet định tuyến đúng bằng cơ chế nào?',
+            question: '[Ngoài trọng tâm KTHP] Nếu một tổ chức (`200.23.18.0/23`) chuyển từ ISP A (`200.23.16.0/20`) sang ISP B nhưng vẫn giữ nguyên dải IP, Internet định tuyến đúng bằng cơ chế nào?',
             answer:
               'ISP B quảng bá tuyến cụ thể hơn **`200.23.18.0/23`**, còn ISP A vẫn quảng bá `/20`. Nhờ quy tắc **Longest Prefix Matching** (`/23 > /20`), các Router Internet luôn chọn đường qua ISP B.',
-            tag: 'Route Aggregation',
+            tag: 'Route Aggregation [Ngoài KTHP]',
           },
         ],
       },
@@ -1064,9 +1080,9 @@ L_i &= D_i + H
       // =========================================================================
       {
         id: 'CSC10008-c4-t4',
-        title: 'DHCP, NAT (Chuyển đổi địa chỉ), ICMP & Giao thức IPv6 (Rút gọn & Tunneling)',
+        title: 'DHCP, NAT, ICMP & Trọng tâm IPv6 (Base Header 40B, Đặc điểm, Rút gọn chuẩn RFC 5952 & Tunneling)',
         summary:
-          'Cấp phát IP động DHCP (DORA, Wireshark Options), cơ chế NAT/PAT & Port Forwarding (`NetworkLayer.pdf` & `NetworkLayerEng.pdf`), bản tin báo lỗi ICMP (`ping`/`traceroute`) và trọn bộ IPv6 128-bit (quy tắc rút gọn `::` từ `IPaddress.pdf`, Header 40 bytes, Tunneling).',
+          'Cấp phát IP động DHCP (DORA, Wireshark Options), cơ chế NAT/PAT & Port Forwarding (`NetworkLayer.pdf` & `NetworkLayerEng.pdf`), bản tin báo lỗi ICMP (`ping`/`traceroute`) và trọn bộ trọng tâm IPv6 128-bit: Base Header cố định 40 bytes, so sánh IPv6 vs IPv4 (IPsec, SLAAC, bỏ Checksum/Router fragmentation/Broadcast, 3 phiên bản IPv4/IPv5/IPv6), quy tắc rút gọn & mở rộng chuẩn RFC 5952, bảng địa chỉ IPv6 đặc biệt và Tunneling.',
         keywords: [
           'dhcp',
           'dora',
@@ -1078,14 +1094,31 @@ L_i &= D_i + H
           'ping',
           'traceroute',
           'ipv6',
+          'ipv6 base header',
           'ipv6 compression',
+          'rfc 5952',
+          'slaac',
+          'ipsec',
+          'ipv5',
+          'rfc 1819',
           'link-local',
           'global unicast',
+          'unique local',
           'multicast',
+          'anycast',
           'tunneling',
           'hop limit',
+          'flow label',
+          'next header',
         ],
         coreTheory: [
+          {
+            type: 'callout',
+            variant: 'info',
+            title: 'Trọng tâm cao KTHP 80 câu: IPv6 (Đặc điểm, Base Header 40B & Rút gọn chuẩn RFC 5952), DHCP DORA, NAT & ICMP',
+            content:
+              'Chủ đề này là **điểm ăn chắc trong đề thi 80 câu**: đặc biệt là **IPv6** (ghi chú đỏ *"Hỏi cách rút gọn địa chỉ"* trong `IPaddress.pdf`, bảng 8 trường **IPv6 Base Header cố định 40 bytes**, so sánh IPv6 vs IPv4 gồm **IPsec**, **SLAAC**, bỏ Checksum/phân mảnh tại Router/Broadcast, 3 phiên bản **IPv4 – IPv5 RFC 1819 – IPv6** theo `MMT.pdf` tr. 7, quy tắc rút gọn & mở rộng **RFC 5952** và bảng địa chỉ IPv6 đặc biệt), cùng **DHCP DORA (UDP 67/68)**, **NAT** và **ICMP**.',
+          },
           {
             type: 'bullets',
             title: '1. DHCP — Dynamic Host Configuration Protocol (`NetworkLayer.pdf` p.29, p.52)',
@@ -1141,26 +1174,60 @@ L_i &= D_i + H
           },
           {
             type: 'bullets',
-            title: '4. Giao thức IPv6 — Cấu trúc, Quy tắc Rút gọn (`IPaddress.pdf`) & Tunneling (`NetworkLayer.pdf` p.35–39)',
+            title: '4. Giao thức IPv6 — Đặc điểm, Quy tắc Rút gọn & Mở rộng chuẩn RFC 5952 (`IPaddress.pdf`, `MMT.pdf` tr. 7 & `NetworkLayer.pdf` p.35–39)',
             items: [
-              '**Cấu trúc & Độ dài (`IPaddress.pdf`):** Địa chỉ IPv6 dài **128 bit** = **8 nhóm × 16 bit**, viết ở hệ thập lục phân (**hexadecimal**), phân tách bằng dấu hai chấm `:`. Chia làm 2 nửa chuẩn: **Network Prefix (64 bit đầu)** và **Interface ID (64 bit cuối)**.',
-              '**Quy tắc rút gọn địa chỉ IPv6 (*trọng tâm thi từ `IPaddress.pdf`*):** (1) **Bỏ các chữ số `0` đứng đầu** mỗi nhóm 16-bit (nhóm `0000` rút thành `0`, TUYỆT ĐỐI không bỏ số `0` đứng cuối nhóm!); (2) **Thay một chuỗi các nhóm `0` liên tiếp bằng dấu `::`**; (3) **CHỈ ĐƯỢC DÙNG `::` TỐI ĐA 1 LẦN trong một địa chỉ** (nếu dùng 2 lần sẽ không biết mỗi chỗ bù bao nhiêu nhóm `0`!).',
-              '**Các loại địa chỉ IPv6 (KHÔNG CÒN BROADCAST!):** Thay Broadcast bằng Multicast. Bốn loại chính trong `IPaddress.pdf`: **Global Unicast** (`2000::/3` — định tuyến toàn cầu), **Link-Local** (`fe80::/10` — chỉ dùng trong nội bộ liên kết), **Unique Local** (`fc00::/7` — tương đương Private IPv4), và **Multicast** (`ff00::/8`, cùng Anycast và Loopback `::1`).',
-              '**Header IPv6 cố định 40 bytes (`NetworkLayer.pdf` p.36):** Gồm `Version` (4b), `Priority / Traffic Class` (8b), `Flow Label` (20b), `Payload Length` (16b), `Next Header` (8b), `Hop Limit` (8b — thay `TTL`), `Source Address` (128b), `Destination Address` (128b). **3 điểm lược bỏ quan trọng so với IPv4:** (1) **Không có Header Checksum** (tăng tốc xử lý Router), (2) **Không phân mảnh/lắp ghép tại Router** (chỉ máy nguồn phân mảnh trước khi gửi), (3) **Không có trường Options trong header cố định** (chuyển sang chuỗi Extension Headers trỏ qua `Next Header`).',
+              '**3 phiên bản IP (`MMT.pdf` tr. 7):** Giao thức IP gồm 3 phiên bản: **`IPv4`** (32-bit, phổ biến), **`IPv5` (`RFC 1819` — Internet Stream Protocol, giao thức thử nghiệm truyền dòng đa phương tiện không triển khai đại trà)**, và **`IPv6`** (128-bit, thế hệ kế nhiệm giải quyết cạn kiệt địa chỉ IPv4).',
+              String.raw`**Cấu trúc & Độ dài (` + '`IPaddress.pdf`' + String.raw`):** Địa chỉ IPv6 dài **128 bit (16 bytes)** $= \mathbf{8}$ **nhóm** $\times\ 16\text{ bit}$ (mỗi nhóm gồm 4 chữ số hệ thập lục phân — *hexadecimal* ` + '`0–9, a–f`' + String.raw`, phân tách bằng dấu hai chấm ` + '`:`' + String.raw`), cung cấp tới $2^{128} \approx 3.4 \times 10^{38}$ địa chỉ. Chia làm 2 nửa chuẩn: **Network Prefix (64 bit đầu)** và **Interface ID (64 bit cuối)**.`,
+              '**Đặc điểm cốt lõi của IPv6 so với IPv4:** (1) **Base Header cố định 40 bytes** giúp Router chuyển tiếp cực nhanh; (2) **Bỏ hoàn toàn Header Checksum** (Router không phải tính lại checksum khi giảm `Hop Limit`; việc kiểm lỗi do tầng Data Link CRC và tầng Transport đảm nhiệm); (3) **Không phân mảnh tại Router** — chỉ phân mảnh ở **máy nguồn** thông qua **Path MTU Discovery** (Router gặp gói vượt MTU sẽ hủy và gửi `ICMPv6 Packet Too Big`); (4) **Bỏ hoàn toàn địa chỉ Broadcast** — thay thế bằng **Multicast** và **Anycast**; (5) **Hỗ trợ tích hợp IPsec** (xác thực & mã hóa ở tầng Mạng) và cơ chế tự cấu hình địa chỉ không trạng thái **SLAAC** (*Stateless Address Autoconfiguration*, thiết bị tự sinh IPv6 từ tiền tố 64-bit do Router quảng bá mà không bắt buộc DHCP server).',
+              String.raw`**Quy tắc Rút gọn & Mở rộng IPv6 chuẩn RFC 5952 (*trọng tâm thi từ ` + '`IPaddress.pdf`' + String.raw`*):**
+- **(1) Bỏ chữ số ` + '`0`' + String.raw` đứng đầu (leading zeros)** của mỗi nhóm 4 ký tự hex, **giữ ít nhất ` + '`1`' + String.raw` chữ số ` + '`0`' + String.raw`** nếu cả nhóm là ` + '`0000`' + String.raw` $\to$ ` + '`0`' + String.raw` (**TUYỆT ĐỐI không bỏ số ` + '`0`' + String.raw` ở giữa hoặc cuối nhóm**, ví dụ ` + '`0040`' + String.raw` $\to$ ` + '`40`' + String.raw`, KHÔNG phải ` + '`4`' + String.raw`; chữ cái hex viết thường ` + '`a–f`' + String.raw`).
+- **(2) Dùng ` + '`::`' + String.raw` thay cho chuỗi nhóm ` + '`0000`' + String.raw` liên tiếp dài nhất TỐI ĐA ` + '`1`' + String.raw` lần** trong toàn bộ địa chỉ: nếu có **2 chuỗi dài bằng nhau thì rút chuỗi bên trái trước** (RFC 5952 §4.2.3); theo chuẩn RFC 5952 §4.2.2, **KHÔNG thay chỉ ` + '`1`' + String.raw` nhóm ` + '`0000`' + String.raw` đơn lẻ bằng ` + '`::`' + String.raw`** (chỉ dùng ` + '`::`' + String.raw` cho chuỗi từ ` + '`2`' + String.raw` nhóm ` + '`0000`' + String.raw` liên tiếp trở lên!).
+- **(3) Mở rộng ngược (Expansion):** Đếm số nhóm tường minh $k$ hai bên ` + '`::`' + String.raw`, chèn đúng $8 - k$ nhóm ` + '`0000`' + String.raw` vào vị trí ` + '`::`' + String.raw`, sau đó thêm số ` + '`0`' + String.raw` vào đầu mỗi nhóm còn lại cho đủ 4 ký tự hex.`,
               '**Chuyển đổi IPv4 → IPv6 bằng Tunneling (`NetworkLayer.pdf` p.36–38):** Khi không thể nâng cấp đồng loạt mọi Router (*no flag days*), gói **IPv6 được đóng gói làm Payload bên trong gói IPv4** (*"packet within a packet"*) đi qua đường hầm IPv4 giữa hai Router hỗ trợ song ngăn xếp (`IPv6/v4`): bên ngoài mang header IPv4 (`src: B, dest: E`), bên trong giữ nguyên toàn bộ datagram IPv6 (`src: A, dest: F`).',
             ],
           },
           {
             type: 'table',
-            title: 'So sánh nhanh IPv4 vs IPv6 (Bảng tủ Trắc nghiệm)',
+            title: 'Bảng đầy đủ 8 trường của IPv6 Base Header cố định 40 bytes (320 bits — `NetworkLayer.pdf` p.36)',
+            headers: ['Trường (Field)', 'Độ dài', 'Chức năng & Đối chiếu IPv4'],
+            rows: [
+              ['`Version`', '4 bit', 'Phiên bản giao thức IP: với IPv6 luôn bằng **`6`** (`0110`).'],
+              ['`Traffic Class` *(Priority)*', '8 bit', 'Phân loại độ ưu tiên QoS / DSCP và ECN (tương ứng trường `ToS` trong IPv4).'],
+              ['`Flow Label`', '20 bit', 'Định danh các gói tin thuộc cùng một luồng (*flow*) để Router xử lý đồng nhất.'],
+              ['`Payload Length`', '16 bit', String.raw`Chiều dài phần dữ liệu phía sau Base Header (gồm Extension Headers + Payload), tính theo byte (**KHÔNG tính 40B Base Header**; tối đa $65{,}535$ bytes).`],
+              ['`Next Header`', '8 bit', 'Chỉ định loại Extension Header kế tiếp hoặc giao thức tầng trên (`6` = TCP, `17` = UDP, `58` = ICMPv6), thay cho `Protocol` của IPv4.'],
+              ['`Hop Limit`', '8 bit', 'Số chặng tối đa còn lại; giảm `1` tại mỗi Router, về `0` thì hủy gói (thay cho `TTL` của IPv4).'],
+              ['`Source Address`', '128 bit (16 B)', 'Địa chỉ IPv6 nguồn (8 nhóm × 16 bit).'],
+              ['`Destination Address`', '128 bit (16 B)', 'Địa chỉ IPv6 đích (8 nhóm × 16 bit).'],
+            ],
+            content: String.raw`**Tổng kích thước IPv6 Base Header:** $4 + 8 + 20 + 16 + 8 + 8 + 128 + 128 = 320\text{ bits} = \mathbf{40\text{ bytes}}$ cố định (không còn ` + '`IHL`' + String.raw`, ` + '`Header Checksum`' + String.raw`, ` + '`Identification / Flags / Fragment Offset`' + String.raw` và ` + '`Options`' + String.raw` trong Base Header!).`,
+          },
+          {
+            type: 'table',
+            title: 'Bảng địa chỉ IPv6 đặc biệt & Phân loại địa chỉ bắt buộc thuộc (`IPaddress.pdf` & RFC 4291)',
+            headers: ['Tiền tố / Địa chỉ rút gọn', 'Dạng đầy đủ / Phạm vi', 'Loại địa chỉ & Vai trò (Đối chiếu IPv4)'],
+            rows: [
+              ['**`::1`** (`::1/128`)', '`0000:0000:0000:0000:0000:0000:0000:0001`', '**Loopback:** kiểm tra ngăn xếp mạng cục bộ (tương đương `127.0.0.1`).'],
+              ['**`::`** (`::/128`)', '`0000:0000:0000:0000:0000:0000:0000:0000`', '**Unspecified:** chưa có địa chỉ IP (tương đương `0.0.0.0`; `::/0` là Default Route).'],
+              ['**`fe80::/10`**', '`fe80::` – `febf:ffff:...`', '**Link-Local:** chỉ dùng trong nội bộ 1 liên kết/LAN (không đi qua Router; dùng cho NDP/SLAAC, tương tự APIPA `169.254.0.0/16`).'],
+              ['**`ff00::/8`**', '`ff00::` – `ffff:ffff:...`', '**Multicast:** gửi tới nhóm thiết bị — **thay thế hoàn toàn Broadcast** của IPv4 (VD `ff02::1` là all-nodes trên link).'],
+              ['**`2000::/3`**', '`2000::` – `3fff:ffff:...`', '**Global Unicast:** định tuyến công cộng toàn cầu trên Internet (tương đương Public IPv4; `2001:db8::/32` dùng cho tài liệu/ví dụ).'],
+              ['**`fc00::/7`** *(hay gặp `fd00::/8`)*', '`fc00::` – `fdff:ffff:...`', '**Unique Local (ULA):** chỉ dùng trong mạng nội bộ tổ chức (tương đương Private IPv4 RFC 1918).'],
+            ],
+          },
+          {
+            type: 'table',
+            title: 'So sánh toàn diện IPv4 vs IPv6 (Bảng tủ Trắc nghiệm KTHP)',
             headers: ['Tiêu chí', 'IPv4', 'IPv6'],
             rows: [
-              ['Độ dài địa chỉ', '32 bit (4 bytes, thập phân chấm `.`)', '128 bit (16 bytes, thập lục phân `:`)'],
-              ['Kích thước Header', 'Thay đổi: **20–60 bytes** (có `IHL`, `Options`, `Padding`)', '**Cố định 40 bytes** (nhanh hơn cho Router)'],
-              ['Header Checksum', 'Có (tính lại tại mỗi Router)', '**Không có** (đã có ở tầng Link & Transport)'],
-              ['Phân mảnh tại Router', 'Có (dùng `ID`, `Flags`, `Offset`)', '**Không** (Router hủy gói + gửi ICMPv6 Packet Too Big)'],
-              ['Broadcast', 'Có (`255.255.255.255` & subnet broadcast)', '**Không còn Broadcast** (thay bằng Multicast)'],
-              ['Trường giới hạn vòng lặp', '`TTL` (Time-to-Live, 8 bit)', '`Hop Limit` (8 bit)'],
+              ['Độ dài địa chỉ', '32 bit (4 bytes, thập phân chấm `.`)', '**128 bit (16 bytes)**, 8 nhóm hex phân tách `:`'],
+              ['Kích thước Header', 'Thay đổi: **20–60 bytes** (có `IHL`, `Options`, `Padding`)', '**Base Header cố định 40 bytes** (Options chuyển thành Extension Headers qua `Next Header`)'],
+              ['Header Checksum', 'Có (16-bit, tính lại tại mỗi Router)', '**Bỏ Header Checksum** (nhờ CRC tầng Link & Checksum tầng Transport)'],
+              ['Phân mảnh (Fragmentation)', 'Phân mảnh tại **Router** và nguồn (`ID`, `Flags`, `Offset`)', '**Không phân mảnh tại Router** — chỉ phân mảnh ở **nguồn** qua **Path MTU Discovery** (`ICMPv6 Packet Too Big`)'],
+              ['Broadcast', 'Có (`255.255.255.255` & subnet broadcast)', '**Bỏ địa chỉ Broadcast** (thay bằng **Multicast** & **Anycast**)'],
+              ['Giới hạn vòng lặp', '`TTL` (Time-to-Live, 8 bit)', '`Hop Limit` (8 bit)'],
+              ['Bảo mật & Tự cấu hình', 'IPsec là phần mở rộng thêm; cấu hình thủ công / DHCPv4', '**Hỗ trợ tích hợp IPsec**; tự cấu hình không trạng thái **SLAAC** (hoặc DHCPv6)'],
+              ['Phiên bản IP (`MMT.pdf` tr. 7)', 'IPv4 (lưu ý `IPv5` là **RFC 1819 — Internet Stream Protocol** thử nghiệm)', 'IPv6 (`Version = 6`)'],
             ],
           },
         ],
@@ -1245,6 +1312,53 @@ L_i &= D_i + H
             pitfalls: [
               'Dùng hai dấu `::` cùng lúc — đây là bẫy số 1 trong đề trắc nghiệm rút gọn IPv6!',
               'Xóa nhầm số `0` ở giữa hoặc cuối nhóm (ví dụ `2001` thành `201` hay `ff00` thành `ff`).',
+            ],
+          },
+          {
+            id: 'csc10008-c4-ex11b',
+            title: 'Rút gọn chuẩn RFC 5952 (2 chuỗi `0000` bằng nhau & bẫy số `0` cuối) và Mở rộng ngược IPv6',
+            difficulty: 'medium',
+            problem:
+              'Thực hiện hai yêu cầu chuẩn **RFC 5952** sau:\n' +
+              '1. Rút gọn tối chuẩn địa chỉ IPv6 đầy đủ: `2001:0db8:0000:0000:0001:0000:0000:0040`.\n' +
+              '2. Mở rộng đầy đủ 8 nhóm (32 chữ số hex) cho địa chỉ Link-Local rút gọn: `fe80::202:b3ff:fe1e:8329`.\n\n' +
+              'Cặp kết quả chính xác cho (1) và (2) là phương án nào?',
+            mcqOptions: [
+              { label: 'A', text: '(1) `2001:db8::1::40`; (2) `fe80:0000:0000:0202:b3ff:fe1e:8329` (7 nhóm).', isCorrect: false },
+              { label: 'B', text: '(1) `2001:db8:0:0:1::40`; (2) `fe80:0000:0000:0000:0202:b3ff:fe1e:8329`.', isCorrect: false },
+              { label: 'C', text: '(1) `2001:db8::1:0:0:40`; (2) `fe80:0000:0000:0000:0202:b3ff:fe1e:8329`.', isCorrect: true },
+              { label: 'D', text: '(1) `2001:db8::1:0:0:4`; (2) `fe80:0000:0000:0000:2020:b3ff:fe1e:8329`.', isCorrect: false },
+            ],
+            thinkingSteps: [
+              'Ý (1): Bỏ số `0` đầu mỗi nhóm → `2001:db8:0:0:1:0:0:40` (CHÚ Ý giữ nguyên số `0` cuối của `0040` → `40`!).',
+              'Ý (1): Có hai chuỗi `0:0` liên tiếp dài bằng nhau (cùng 2 nhóm). Theo **RFC 5952 §4.2.3**, phải rút **chuỗi bên trái trước** → `2001:db8::1:0:0:40`!',
+              'Ý (2): Địa chỉ `fe80::202:b3ff:fe1e:8329` có `5` nhóm tường minh (`fe80`, `202`, `b3ff`, `fe1e`, `8329`) → chèn đúng $8 - 5 = 3$ nhóm `0000` vào vị trí `::`, và đệm số `0` vào **bên trái** của `202` thành `0202` (KHÔNG phải `2020`!).',
+            ],
+            solutionSteps: [
+              {
+                type: 'table',
+                title: 'Kiểm chứng từng bước theo RFC 5952',
+                headers: ['Yêu cầu', 'Đầu vào', 'Bước xử lý chuẩn RFC 5952', 'Kết quả đúng'],
+                rows: [
+                  ['(1) Rút gọn', '`2001:0db8:0000:0000:0001:0000:0000:0040`', 'Bỏ `0` đầu → `2001:db8:0:0:1:0:0:40`; 2 chuỗi 2 nhóm `0` bằng nhau → rút chuỗi **bên trái** thành `::`', '**`2001:db8::1:0:0:40`**'],
+                  ['(2) Mở rộng', '`fe80::202:b3ff:fe1e:8329`', 'Có 5 nhóm tường minh → `::` thay cho $8 - 5 = 3$ nhóm `0000`; đệm `0` bên trái `202` → `0202`', '**`fe80:0000:0000:0000:0202:b3ff:fe1e:8329`**'],
+                ],
+              },
+              {
+                type: 'bullets',
+                title: 'Loại trừ các bẫy nhiễu & ghi nhớ thêm quy tắc 1 nhóm `0000`',
+                items: [
+                  '**Loại A:** Dùng 2 dấu `::` (bất hợp lệ) và bung thiếu chỉ còn 7 nhóm ở ý (2).',
+                  '**Loại B:** Rút chuỗi `0:0` bên phải thay vì bên trái — trái quy tắc chuẩn hóa RFC 5952 §4.2.3.',
+                  '**Loại D:** Lỗi chí mạng — cắt mất số `0` cuối của `0040` thành `4` và đệm `0` vào bên phải `202` thành `2020`!',
+                  '**Mở rộng RFC 5952 §4.2.2:** Với địa chỉ chỉ có 1 nhóm `0000` đơn lẻ như `2001:0db8:0001:0000:0002:0003:0004:0005`, chuẩn RFC 5952 viết **`2001:db8:1:0:2:3:4:5`** (KHÔNG rút 1 nhóm đơn lẻ thành `::`).',
+                  '**Đáp án đúng: C.**',
+                ],
+              },
+            ],
+            pitfalls: [
+              'Nhầm lẫn đệm số `0` vào bên phải khi mở rộng (`202` thành `2020` thay vì `0202`) — số `0` bị rút gọn luôn là **leading zeros (bên trái)**!',
+              'Quên quy tắc RFC 5952 khi 2 chuỗi `0000` dài bằng nhau: **chuỗi bên trái được ưu tiên rút thành `::`**.',
             ],
           },
           {
@@ -1380,6 +1494,20 @@ L_i &= D_i + H
               'Router đầu hầm (hỗ trợ song ngăn xếp IPv6/v4) **đóng gói toàn bộ IPv6 datagram làm Payload của một gói IPv4** ("packet within a packet") gửi tới Router cuối hầm; các Router IPv4 trung gian chuyển tiếp như gói IPv4 bình thường rồi Router cuối hầm mở vỏ lấy lại gói IPv6 gốc.',
             tag: 'IPv6 Transition',
           },
+          {
+            id: 'csc10008-c4-fc29b',
+            question: 'Liệt kê đủ 8 trường của IPv6 Base Header (40 bytes) và 3 phiên bản IP được nêu trong `MMT.pdf` tr. 7?',
+            answer:
+              '**8 trường IPv6 Base Header (40B cố định):** `Version (4b)`, `Traffic Class (8b)`, `Flow Label (20b)`, `Payload Length (16b)`, `Next Header (8b)`, `Hop Limit (8b)`, `Source Address (128b)`, `Destination Address (128b)`. **3 phiên bản IP (`MMT.pdf` tr. 7):** `IPv4`, `IPv5 (RFC 1819 — Internet Stream Protocol)` và `IPv6`.',
+            tag: 'IPv6 Header',
+          },
+          {
+            id: 'csc10008-c4-fc29c',
+            question: 'Nêu quy tắc RFC 5952 khi có 2 chuỗi `0000` dài bằng nhau hoặc chỉ 1 nhóm `0000` đơn lẻ, cùng 6 tiền tố IPv6 đặc biệt?',
+            answer:
+              '**RFC 5952:** 2 chuỗi `0000` dài bằng nhau → rút **chuỗi bên trái** thành `::`; **KHÔNG dùng `::`** cho 1 nhóm `0000` đơn lẻ. **6 địa chỉ đặc biệt:** `::1` (Loopback), `::` (Unspecified), `fe80::/10` (Link-Local), `ff00::/8` (Multicast), `2000::/3` (Global Unicast), `fc00::/7` (Unique Local — ULA). Ngoài ra IPv6 tích hợp **IPsec** và tự cấu hình **SLAAC**.',
+            tag: 'IPv6 RFC 5952',
+          },
         ],
       },
 
@@ -1388,9 +1516,9 @@ L_i &= D_i + H
       // =========================================================================
       {
         id: 'CSC10008-c4-t5',
-        title: 'Thuật toán Định tuyến (Dijkstra, Bellman-Ford) & Giao thức RIP, OSPF, BGP',
+        title: '[Ngoài trọng tâm KTHP] Thuật toán Định tuyến (Dijkstra, Bellman-Ford), Lập bảng định tuyến & Giao thức RIP, OSPF, BGP',
         summary:
-          'Thuật toán Link-State (Dijkstra), Distance-Vector (Bellman-Ford, Count-to-Infinity & Poisoned Reverse), định tuyến phân cấp AS: Intra-AS (RIP, OSPF) vs Inter-AS (BGP, eBGP/iBGP, Hot-Potato Routing) và tổng quan quản trị mạng SNMP, NETCONF/YANG (`NetworkLayer2.pdf`).',
+          '[Ngoài trọng tâm KTHP — giữ đầy đủ theo học liệu] Thuật toán Link-State (Dijkstra), Distance-Vector (Bellman-Ford, Count-to-Infinity & Poisoned Reverse), lập bảng định tuyến, định tuyến phân cấp AS: Intra-AS (RIP, OSPF) vs Inter-AS (BGP, eBGP/iBGP, Hot-Potato Routing) và tổng quan quản trị mạng SNMP, NETCONF/YANG (`NetworkLayer2.pdf`).',
         keywords: [
           'routing algorithm',
           'link state',
@@ -1416,8 +1544,15 @@ L_i &= D_i + H
         ],
         coreTheory: [
           {
+            type: 'callout',
+            variant: 'warning',
+            title: '[Ngoài trọng tâm KTHP] Toàn bộ Chủ đề 5 không nằm trong đề thi thử 80 câu KTHP',
+            content:
+              'Theo ghi chú `Ques.pdf` (*"Chương 4: Bỏ Dijkstra, Bellman-Ford"*) và phạm vi đề thi KTHP 80 câu (loại bỏ **lập bảng định tuyến, Dijkstra, Bellman-Ford, RIP/OSPF/BGP**), toàn bộ nội dung Chủ đề 5 vẫn được **giữ nguyên 100%** bám sát `NetworkLayer2.pdf` và `MMT.pdf` để phục vụ tra cứu học liệu đầy đủ. Khi ôn tập nước rút cho đề 80 câu, hãy ưu tiên **IPv4 Header, Phân mảnh, Subnet/VLSM (`< 10` câu), DHCP, NAT, ICMP và IPv6 (Chủ đề 2–4)**.',
+          },
+          {
             type: 'formula',
-            title: '1. Công thức cốt lõi của Link-State (Dijkstra) & Distance-Vector (Bellman-Ford)',
+            title: '1. [Ngoài trọng tâm KTHP] Công thức cốt lõi của Link-State (Dijkstra) & Distance-Vector (Bellman-Ford)',
             formula: String.raw`\begin{aligned}
 \text{Dijkstra (Link-State):} &\quad D(v) = \min\!\big(D(v),\; D(w) + c(w, v)\big), \quad \forall v \notin N' \\
 \text{Bellman-Ford (Distance-Vector):} &\quad d_x(y) = \min_{v \in N(x)} \left\{\, c(x, v) + d_v(y) \,\right\}
@@ -1426,7 +1561,7 @@ L_i &= D_i + H
           },
           {
             type: 'table',
-            title: '2. Bảng so sánh kinh điển: Link-State (LS) vs Distance-Vector (DV)',
+            title: '2. [Ngoài trọng tâm KTHP] Bảng so sánh kinh điển: Link-State (LS) vs Distance-Vector (DV)',
             headers: ['Tiêu chí', 'Link-State (LS — Dijkstra)', 'Distance-Vector (DV — Bellman-Ford)'],
             rows: [
               ['Phạm vi tri thức', '**Toàn cục (Global):** mọi nút biết toàn bộ đồ thị & trọng số nhờ *Link-State Broadcast (Flooding)*.', '**Cục bộ / Phân tán (Decentralized):** chỉ biết hàng xóm kề trực tiếp và bảng vector của hàng xóm.'],
@@ -1457,7 +1592,7 @@ L_i &= D_i + H
           },
           {
             type: 'table',
-            title: '3. Bảng tủ Trắc nghiệm 3 Giao thức Định tuyến Internet: RIP vs OSPF vs BGP',
+            title: '3. [Ngoài trọng tâm KTHP] Bảng tủ 3 Giao thức Định tuyến Internet: RIP vs OSPF vs BGP',
             headers: ['Đặc điểm', 'RIP (Intra-AS)', 'OSPF (Intra-AS)', 'BGP (Inter-AS)'],
             rows: [
               ['Phạm vi', 'Nội vùng (**Intra-AS** / IGP)', 'Nội vùng (**Intra-AS** / IGP)', 'Liên vùng (**Inter-AS** / EGP — "keo dán Internet")'],
@@ -1469,7 +1604,7 @@ L_i &= D_i + H
           },
           {
             type: 'bullets',
-            title: '4. Quy tắc chọn tuyến BGP & Quản trị Mạng Control Plane (`NetworkLayer2.pdf` p.48–53)',
+            title: '4. [Ngoài trọng tâm KTHP] Quy tắc chọn tuyến BGP & Quản trị Mạng Control Plane (`NetworkLayer2.pdf` p.48–53)',
             items: [
               '**4 bước ưu tiên chọn tuyến trong BGP (khi có nhiều đường tới cùng 1 prefix):** (1) **Local Preference** cao nhất (quyết định bởi chính sách quản trị); (2) **`AS-PATH` ngắn nhất** (ít chặng AS nhất — đồng thời kiểm tra `AS-PATH` giúp **phát hiện và chặn vòng lặp** nếu thấy số hiệu AS của chính mình trong danh sách!); (3) **Closest `NEXT-HOP` router** (**Hot-Potato Routing** — đẩy gói ra khỏi AS của mình nhanh nhất qua cổng gateway có chi phí Intra-AS/OSPF nhỏ nhất, bất chấp chặng đường ngoài AS sau đó!); (4) Định danh BGP Router ID nhỏ nhất.',
               '**SNMP (`NetworkLayer2.pdf` p.48–49):** Giao thức quản trị mạng gồm 2 chế độ: **Request/Response** (`GetRequest`, `GetNextRequest`, `GetBulkRequest`, `SetRequest`, `Response`) và **Trap** (Agent chủ động báo sự kiện bất thường lên Manager). Dữ liệu thiết bị lưu trong **MIB (Management Information Base)** mô tả bởi **SMI**.',
@@ -1526,7 +1661,7 @@ L_i &= D_i + H
         workedExamples: [
           {
             id: 'csc10008-c4-ex14',
-            title: 'Truy vết thuật toán Dijkstra (Link-State) từng bước trên đồ thị 6 đỉnh chuẩn Kurose–Ross',
+            title: '[Ngoài trọng tâm KTHP] Truy vết thuật toán Dijkstra (Link-State) từng bước trên đồ thị 6 đỉnh chuẩn Kurose–Ross',
             difficulty: 'hard',
             problem:
               'Cho đồ thị mạng vô hướng gồm 6 Router `{u, v, w, x, y, z}` với trọng số các liên kết:\n' +
@@ -1574,7 +1709,7 @@ L_i &= D_i + H
           },
           {
             id: 'csc10008-c4-ex15',
-            title: 'Truy vết Distance-Vector (Bellman-Ford) đúng theo Slide `NetworkLayer2.pdf` p.54–55',
+            title: '[Ngoài trọng tâm KTHP] Truy vết Distance-Vector (Bellman-Ford) đúng theo Slide `NetworkLayer2.pdf` p.54–55',
             difficulty: 'medium',
             problem:
               'Theo ví dụ Distance-Vector trên slide `NetworkLayer2.pdf` (trang 54–55): Cho đồ thị tam giác 3 nút `{x, y, z}` với chi phí liên kết trực tiếp $c(x,y) = 2$, $c(y,z) = 1$, $c(x,z) = 7$. Ban đầu mỗi nút chỉ biết chi phí tới chính mình và hàng xóm trực tiếp ($D_x = (0, 2, 7)$, $D_y = (2, 0, 1)$, $D_z = (7, 1, 0)$).\n\n' +
@@ -1614,7 +1749,7 @@ L_i &= D_i + H
           },
           {
             id: 'csc10008-c4-ex16',
-            title: 'Trắc nghiệm phân biệt RIP, OSPF, BGP (`eBGP`/`iBGP`, `AS-PATH`, `Hot-Potato`)',
+            title: '[Ngoài trọng tâm KTHP] Trắc nghiệm phân biệt RIP, OSPF, BGP (`eBGP`/`iBGP`, `AS-PATH`, `Hot-Potato`)',
             difficulty: 'medium',
             problem:
               'Phát biểu nào sau đây là **CHÍNH XÁC** về các giao thức định tuyến Internet RIP, OSPF và BGP?',

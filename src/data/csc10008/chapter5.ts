@@ -37,12 +37,20 @@ export const csc10008Part5Chapters: Chapter[] = [
         ],
         coreTheory: [
           {
+            type: 'callout',
+            variant: 'info',
+            title: 'Phạm vi KTHP 80 câu Chủ đề 1: Khái niệm Frame/MAC/Kiểm lỗi · [Ngoài trọng tâm KTHP] Phần cứng NIC & Cáp vật lý/Wi-Fi 802.11',
+            content:
+              '- **✓ Trong khung kiến thức Chương 5:** Vai trò tầng Liên kết dữ liệu (đóng khung Frame, địa chỉ **MAC** hop-by-hop) và các kỹ thuật phát hiện/sửa lỗi (**Parity 1D/2D, Internet Checksum, CRC**).\n' +
+              '- **× `[Ngoài trọng tâm KTHP]` (vẫn giữ đủ theo `Datalinklayer.pdf`, KHÔNG ra trong đề thi thử 80 câu):** Chi tiết phần cứng **NIC (Network Interface Card / Adapter)** và chi tiết vật lý **cáp quang / cáp đồng / chuẩn không dây Wi-Fi 802.11**.',
+          },
+          {
             type: 'bullets',
             title: '1. Mục tiêu, thuật ngữ và nơi cài đặt Tầng Liên kết dữ liệu',
             items: [
               '**Mục tiêu cốt lõi (`Datalinklayer.pdf` Slide 2):** Thực hiện **Điều khiển truy cập đường truyền** (*Medium Access Control — MAC*) và **Điều khiển liên kết** (*Link Control — LLC*) để truyền dữ liệu giữa hai nút kề nhau (hop-by-hop) dùng địa chỉ **MAC** (khác với tầng Network dùng địa chỉ **IP** end-to-end).',
-              '**Thuật ngữ chuẩn Kurose–Ross:** **Node** là các host và router; **Link** là kênh truyền thông nối các nút lân cận trên đường đi (cáp đồng, cáp quang, sóng vô tuyến, LAN); **Frame** là đơn vị dữ liệu (PDU) tầng 2, đóng gói IP datagram của tầng 3.',
-              '**Nơi cài đặt (Where is Link Layer implemented?):** Cài đặt chủ yếu bằng **phần cứng** trên **Network Interface Card (NIC / Adapter)** — chip controller đảm nhiệm framing, điều khiển truy cập kênh, phát hiện lỗi CRC — kết hợp phần mềm driver trên CPU host để giao tiếp với bus hệ thống và tầng Network.',
+              '**Thuật ngữ chuẩn Kurose–Ross:** **Node** là các host và router; **Link** là kênh truyền thông nối các nút lân cận trên đường đi (`[Ngoài trọng tâm KTHP]` chi tiết vật lý cáp đồng, cáp quang, sóng vô tuyến); **Frame** là đơn vị dữ liệu (PDU) tầng 2, đóng gói IP datagram của tầng 3.',
+              '**`[Ngoài trọng tâm KTHP]` Nơi cài đặt phần cứng (NIC / Adapter):** Cài đặt chủ yếu bằng **phần cứng** trên **Network Interface Card (NIC / Adapter)** — chip controller đảm nhiệm framing, điều khiển truy cập kênh, phát hiện lỗi CRC — kết hợp phần mềm driver trên CPU host để giao tiếp với bus hệ thống và tầng Network.',
             ],
           },
           {
@@ -63,7 +71,7 @@ export const csc10008Part5Chapters: Chapter[] = [
               [
                 '**Truyền tin cậy (Reliable Delivery)**',
                 'Đảm bảo truyền không lỗi giữa hai nút kề nhau (dùng ACK và truyền lại ở tầng 2).',
-                'Ít dùng trên cáp quang/Ethernet (lỗi thấp, để TCP lo); **rất hay dùng trên Wi-Fi 802.11** (nhiễu cao).',
+                'Ít dùng trên Ethernet có dây (lỗi thấp, để TCP lo); hay dùng trên kênh không dây (`[Ngoài trọng tâm KTHP]` chi tiết cáp quang / Wi-Fi 802.11).',
               ],
               [
                 '**Kiểm soát luồng (Flow Control)**',
@@ -204,9 +212,9 @@ T &= D \cdot 2^r \oplus R \implies T \bmod_2 G = 0
               note: 'CRC cực mạnh để phát hiện lỗi cụm ($< r+1$ bit), nhưng trong Ethernet chuẩn CRC không dùng để sửa lỗi mà hủy frame.',
             },
             {
-              signal: 'Đề hỏi tầng Liên kết dữ liệu được cài đặt chủ yếu ở đâu.',
+              signal: '[Ngoài trọng tâm KTHP] Đề hỏi tầng Liên kết dữ liệu được cài đặt chủ yếu ở phần cứng nào (NIC).',
               method: 'Chọn **Card mạng (NIC / Adapter)** — phần lớn bằng phần cứng trên chip controller, phần nhỏ bằng driver phần mềm.',
-              note: 'Khác với tầng 3/4/5 chạy hoàn toàn bằng phần mềm trong hệ điều hành trên CPU host.',
+              note: 'Chi tiết phần cứng NIC mang nhãn `[Ngoài trọng tâm KTHP]` trong đề 80 câu (giữ nguyên để đủ học liệu).',
             },
           ],
         },
@@ -337,7 +345,7 @@ Biết chỉ có đúng $1$ bit dữ liệu bị đảo trên đường truyền
           },
         ],
         quickChecklist: [
-          'Phân biệt mục tiêu tầng Data Link (MAC, hop-by-hop, cài chủ yếu bằng phần cứng trên NIC) với tầng Network (IP, end-to-end).',
+          '[Ngoài trọng tâm KTHP] Phân biệt mục tiêu tầng Data Link (MAC, hop-by-hop — trọng tâm KTHP; chi tiết phần cứng trên NIC là ngoài trọng tâm KTHP) với tầng Network (IP, end-to-end).',
           'Thuộc bảng so sánh 1D Parity, 2D Parity, Checksum, CRC và Hamming về khả năng phát hiện và sửa lỗi.',
           'Thành thạo quy đổi đa thức sinh $G(x)$ sang chuỗi $G$ ($r+1$ bit) và thực hiện chia modulo-2 XOR không mượn để tìm $R$ ($r$ bit).',
           'Nhớ khả năng phát hiện của CRC bậc $r$: phát hiện mọi lỗi cụm (burst error) có chiều dài $< r + 1$ bit (tức $\\le r$ bit).',
@@ -345,17 +353,17 @@ Biết chỉ có đúng $1$ bit dữ liệu bị đảo trên đường truyền
         flashcards: [
           {
             id: 'csc10008-c5-fc1',
-            question: 'Tầng Liên kết dữ liệu (Data Link Layer) được cài đặt chủ yếu ở đâu trong máy tính?',
+            question: '[Ngoài trọng tâm KTHP] Tầng Liên kết dữ liệu (Data Link Layer) được cài đặt chủ yếu ở phần cứng nào trong máy tính?',
             answer:
               'Chủ yếu bằng **phần cứng trên Card mạng (NIC / Adapter)** (chip controller xử lý framing, MAC, CRC), kết hợp một phần mềm driver nhỏ chạy trên CPU host.',
-            tag: 'Data Link',
+            tag: 'Data Link / NIC [Ngoài KTHP]',
           },
           {
             id: 'csc10008-c5-fc2',
-            question: 'Vì sao tầng Data Link trên Wi-Fi (802.11) cung cấp truyền tin cậy (Reliable Delivery), còn Ethernet có dây thường không cần?',
+            question: '[Ngoài trọng tâm KTHP] Vì sao tầng Data Link trên Wi-Fi (802.11) cung cấp truyền tin cậy (Reliable Delivery), còn Ethernet có dây thường không cần?',
             answer:
               'Vì kênh vô tuyến có tỉ lệ lỗi bit rất cao nên sửa lỗi cục bộ bằng truyền lại ở tầng 2 giúp giảm mạnh trễ đầu–cuối; còn cáp đồng/quang Ethernet có tỉ lệ lỗi rất thấp nên giao việc đảm bảo tin cậy cho TCP ở tầng 4.',
-            tag: 'Link Services',
+            tag: 'Link Services [Ngoài KTHP]',
           },
           {
             id: 'csc10008-c5-fc3',
@@ -521,7 +529,7 @@ Biết chỉ có đúng $1$ bit dữ liệu bị đảo trên đường truyền
           patterns: [
             {
               signal: 'Đề cho chuỗi nhận $M$ bit Hamming và hỏi vị trí bit bị lỗi.',
-              method: 'Tính nhanh parity của từng nhóm $p_1, p_2, p_4, p_8, \\dots$; nhóm nào sai thì cộng chỉ số của nhóm đó lại: $\\text{pos} = \\sum_{\\text{sai}} 2^i$.',
+              method: String.raw`Tính nhanh parity của từng nhóm $p_1, p_2, p_4, p_8, \dots$; nhóm nào sai thì cộng chỉ số của nhóm đó lại: $\text{pos} = \sum_{\text{err}} 2^i$.`,
               note: 'Nếu **chỉ có đúng 1 bit parity sai** (ví dụ chỉ $p_4$ sai), lỗi nằm ở **chính bit parity đó** ($\\text{pos} = 4$), các bit dữ liệu vẫn còn nguyên vẹn!',
             },
             {
@@ -756,9 +764,9 @@ Biết chỉ có đúng $1$ bit dữ liệu bị đảo trên đường truyền
       // =========================================================================
       {
         id: 'CSC10008-c5-t3',
-        title: 'Giao thức Đa truy cập (MAC): TDMA/FDMA/CDMA, ALOHA, CSMA/CD & CSMA/CA',
+        title: '[Ngoài trọng tâm KTHP] Giao thức Đa truy cập (MAC): TDMA/FDMA/CDMA, ALOHA, CSMA/CD & CSMA/CA',
         summary:
-          'Phân loại 3 nhóm giao thức đa truy cập trên kênh quảng bá: Phân chia kênh (TDMA, FDMA, CDMA Slide 75), Truy cập ngẫu nhiên (Pure/Slotted ALOHA, CSMA, CSMA/CD 14 bước Slide 66, Binary Exponential Backoff, điều kiện L/R >= 2d/s, CSMA/CA Wi-Fi) và Luân phiên (Polling, Token Passing).',
+          '[Ngoài trọng tâm KTHP — giữ đầy đủ theo MMT.pdf & Datalinklayer.pdf] Phân loại 3 nhóm giao thức đa truy cập trên kênh quảng bá: Phân chia kênh (TDMA, FDMA, CDMA Slide 75), Truy cập ngẫu nhiên (Pure/Slotted ALOHA, CSMA, CSMA/CD 14 bước Slide 66, Binary Exponential Backoff, điều kiện L/R >= 2d/s, CSMA/CA Wi-Fi 802.11 / RTS-CTS / Hidden Terminal) và Luân phiên (Polling, Token Passing).',
         keywords: [
           'multiple access',
           'mac',
@@ -783,8 +791,16 @@ Biết chỉ có đúng $1$ bit dữ liệu bị đảo trên đường truyền
         ],
         coreTheory: [
           {
+            type: 'callout',
+            variant: 'warning',
+            title: '[Ngoài trọng tâm KTHP] Giao thức Đa truy cập (Phân chia kênh TDMA/FDMA/CDMA, Luân phiên Polling/Token Passing), Collision, CSMA/CD (L_min, Exponential Backoff), CSMA/CA (RTS/CTS, Hidden Terminal, Wi-Fi 802.11) & Pure/Slotted ALOHA chi tiết',
+            content:
+              String.raw`Theo phạm vi đề thi thử 80 câu KTHP (loại bỏ chi tiết 3 họ giao thức đa truy cập gồm **Phân chia kênh (TDMA/FDMA/CDMA)**, **Luân phiên (Polling/Token Passing)** và **Truy cập ngẫu nhiên**: **Collision / Collision Domain chi tiết**, **CSMA/CD ($L_{\min}$, Binary Exponential Backoff)**, **CSMA/CA (RTS/CTS, Hidden Terminal, chuẩn Wireless Wi-Fi 802.11)** và **Pure/Slotted ALOHA chi tiết**), toàn bộ nội dung Chủ đề 3 vẫn được **giữ nguyên 100%** theo ` +
+              '`MMT.pdf` (tr. 29–32) và `Datalinklayer.pdf` để học đủ giáo trình. Khi ôn tập cho đề 80 câu KTHP, hãy tập trung trọng điểm sang **Chủ đề 4 (Switch, Bridge, VLAN, địa chỉ MAC, Bảng CAM, ARP & Ethernet Frame)**.',
+          },
+          {
             type: 'bullets',
-            title: '1. Bài toán Đa truy cập (Multiple Access) & 3 nhóm giao thức chính',
+            title: '1. [Ngoài trọng tâm KTHP] Bài toán Đa truy cập (Multiple Access) & 3 nhóm giao thức chính',
             items: [
               '**Liên kết điểm–điểm (Point-to-point) vs Quảng bá (Broadcast):** Trên kênh quảng bá dùng chung (Ethernet bus/hub, Wi-Fi), nếu $\\ge 2$ nút cùng phát đồng thời sẽ xảy ra **đụng độ (Collision)** làm hỏng dữ liệu. Giao thức đa truy cập (MAC) điều phối cách các nút chia sẻ kênh truyền tốc độ $R$ bps.',
               '**Nhóm 1 — Phân chia kênh (Channel Partitioning):** Chia kênh thành các phần nhỏ (khe thời gian **TDMA**, băng tần **FDMA**, hoặc chuỗi mã trực giao **CDMA**). **Ưu điểm:** không bao giờ đụng độ, công bằng khi tải nặng. **Nhược điểm:** kém hiệu quả khi tải nhẹ (1 nút chỉ được tối đa $R/N$ dù các nút khác rỗi).',
@@ -794,7 +810,7 @@ Biết chỉ có đúng $1$ bit dữ liệu bị đảo trên đường truyền
           },
           {
             type: 'formula',
-            title: '2. Công thức CDMA (`Datalinklayer.pdf` Slide 75) & Hiệu suất ALOHA / CSMA/CD',
+            title: '2. [Ngoài trọng tâm KTHP] Công thức CDMA (`Datalinklayer.pdf` Slide 75) & Hiệu suất ALOHA / CSMA/CD',
             formula: String.raw`\begin{aligned}
 \text{CDMA Encode / Decode: } & Z_{i,m} = d_i \cdot c_m, \qquad d_i = \frac{1}{M} \sum_{m=1}^{M} Z_{i,m} \cdot c_m \\
 \text{Slotted ALOHA: } & E_{\max} = \frac{1}{e} \approx 0.37\ (37\%) \\
@@ -806,7 +822,7 @@ Biết chỉ có đúng $1$ bit dữ liệu bị đảo trên đường truyền
           },
           {
             type: 'table',
-            title: '3. Bảng so sánh Cheat Sheet các giao thức Truy cập ngẫu nhiên (ALOHA, CSMA, CSMA/CD, CSMA/CA)',
+            title: '3. [Ngoài trọng tâm KTHP] Bảng so sánh các giao thức Truy cập ngẫu nhiên (ALOHA, CSMA, CSMA/CD, CSMA/CA)',
             headers: ['Giao thức', 'Nghe kênh trước?', 'Phát hiện đụng độ?', 'Hiệu suất tối đa / Đặc điểm', 'Ứng dụng tiêu biểu'],
             rows: [
               [
@@ -848,7 +864,7 @@ Biết chỉ có đúng $1$ bit dữ liệu bị đảo trên đường truyền
           },
           {
             type: 'diagram',
-            title: 'Sơ đồ luồng 14 bước chuẩn của CSMA/CD (theo `Datalinklayer.pdf` Slide 66)',
+            title: '[Ngoài trọng tâm KTHP] Sơ đồ luồng 14 bước chuẩn của CSMA/CD (theo `Datalinklayer.pdf` Slide 66)',
             mermaid: `flowchart TD
     S1["1. Host muon truyen du lieu"] --> S2{"2. Kenh dang ban? (Carrier sensed)"}
     S2 -->|Yes| S2
@@ -865,7 +881,7 @@ Biết chỉ có đúng $1$ bit dữ liệu bị đảo trên đường truyền
           },
           {
             type: 'bullets',
-            title: '4. Chi tiết Binary Exponential Backoff trong CSMA/CD & Lý do Wi-Fi dùng CSMA/CA',
+            title: '4. [Ngoài trọng tâm KTHP] Chi tiết Binary Exponential Backoff trong CSMA/CD & Lý do Wi-Fi 802.11 dùng CSMA/CA',
             items: [
               '**Thuật toán Binary Exponential Backoff (Ethernet 802.3):** Sau lần đụng độ thứ $n$ liên tiếp của cùng một frame, NIC chọn ngẫu nhiên một số nguyên $K$ đều trong tập $\\{0, 1, 2, \\dots, 2^m - 1\\}$ với **$m = \\min(n, 10)$**. Sau đó NIC chờ đúng $K \\times 512$ **bit-times** (với Ethernet $10\\text{ Mbps}$, $512\\text{ bit-times} = 51.2\\ \\mu\\text{s}$) rồi mới quay lại cảm nhận kênh. Nếu đụng độ vượt quá **$16$ lần**, NIC hủy truyền (abort) và báo lỗi lên tầng trên.',
               '**Vì sao Wi-Fi (802.11) dùng CSMA/CA thay vì CSMA/CD?** (1) Công suất tín hiệu phát mạnh gấp hàng nghìn lần tín hiệu thu tại ăng-ten nên nút phát không thể đồng thời nghe được tín hiệu đụng độ từ nút khác; (2) Tồn tại **bài toán nút ẩn (Hidden Terminal Problem)**: trạm A và C cùng nằm trong tầm phủ sóng của Access Point B nhưng A và C không nghe thấy nhau $\\Rightarrow$ dùng **RTS/CTS** (*Request to Send / Clear to Send*) và **ACK** tầng 2 để tránh đụng độ.',
@@ -920,7 +936,7 @@ Biết chỉ có đúng $1$ bit dữ liệu bị đảo trên đường truyền
         workedExamples: [
           {
             id: 'csc10008-c5-ex8',
-            title: 'Tính kích thước khung tối thiểu $L_{\\min}$ trong mạng CSMA/CD',
+            title: String.raw`[Ngoài trọng tâm KTHP] Tính kích thước khung tối thiểu $L_{\min}$ trong mạng CSMA/CD`,
             difficulty: 'medium',
             problem: String.raw`Một mạng LAN dùng giao thức CSMA/CD có tốc độ truyền $R = 100\text{ Mbps}$, khoảng cách tối đa giữa hai trạm là $d = 1000\text{ m}$ và tốc độ lan truyền tín hiệu trên cáp là $s = 2 \times 10^8\text{ m/s}$. Kích thước khung tối thiểu $L_{\min}$ để đảm bảo phát hiện đụng độ thành công là bao nhiêu?`,
             mcqOptions: [
@@ -957,7 +973,7 @@ L_{\min} &= 10^{-5} \times (100 \times 10^6) = 1000\text{ bits} = \frac{1000}{8}
           },
           {
             id: 'csc10008-c5-ex9',
-            title: 'Tính thời gian chờ Binary Exponential Backoff trong Ethernet CSMA/CD',
+            title: '[Ngoài trọng tâm KTHP] Tính thời gian chờ Binary Exponential Backoff trong Ethernet CSMA/CD',
             difficulty: 'medium',
             problem: String.raw`Trên mạng Ethernet $10\text{ Mbps}$ (mỗi slot time $= 512\text{ bit-times} = 51.2\ \mu\text{s}$), một card mạng liên tiếp gặp đụng độ khi truyền cùng một frame. Hỏi:
 - Sau lần đụng độ thứ **$n = 3$**, tập các giá trị $K$ có thể chọn và thời gian chờ tối đa là bao nhiêu?
@@ -991,7 +1007,7 @@ L_{\min} &= 10^{-5} \times (100 \times 10^6) = 1000\text{ bits} = \frac{1000}{8}
           },
           {
             id: 'csc10008-c5-ex10',
-            title: 'Mã hóa & Giải mã tín hiệu CDMA (`Datalinklayer.pdf` Slide 75)',
+            title: '[Ngoài trọng tâm KTHP] Mã hóa & Giải mã tín hiệu CDMA (`Datalinklayer.pdf` Slide 75)',
             difficulty: 'medium',
             problem: String.raw`Theo mô hình CDMA trên ` + '`Datalinklayer.pdf`' + String.raw` Slide 75, một trạm được gán chuỗi mã chip độ dài $M = 8$ là $c = (1, 1, 1, -1, 1, -1, -1, -1)$. Khi trạm này truyền bit ` + '`0`' + String.raw` (biểu diễn bởi $d_i = -1$), chuỗi tín hiệu phát ra $Z_{i,m} = d_i \cdot c_m$ là gì và công thức giải mã $d_i$ ở bên nhận là công thức nào?`,
             mcqOptions: [
@@ -1023,7 +1039,7 @@ L_{\min} &= 10^{-5} \times (100 \times 10^6) = 1000\text{ bits} = \frac{1000}{8}
           },
           {
             id: 'csc10008-c5-ex11',
-            title: 'So sánh hiệu suất cực đại ALOHA & Tính hiệu suất CSMA/CD',
+            title: '[Ngoài trọng tâm KTHP] So sánh hiệu suất cực đại ALOHA & Tính hiệu suất CSMA/CD',
             difficulty: 'basic',
             problem: String.raw`Cho một mạng LAN chạy CSMA/CD có thời gian lan truyền tối đa $d_{\text{prop}} = 10\ \mu\text{s}$ và thời gian truyền một frame là $d_{\text{trans}} = 50\ \mu\text{s}$. Hiệu suất xấp xỉ của CSMA/CD và tỉ số hiệu suất cực đại giữa Slotted ALOHA so với Pure ALOHA lần lượt là bao nhiêu?`,
             mcqOptions: [
@@ -1118,9 +1134,9 @@ L_{\min} &= 10^{-5} \times (100 \times 10^6) = 1000\text{ bits} = \frac{1000}{8}
       // =========================================================================
       {
         id: 'CSC10008-c5-t4',
-        title: 'Địa chỉ MAC, ARP, Ethernet (802.3), Switch, VLAN & Chuỗi "A Day in the Life"',
+        title: 'Trọng tâm MAC, ARP, Ethernet Frame, Switch (Bảng CAM & 3 chế độ), Bridge, VLAN (802.1Q) & "A Day in the Life"',
         summary:
-          'So sánh MAC (48-bit) vs IP (32-bit), giao thức ARP và ARP Caching (Datalinklayer.pdf Slide 63), cấu trúc Ethernet Frame & bảng EtherType & chuẩn 10/100/1000BASE (Slides 65–73), cơ chế tự học của Switch, VLAN 802.1Q và tổng hợp end-to-end "A Day in the Life of a Web Page Request" (Linkandlayers.pdf Slides 6-100..6-101).',
+          'Trọng tâm KTHP về Địa chỉ MAC (48-bit) vs IP, giao thức ARP & ARP Caching (`Datalinklayer.pdf` Slide 63), cấu trúc Ethernet Frame (thứ tự `Dest MAC` trước `Src MAC`, EtherType), Bảng CAM (`Content Addressable Memory`: `MAC–Port`, tự học/lọc/chuyển tiếp/phát tràn/chống lặp), 3 chế độ chuyển mạch của Switch (`Store-and-forward`, `Cut-through 14B`, `Fragment-free 64B`), Bridge (`MMT.pdf` tr. 38–39), Switch L2 vs Switch L3 / VLAN 802.1Q tách Broadcast Domain, chuỗi "A Day in the Life" và bảng chuẩn cáp vật lý [Ngoài trọng tâm KTHP].',
         keywords: [
           'mac address',
           'địa chỉ mac',
@@ -1136,22 +1152,40 @@ L_{\min} &= 10^{-5} \times (100 \times 10^6) = 1000\text{ bits} = \frac{1000}{8}
           '0x0800',
           '0x0806',
           '0x8100',
+          '0x86dd',
           '10base-t',
           '100base-tx',
           '1000base-t',
           'switch',
+          'bridge',
+          'bảng cam',
+          'content addressable memory',
+          'store-and-forward',
+          'cut-through',
+          'fragment-free',
           'self-learning',
           'flooding',
           'filtering',
           'forwarding',
+          'loop avoidance',
+          'switch layer 3',
           'vlan',
           '802.1q',
+          'broadcast domain',
           'a day in the life',
           'dhcp',
           'dns',
           'http',
         ],
         coreTheory: [
+          {
+            type: 'callout',
+            variant: 'info',
+            title: 'Trọng tâm đặc biệt KTHP 80 câu: Switch, Bridge, VLAN, MAC, Bảng CAM & ARP · [Ngoài trọng tâm KTHP] Chuẩn cáp vật lý & NIC',
+            content:
+              '- **✓ Trọng tâm KTHP 80 câu:** Địa chỉ **MAC (48-bit)**, **ARP**, cấu trúc **Ethernet Frame** (EtherType `0x0800 / 0x0806 / 0x8100 / 0x86DD`, lý do `Dest MAC` đứng trước `Src MAC`), **Bảng CAM (`Content Addressable Memory`)** (`MAC–Port`, tự học/lọc/chuyển tiếp/phát tràn/chống lặp), **3 chế độ chuyển mạch của Switch** (`Store-and-forward`, `Cut-through 14B`, `Fragment-free 64B`), **Bridge** (`MMT.pdf` tr. 38–39), **Switch L2 vs Switch L3 / VLAN (IEEE 802.1Q) tách Broadcast Domain** và chuỗi `DHCP → ARP → DNS → TCP → HTTP`.\n' +
+              '- **× `[Ngoài trọng tâm KTHP]` (vẫn giữ đủ theo `Datalinklayer.pdf`, KHÔNG ra trong đề 80 câu):** Phần cứng **NIC**, bảng **chuẩn cáp vật lý Ethernet** (`10/100/1000BASE`, cáp quang/cáp đồng trục/UTP/STP — Mục 4) và chi tiết **Collision Domain**.',
+          },
           {
             type: 'table',
             title: '1. So sánh Địa chỉ MAC (Tầng 2) và Địa chỉ IP (Tầng 3)',
@@ -1189,7 +1223,7 @@ L_{\min} &= 10^{-5} \times (100 \times 10^6) = 1000\text{ bits} = \frac{1000}{8}
           },
           {
             type: 'table',
-            title: '4. Tổng hợp các chuẩn công nghệ Ethernet (`Datalinklayer.pdf` Slides 70–73)',
+            title: '4. [Ngoài trọng tâm KTHP] Tổng hợp các chuẩn cáp vật lý Ethernet (Đồng trục, UTP/STP, Cáp quang — `Datalinklayer.pdf` Slides 70–73)',
             headers: ['Chuẩn Ethernet', 'Tốc độ', 'Đồ hình / Phương tiện truyền (Medium)', 'Chiều dài cáp tối đa', 'Chế độ / Ghi chú'],
             rows: [
               ['**10BASE5**', '10 Mbps', 'Bus — Cáp đồng trục dày (*Thick coaxial*)', '**500 m**', 'Half-duplex'],
@@ -1202,27 +1236,38 @@ L_{\min} &= 10^{-5} \times (100 \times 10^6) = 1000\text{ bits} = \frac{1000}{8}
               ['**1000BASE-CX**', '1 Gbps', 'Cáp xoắn đôi có bọc chống nhiễu (**STP**)', '**25 m**', 'Kết nối ngắn trong tủ rack'],
               ['**1000BASE-T**', '1 Gbps', 'Cáp xoắn đôi **Cat 5 UTP**', '**100 m**', 'Gigabit phổ biến trên cáp đồng'],
             ],
+            content:
+              '*Ghi chú phạm vi:* Toàn bộ chi tiết cáp vật lý (đồng trục, UTP/STP, cáp quang) & phần cứng NIC thuộc **`[Ngoài trọng tâm KTHP]`** (giữ nguyên để đủ học liệu `Datalinklayer.pdf`).',
           },
           {
             type: 'table',
-            title: '5. Ethernet Switch (Self-Learning, VLAN 802.1Q) & So sánh Hub vs Switch vs Router',
-            headers: ['Tiêu chí', 'Hub (Repeater)', 'Ethernet Switch', 'Router'],
+            title: '5. So sánh Thiết bị Mạng Trọng tâm KTHP: Hub vs Bridge vs Switch L2 vs Switch L3 / VLAN vs Router (`MMT.pdf` tr. 38–40 & `Thietbimang.pdf`)',
+            headers: ['Tiêu chí', 'Hub (L1)', 'Bridge (L2 — `MMT.pdf` tr. 38–39)', 'Switch L2 (L2 — `MMT.pdf` tr. 39)', 'Router / Switch L3 / VLAN'],
             rows: [
-              ['**Tầng OSI**', 'Tầng 1 (Physical)', '**Tầng 2 (Data Link)**', '**Tầng 3 (Network)**'],
-              ['**Cách chuyển tiếp**', 'Khuếch đại & phát lại bit ra **mọi cổng khác**', 'Lưu & chuyển (*Store-and-forward* / *Cut-through*) dựa theo **Switch Table (MAC)**', 'Định tuyến & chuyển tiếp dựa theo **Routing Table (IP)**'],
-              ['**Cơ chế học bảng**', 'Không có bảng', '**Self-learning (Tự học)** từ `Src MAC` + cổng vào (cắm là chạy — *plug-and-play*)', 'Cấu hình bảng định tuyến tĩnh hoặc giao thức định tuyến (OSPF, BGP...)'],
-              ['**Collision Domain**', 'Tất cả cổng chung **1** Collision Domain', '**Chia nhỏ** (mỗi cổng 1 Collision Domain riêng; full-duplex không đụng độ!)', '**Chia nhỏ** (mỗi interface 1 Collision Domain)'],
-              ['**Broadcast Domain**', 'Tất cả cổng chung **1** Broadcast Domain', 'Mặc định chung **1** Broadcast Domain (**chỉ tách khi chia VLAN 802.1Q**!)', '**Chia nhỏ** (chặn Broadcast tầng 2 giữa các subnet)'],
+              ['**Tầng OSI**', 'Tầng 1 (Physical)', '**Tầng 2 (Data Link)**', '**Tầng 2 (Data Link)**', '**Tầng 3 (Network)** *(riêng VLAN là L2 tách BD)*'],
+              ['**Cơ chế bảng & chuyển tiếp**', 'Không có bảng; phát lại bit ra **mọi cổng** (half-duplex)', 'Nối **2 nhánh vật lý**; bảng **`MAC – Port`** (tự động hoặc thủ công); hủy frame cùng nhánh, chuyển frame khác nhánh', 'Bridge nhiều cổng, **full-duplex**; duy trì **Bảng CAM (`MAC – Port`)**, tự học & chuyển đúng cổng đích', 'Router/Switch L3 định tuyến theo **IP**; VLAN 802.1Q gắn tag `0x8100` cô lập từng LAN ảo'],
+              ['**Giới hạn / Năng lực đặc trưng**', 'Chia sẻ băng thông, kém bảo mật', 'Chậm & đắt hơn Repeater; **KHÔNG có khả năng tìm đường đi tối ưu** khi có nhiều đường đi', 'Tự học (`self-learning`), lọc/chuyển tiếp (`filtering/forwarding`), phát tràn (`flooding`), chống lặp (`loop avoidance`)', 'Tìm đường đi tối ưu (Router); Switch L3 vừa chuyển mạch nhanh vừa định tuyến giữa các VLAN'],
+              ['**Broadcast Domain (Trọng tâm KTHP)**', 'Chung **1** Broadcast Domain', 'Chung **1** Broadcast Domain', 'Mặc định chung **1** Broadcast Domain (**chỉ tách khi chia VLAN 802.1Q**!)', '**PHÂN TÁCH Broadcast Domain** (chặn gói ARP Broadcast giữa các mạng/VLAN)'],
+              ['**Collision Domain `[Ngoài KTHP]`**', 'Chung **1** CD (mở rộng CD)', 'Phân tách CD (mỗi nhánh 1 CD)', 'Phân tách CD (mỗi cổng 1 CD; full-duplex không đụng độ)', 'Phân tách CD (mỗi cổng 1 CD)'],
             ],
           },
           {
             type: 'bullets',
-            title: '6. Quy tắc chuyển tiếp của Switch & VLAN (IEEE 802.1Q)',
+            title: '6. Trọng tâm KTHP: Bảng CAM, Bridge (`MMT.pdf` tr. 38–39), Switch L2 vs L3 & VLAN (IEEE 802.1Q)',
             items: [
-              '**Tự học (Self-learning):** Mỗi khi nhận frame ở cổng $p$, Switch lập tức lưu `(Src MAC, port p, TTL)` vào Switch Table.',
-              '**3 hành động dựa vào `Dest MAC`:** (1) Có trong bảng tại **cùng cổng $p$** $\\Rightarrow$ **Filtering (Lọc / Hủy)**; (2) Có trong bảng tại **cổng khác $q$** $\\Rightarrow$ **Forwarding (Chuyển ra duy nhất cổng $q$)**; (3) **Chưa có trong bảng** hoặc là Broadcast `FF-FF-FF-FF-FF-FF` $\\Rightarrow$ **Flooding (Đẩy ra TẤT CẢ các cổng trừ cổng $p$)**.',
-              '**Store-and-forward vs Cut-through:** *Store-and-forward* nhận đủ toàn bộ frame và kiểm tra CRC rồi mới chuyển (loại được frame lỗi, trễ cao hơn chút); *Cut-through* đọc xong 6 byte `Dest MAC` là đẩy đi ngay (trễ thấp nhưng có thể đẩy tiếp cả frame hỏng CRC).',
-              '**VLAN (IEEE 802.1Q):** Chia 1 Switch vật lý thành nhiều mạng LAN ảo độc lập để **cô lập Broadcast Domain** ngay ở tầng 2. Các cổng **Trunk** nối giữa các Switch chèn thêm **4-byte 802.1Q tag** vào Ethernet header (gồm 2-byte TPID = **`0x8100`** như trên `Slide 68` và 12-bit VLAN ID).',
+              '**Bảng CAM (`Content Addressable Memory` — `MMT.pdf` tr. 39):** Bộ nhớ tra cứu theo nội dung cực nhanh trong Switch, lưu ánh xạ **`MAC – Port`** (kèm bộ đếm thời gian sống `TTL`) để gửi frame chính xác tới đúng cổng của máy nhận. Vận hành theo 4 cơ chế cốt lõi: **(1) Tự học (`self-learning`)** — ghi nhận `(Src MAC, Ingress Port)` từ mọi frame đến (*plug-and-play*); **(2) Lọc & Chuyển tiếp (`filtering / forwarding`)** — tra `Dest MAC` trong bảng CAM: nếu đích nằm ở **cùng cổng vào $p$** thì **lọc/hủy (`filtering`)**, nếu đích nằm ở **cổng khác $q$** thì **chuyển tiếp (`forwarding`)** ra duy nhất cổng $q$; **(3) Phát tràn (`flooding`)** — khi `Dest MAC` **chưa có trong bảng CAM** hoặc là **Broadcast (`FF:FF:FF:FF:FF:FF`)**, đẩy frame ra **tất cả các cổng trừ cổng vào**; **(4) Chống lặp (`loop avoidance` / tránh loop)** — ngăn bão khung khi mạng Switch có đường vòng vật lý (như STP).',
+              '**Bridge (`MMT.pdf` tr. 38–39):** Thiết bị tầng 2 dùng để **nối kết 2 nhánh mạng vật lý** (cho phép mở rộng cùng một mạng logic với nhiều kiểu chạy cáp khác nhau và tách mạng để giảm lưu lượng). Bridge duy trì bảng **`MAC – Port`** (khởi tạo và cập nhật **tự động hoặc thủ công**): nếu trạm nhận **cùng nhánh (segment)** với trạm gửi thì **hủy frame**, ngược lại chuyển sang nhánh đích. *Nhược điểm:* chậm hơn và đắt hơn Repeater do phải xử lý frame, và **không có khả năng tìm đường đi tối ưu** khi có nhiều đường đi (chỉ Router tầng 3 mới làm được).',
+              '**Switch Layer 2 vs Switch Layer 3 & VLAN (IEEE 802.1Q — `MMT.pdf` tr. 39–40 & `Thietbimang.pdf` tr. 15):** Switch L2 bản chất là *Bridge nhiều cổng hỗ trợ full-duplex*, nhưng mặc định mọi cổng vẫn chung **1 Broadcast Domain**. Để **tách Broadcast Domain**, có 2 cách chuẩn: **(a) Chia VLAN (IEEE 802.1Q)** trên Switch L2 — gom các cổng thành nhiều mạng LAN ảo độc lập; các cổng **Trunk** nối giữa các Switch chèn thêm **4-byte 802.1Q tag** vào Ethernet header (gồm 2-byte `TPID = 0x8100` như trên `Slide 68` và 12-bit `VLAN ID`), nhờ đó gói Broadcast (như ARP Request) của VLAN 10 tuyệt đối không lọt sang VLAN 20; **(b) Dùng Switch Layer 3 (hoặc Router)** — Switch được bổ sung khả năng định tuyến tầng 3 (dùng trong mạng doanh nghiệp lớn), vừa chuyển mạch tốc độ phần cứng vừa **định tuyến giữa các VLAN / tách Broadcast Domain**.',
+            ],
+          },
+          {
+            type: 'table',
+            title: 'Bảng so sánh 3 chế độ chuyển mạch của Switch (`MMT.pdf` tr. 33 & tr. 39)',
+            headers: ['Chế độ chuyển mạch', 'Số byte đọc trước khi đẩy đi', 'Kiểm tra lỗi (CRC)?', 'Ưu / Nhược điểm & Bẫy trắc nghiệm'],
+            rows: [
+              ['**1. `Store-and-forward`** *(Chuyển mạch đầy đủ)*', '**Toàn bộ frame** (đọc hết rồi mới chuyển)', '**Có** (kiểm tra đủ CRC-32 & Type; sai là hủy)', 'Đảm bảo **chính xác cao nhất**, loại bỏ hoàn toàn frame lỗi; độ trễ cao nhất trong 3 chế độ.'],
+              ['**2. `Cut-through`** *(Chuyển mạch nhanh)*', '**14 bytes đầu tiên** (`8B Preamble/SOF` + `6B Dest MAC`)', '**KHÔNG** (đẩy đi ngay khi đọc xong `Dest MAC`)', '**Độ trễ thấp nhất**, nhưng có thể chuyển tiếp cả frame hỏng CRC! **Giải thích bẫy kinh điển (`MMT.pdf` tr. 33 & 39):** chính vì `Cut-through` nên trong Ethernet Frame, **`Dest MAC` bắt buộc đứng TRƯỚC `Src MAC`** (ngược với TCP `Src Port → Dst Port` và IP `Src IP → Dst IP`)!'],
+              ['**3. `Fragment-free`** *(Đọc một phần khung)*', '**64 bytes đầu tiên** (kích thước tối thiểu của Ethernet frame)', 'Kiểm tra một phần (lọc mảnh lỗi `< 64B`)', 'Cân bằng giữa tốc độ của `Cut-through` và độ tin cậy: loại bỏ hầu hết các khung cụt/mảnh lỗi (runt frames) xuất hiện trong 64 byte đầu.'],
             ],
           },
           {
@@ -1256,7 +1301,7 @@ L_{\min} &= 10^{-5} \times (100 \times 10^6) = 1000\text{ bits} = \frac{1000}{8}
             {
               type: 'callout',
               variant: 'intuition',
-              title: '[Gợi ý tư duy] Giải mã nhanh tên chuẩn Ethernet `10 Base T` (`Datalinklayer.pdf` Slide 70)',
+              title: '[Ngoài trọng tâm KTHP] [Gợi ý tư duy] Giải mã nhanh tên chuẩn Ethernet `10 Base T` (`Datalinklayer.pdf` Slide 70)',
               content:
                 '[Gợi ý tư duy] Nhìn tên chuẩn là đọc ngay thông số: phần số đầu là **Tốc độ mạng** (`10`, `100`, `1000` Mbps); chữ `BASE` là **Kiểu truyền băng gốc (Baseband)**; ký tự cuối là **Loại cáp / cự ly** (`5` = cáp đồng trục dày 500m, `2` = cáp đồng trục mỏng ~185m, `T` = cáp xoắn đôi UTP 100m, `FX/SX/LX` = cáp quang Fiber, `CX` = cáp STP ngắn 25m).',
             },
@@ -1286,7 +1331,7 @@ L_{\min} &= 10^{-5} \times (100 \times 10^6) = 1000\text{ bits} = \frac{1000}{8}
               note: 'Đừng bao giờ nhầm học từ `Dest MAC`!',
             },
             {
-              signal: 'Đề hỏi thiết bị nào chia Collision Domain, thiết bị nào chia Broadcast Domain.',
+              signal: '[Ngoài trọng tâm KTHP] Đề hỏi thiết bị nào chia Collision Domain (ngoài trọng tâm KTHP), thiết bị nào chia Broadcast Domain (trọng tâm KTHP).',
               method: '**Hub:** không chia cái nào; **Switch:** chia Collision Domain, KHÔNG chia Broadcast Domain (trừ khi bật VLAN); **Router:** chia CẢ HAI.',
               note: 'Cực kỳ hay xuất hiện trong đề trắc nghiệm lý thuyết HCMUS.',
             },
@@ -1408,8 +1453,59 @@ Khẳng định nào sau đây mô tả **ĐÚNG** hoạt động chuyển tiế
             ],
           },
           {
+            id: 'csc10008-c5-ex13b',
+            title: 'Trọng tâm KTHP: Bảng CAM, 3 chế độ Switch (`Cut-through 14B`), Bridge (`MMT.pdf` tr. 38–39) & VLAN 802.1Q',
+            difficulty: 'medium',
+            problem:
+              'Theo `MMT.pdf` (tr. 33, 38–40) và `Thietbimang.pdf`, phát biểu nào sau đây là **CHÍNH XÁC** khi so sánh Switch, Bảng CAM, Bridge và VLAN?',
+            mcqOptions: [
+              {
+                label: 'A',
+                text: 'Switch ở chế độ **Cut-through** đọc đủ toàn bộ frame và kiểm tra CRC-32 trước khi chuyển tiếp nên loại bỏ được 100% frame lỗi.',
+                isCorrect: false,
+              },
+              {
+                label: 'B',
+                text: '**Bridge** nối 2 nhánh mạng vật lý, duy trì bảng `MAC – Port` (tự động/thủ công), hủy frame nếu đích ở cùng nhánh, nhưng **không có khả năng tìm đường đi tối ưu** khi có nhiều đường đi; **Switch** duy trì **Bảng CAM (`MAC – Port`)**, hỗ trợ `Cut-through` đọc **14 bytes đầu** (nên `Dest MAC` đứng trước `Src MAC`) và chỉ tách Broadcast Domain khi chia **VLAN (802.1Q)** hoặc dùng **Switch L3**.',
+                isCorrect: true,
+              },
+              {
+                label: 'C',
+                text: 'Bảng **CAM (`Content Addressable Memory`)** của Switch L2 lưu ánh xạ `IP – Next Hop` và tự động chặn toàn bộ gói ARP Broadcast giữa các cổng cùng VLAN.',
+                isCorrect: false,
+              },
+              {
+                label: 'D',
+                text: 'Chế độ **Fragment-free** chỉ đọc 6 bytes đầu tiên, còn trong khung Ethernet trường `Src MAC` đứng trước `Dest MAC` giống IPv4 và TCP.',
+                isCorrect: false,
+              },
+            ],
+            thinkingSteps: [
+              'Kiểm tra từng mệnh đề bám sát `MMT.pdf` tr. 33 & 38–40:',
+              '- A sai: kiểm tra toàn bộ frame & CRC là **Store-and-forward**; **Cut-through** chỉ đọc 14 byte đầu nên KHÔNG phát hiện frame lỗi.',
+              '- C sai kép: Bảng CAM lưu ánh xạ **`MAC – Port`** (không phải IP–Next Hop), và Switch L2 mặc định **flood** gói ARP Broadcast trong cùng VLAN!',
+              '- D sai kép: **Fragment-free** đọc **64 bytes đầu** (không phải 6 bytes), và trong Ethernet Frame **`Dest MAC` đứng TRƯỚC `Src MAC`**!',
+            ],
+            solutionSteps: [
+              {
+                type: 'bullets',
+                title: 'Kiểm chứng chi tiết từng phương án',
+                items: [
+                  '**Chọn B (Đúng 100%):** Hội tụ đủ 4 điểm vàng trong `MMT.pdf` tr. 33 & 38–40: (1) Bridge nối 2 nhánh vật lý, bảng `MAC–Port` tự động/thủ công, hủy frame cùng nhánh, không tìm đường tối ưu; (2) Switch dùng **Bảng CAM (`MAC–Port`)**; (3) `Cut-through` đọc **14 bytes đầu** (`8B Preamble/SOF + 6B Dest MAC`) giải thích vì sao `Dest MAC` đứng trước `Src MAC`; (4) Switch L2 tách Broadcast Domain nhờ **VLAN 802.1Q** (hoặc lên **Switch L3**).',
+                  '**Loại A:** Đảo định nghĩa giữa `Store-and-forward` và `Cut-through`.',
+                  '**Loại C:** Nhầm bảng CAM (`MAC – Port`) của Switch L2 với bảng định tuyến của Router L3.',
+                  '**Loại D:** `Fragment-free` đọc **64 bytes đầu**; Ethernet đặt `Dest MAC` trước `Src MAC`.',
+                ],
+              },
+            ],
+            pitfalls: [
+              'Nhầm con số 3 chế độ chuyển mạch: `Store-and-forward` = **toàn bộ frame**, `Cut-through` = **14 bytes đầu**, `Fragment-free` = **64 bytes đầu**!',
+              'Quên rằng Switch L2 thông thường KHÔNG tách Broadcast Domain — chỉ **Router, Switch L3 hoặc Switch chia VLAN (802.1Q)** mới tách Broadcast Domain!',
+            ],
+          },
+          {
             id: 'csc10008-c5-ex14',
-            title: 'Cấu trúc Ethernet Frame, Trường Pad & EtherType (`Datalinklayer.pdf` Slides 67–73)',
+            title: 'Cấu trúc Ethernet Frame, Trường Pad & EtherType (Kèm chuẩn cáp `100BASE-TX` [Ngoài trọng tâm KTHP])',
             difficulty: 'basic',
             problem: String.raw`Một host đóng gói bản tin **ARP** dài $28\text{ bytes}$ vào một khung Ethernet II chuẩn (không gắn thẻ VLAN). Hỏi trường **EtherType**, kích thước trường đệm **Pad** cần chèn thêm và chiều dài cáp tối đa của chuẩn **100BASE-TX** lần lượt là bao nhiêu?`,
             mcqOptions: [
@@ -1430,7 +1526,7 @@ Khẳng định nào sau đây mô tả **ĐÚNG** hoạt động chuyển tiế
                 items: [
                   '**EtherType của ARP:** `0x0806` (Slide 68).',
                   '**Số byte đệm Pad:** Payload tối thiểu là $46\\text{ bytes}$, bản tin ARP dài $28\\text{ bytes} \\Rightarrow \\text{Pad} = 46 - 28 = \\mathbf{18\\text{ bytes}}$ (tổng khung không tính Preamble $= 14 + 28 + 18 + 4 = 64\\text{ bytes}$).',
-                  '**Chuẩn `100BASE-TX`:** CAT5 UTP, tối đa **$100\\text{ m}$** (Slide 72). Chọn đáp án **B**.',
+                  '**Chuẩn `100BASE-TX` `[Ngoài trọng tâm KTHP]`:** CAT5 UTP, tối đa ' + String.raw`**$100\text{ m}$** (Slide 72). Chọn đáp án **B**.`,
                 ],
               },
             ],
@@ -1476,8 +1572,9 @@ Khẳng định nào sau đây mô tả **ĐÚNG** hoạt động chuyển tiế
         quickChecklist: [
           'Phân biệt sắc bén địa chỉ MAC (48-bit, phẳng, di động, đổi qua từng Router) với địa chỉ IP (32-bit, phân cấp, giữ nguyên đầu–cuối).',
           'Hiểu rõ ARP Request (Broadcast) $\\to$ ARP Reply (Unicast), ARP Caching và vai trò Default Gateway khi gửi sang subnet khác.',
-          'Thuộc kích thước các trường Ethernet Frame (Preamble 8B, MAC 6B+6B, Type 2B, Data+Pad 46–1500B, CRC 4B $\\to$ 64–1518B), EtherType (`0x0800`, `0x0806`, `0x8100`, `0x86DD`) và các chuẩn 10/100/1000BASE.',
-          'Thành thạo cơ chế Switch Self-learning (học `Src MAC`, tra `Dst MAC`, phân biệt Filtering/Forwarding/Flooding), VLAN 802.1Q và thứ tự 5 pha `DHCP → ARP → DNS → TCP → HTTP`.',
+          String.raw`Thuộc kích thước các trường Ethernet Frame (Preamble 8B, **Dest MAC 6B → Src MAC 6B**, Type 2B, Data+Pad 46–1500B, CRC 4B $\to$ 64–1518B) và EtherType (` +
+            '`0x0800`, `0x0806`, `0x8100`, `0x86DD`); lưu ý bảng chuẩn cáp 10/100/1000BASE là `[Ngoài trọng tâm KTHP]`.',
+          'Thành thạo **Bảng CAM (`MAC–Port`)**, 4 chức năng Switch (`self-learning`, `filtering/forwarding`, `flooding`, `loop avoidance`), **3 chế độ chuyển mạch** (`Store-and-forward`, `Cut-through 14B`, `Fragment-free 64B`), **Bridge** (`MMT.pdf` tr. 38–39), **Switch L2 vs L3 / VLAN 802.1Q** và thứ tự 5 pha `DHCP → ARP → DNS → TCP → HTTP`.',
         ],
         flashcards: [
           {
@@ -1524,10 +1621,10 @@ Khẳng định nào sau đây mô tả **ĐÚNG** hoạt động chuyển tiế
           },
           {
             id: 'csc10008-c5-fc28',
-            question: 'So sánh nhanh phạm vi chia Collision Domain và Broadcast Domain của Hub, Switch và Router?',
+            question: '[Ngoài trọng tâm KTHP] So sánh nhanh phạm vi chia Collision Domain (ngoài KTHP) và Broadcast Domain (trọng tâm KTHP) của Hub, Switch và Router?',
             answer:
               '**Hub:** không chia miền nào. **Switch:** chia nhỏ **Collision Domain** (mỗi cổng 1 miền, full-duplex không đụng độ), nhưng mặc định vẫn chung **1 Broadcast Domain** (chỉ tách khi chia **VLAN 802.1Q**). **Router:** chia nhỏ **cả hai**.',
-            tag: 'Switch vs Router',
+            tag: 'Switch vs Router [CD: Ngoài KTHP]',
           },
           {
             id: 'csc10008-c5-fc29',
@@ -1535,6 +1632,27 @@ Khẳng định nào sau đây mô tả **ĐÚNG** hoạt động chuyển tiế
             answer:
               '**`DHCP → ARP → DNS → TCP → HTTP`** (DHCP cấp IP/Gateway/DNS $\\to$ ARP tìm MAC Gateway $\\to$ DNS tìm IP web server $\\to$ TCP 3-way handshake $\\to$ HTTP GET/Reply).',
             tag: 'End-to-End',
+          },
+          {
+            id: 'csc10008-c5-fc30',
+            question: 'Bảng CAM (`Content Addressable Memory`) trong Switch lưu gì và Switch thực hiện 4 chức năng cốt lõi nào?',
+            answer:
+              'Bảng **CAM** lưu ánh xạ **`MAC – Port`** (kèm TTL). 4 chức năng: **(1) Tự học (`self-learning`)** từ `Src MAC`; **(2) Lọc/Chuyển tiếp (`filtering/forwarding`)** theo `Dest MAC`; **(3) Phát tràn (`flooding`)** khi chưa có đích hoặc Broadcast; **(4) Chống lặp (`loop avoidance`)**.',
+            tag: 'Bảng CAM / Switch',
+          },
+          {
+            id: 'csc10008-c5-fc31',
+            question: 'Phân biệt 3 chế độ chuyển mạch của Switch (`Store-and-forward`, `Cut-through`, `Fragment-free`) và giải thích vì sao `Dest MAC` đứng trước `Src MAC`?',
+            answer:
+              '**`Store-and-forward`:** đọc hết frame + kiểm CRC (chính xác nhất). **`Cut-through`:** đọc **14 bytes đầu** (`8B Preamble + 6B Dest MAC`) đẩy đi ngay (nhanh nhất, không kiểm lỗi) — đây chính là lý do `Dest MAC` đứng **trước** `Src MAC`! **`Fragment-free`:** đọc **64 bytes đầu** để lọc khung cụt/lỗi.',
+            tag: 'Switch Modes',
+          },
+          {
+            id: 'csc10008-c5-fc32',
+            question: 'Nêu đặc điểm của Bridge (`MMT.pdf` tr. 38–39) và cách phân biệt Switch L2 vs Switch L3 / VLAN (IEEE 802.1Q) về Broadcast Domain?',
+            answer:
+              '**Bridge (L2):** nối 2 nhánh vật lý, bảng `MAC–Port` tự động/thủ công, hủy frame nếu cùng nhánh, **không tìm được đường đi tối ưu**. **Switch L2** mặc định chung 1 Broadcast Domain; muốn tách Broadcast Domain phải chia **VLAN (IEEE 802.1Q, tag `0x8100`)** hoặc dùng **Switch L3** (bổ sung chức năng định tuyến IP) / **Router**.',
+            tag: 'Bridge / VLAN / L3',
           },
         ],
       },

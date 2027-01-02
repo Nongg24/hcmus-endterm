@@ -203,6 +203,31 @@ export interface RoadmapDay {
   note?: string;
 }
 
+export interface ExamPrepFormula {
+  label: string;
+  formula: string;     // Pure LaTeX (String.raw, 0 non-ASCII, 0 Vietnamese in \text{})
+  condition?: string;  // Applicability / unit note (supports MathText inline)
+}
+
+export interface ExamPrepItem {
+  id: string;
+  questionRefs: string;          // e.g. 'Bài 1', 'Câu 1–4 & Bài 21'
+  topicTitle: string;
+  relatedTopicId?: string;       // Deep-link into #topic/<id>
+  coreFormulas: ExamPrepFormula[];
+  quickMethod: string;           // Recognition cue & step-by-step method (MathText inline)
+  pitfall?: string;              // #1 trap/edge-case (MathText inline)
+}
+
+export interface ExamPrepGuide {
+  examId: string;                // Exact MockExam.id
+  subjectCode: string;           // 'MTH00050' | 'MTH00044' | 'PHY00002'
+  estimatedMinutes: number;      // e.g. 6..12
+  summary: string;               // 1–2 sentences summarizing THIS exam's exact scope (MathText inline)
+  items: ExamPrepItem[];         // 3–6 focused theory cards aligned with THIS exam's questions
+  examChecklist: string[];       // 3–5 rapid pre-flight checks before starting timer (MathText inline)
+}
+
 export interface StudyProgressStore {
   version: 1;
   updatedAt: string;

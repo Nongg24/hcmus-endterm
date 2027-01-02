@@ -13,7 +13,7 @@ export const csc10008Part1Chapters: Chapter[] = [
         id: 'CSC10008-c1-t1',
         title: 'Tổng quan Mạng máy tính, Chuyển mạch (Circuit vs Packet) & Đồ hình mạng',
         summary:
-          'Hệ thống khái niệm cốt lõi từ 01 - Overview.pdf và Introduction.pdf: cấu trúc Internet (Network Edge, Access Network, Network Core, ISP phân cấp), phân loại mạng (LAN/MAN/WAN, Intranet/Extranet/Internet), kiểu truyền (Unicast/Broadcast/Multicast/Anycast), giao thức (Syntax/Semantics/Timing), Firewall/Proxy, so sánh Chuyển mạch mạch (FDMA/TDMA) vs Chuyển mạch gói và Đồ hình mạng (Bus/Star/Ring/Mesh).',
+          'Hệ thống khái niệm cốt lõi từ 01 - Overview.pdf, Introduction.pdf và MMT.pdf: Trọng tâm KTHP gồm cấu trúc Internet (Network Edge, Access Network, Network Core, ISP phân cấp), phân loại mạng (LAN/MAN/WAN, Intranet/Extranet/Internet), kiểu truyền (Unicast/Broadcast/Multicast/Anycast), giao thức (Syntax/Semantics/Timing), Firewall/Proxy và so sánh Chuyển mạch mạch (FDMA/TDMA) vs Chuyển mạch gói; giữ đủ mục Đồ hình mạng (Bus/Star/Ring/Mesh) [Ngoài trọng tâm KTHP].',
         keywords: [
           'mạng máy tính',
           'internet',
@@ -51,6 +51,13 @@ export const csc10008Part1Chapters: Chapter[] = [
         ],
         coreTheory: [
           {
+            type: 'callout',
+            variant: 'tip',
+            title: 'Phạm vi KTHP 80 câu (Ch.1 — Topic 1): Trọng tâm KTHP vs [Ngoài trọng tâm KTHP]',
+            content:
+              '• **[Trọng tâm KTHP — Học kỹ 100%]:** Cấu trúc Internet (Edge/Access/Core, Routing vs Forwarding), phân loại **LAN / MAN / WAN**, **Intranet / Extranet / Internet**, 4 kiểu truyền **Unicast / Broadcast / Multicast / Anycast**, Giao thức (**Syntax / Semantics / Timing**), **Firewall / Proxy**, và **Circuit Switching (FDMA/TDMA) vs Packet Switching (Statistical Multiplexing, Store-and-Forward)**.\n• **[Ngoài trọng tâm KTHP]:** Mục **Đồ hình mạng (Bus / Ring / Star / Mesh, đồ hình vật lý/logic)** *vẫn giữ đầy đủ để đủ `MMT.pdf` (Mục 01.V, trang 6–7), không ra trong đề thi thử 80 câu KTHP*.',
+          },
+          {
             type: 'bullets',
             title: '1. Mạng máy tính, Internet & Các thành phần cốt lõi (01 - Overview.pdf & Introduction.pdf)',
             items: [
@@ -64,7 +71,7 @@ export const csc10008Part1Chapters: Chapter[] = [
           },
           {
             type: 'table',
-            title: '2. Phân loại Mạng máy tính theo Địa hình & Phạm vi hoạt động (01 - Overview.pdf Slides 9–11)',
+            title: '2. [Trọng tâm KTHP] Phân loại Mạng máy tính theo Địa hình & Phạm vi hoạt động (01 - Overview.pdf Slides 9–11)',
             headers: ['Tiêu chí', 'Loại mạng', 'Phạm vi / Đặc trưng', 'Tốc độ · Chi phí · Tỷ lệ lỗi'],
             rows: [
               [
@@ -106,14 +113,14 @@ export const csc10008Part1Chapters: Chapter[] = [
               [
                 'Theo môi trường',
                 '**Có dây vs Không dây**',
-                'Có dây dùng cáp (Ethernet, DSL, cáp quang); Không dây dùng sóng vô tuyến gồm **Infrastructure** (qua AP/trạm gốc) và **Ad-hoc** (trực tiếp giữa các nút).',
+                'Có dây dùng cáp (Ethernet, DSL, cáp quang); Không dây dùng sóng vô tuyến gồm **Infrastructure** (qua AP/trạm gốc) và **Ad-hoc** (trực tiếp giữa các nút). *(Chi tiết cáp vật lý & chuẩn Wi-Fi/Bluetooth xem `c1-t4` — [Ngoài trọng tâm KTHP])*.',
                 'Có dây ổn định; Không dây linh hoạt cho thiết bị di động.',
               ],
             ],
           },
           {
             type: 'table',
-            title: '3. Các Kiểu truyền (Transmission Modes) — 01 - Overview.pdf Slide 18',
+            title: '3. [Trọng tâm KTHP] Các Kiểu truyền (Transmission Modes) — 01 - Overview.pdf Slide 18',
             headers: ['Kiểu truyền', 'Mô tả ngắn gọn', 'Đặc điểm nhận diện trong câu trắc nghiệm'],
             rows: [
               ['**Unicast**', 'Từ **1 node** đến **1 node** duy nhất.', 'Header chứa địa chỉ nguồn và đích cụ thể (1–1).'],
@@ -134,7 +141,7 @@ export const csc10008Part1Chapters: Chapter[] = [
           },
           {
             type: 'table',
-            title: '5. So sánh Chuyển mạch mạch (Circuit Switching) vs Chuyển mạch gói (Packet Switching)',
+            title: '5. [Trọng tâm KTHP] So sánh Chuyển mạch mạch (Circuit Switching) vs Chuyển mạch gói (Packet Switching)',
             headers: ['Tiêu chí', 'Chuyển mạch mạch (Circuit Switching)', 'Chuyển mạch gói (Packet Switching)'],
             rows: [
               [
@@ -198,8 +205,15 @@ export const csc10008Part1Chapters: Chapter[] = [
   R2 --> H2`,
           },
           {
+            type: 'callout',
+            variant: 'warning',
+            title: '[Ngoài trọng tâm KTHP] Mục 6 — Đồ hình mạng (Bus / Ring / Star / Mesh & Đồ hình vật lý/logic)',
+            content:
+              'Nội dung **Đồ hình mạng (Bus / Ring / Star / Mesh, đồ hình vật lý/logic)** bên dưới *vẫn giữ nguyên 100% để đủ `MMT.pdf` (Mục 01.V, trang 6–7), không ra trong đề thi thử 80 câu KTHP*. Khi ôn gấp KTHP, hãy ưu tiên tuyệt đối **LAN/MAN/WAN, Intranet/Extranet/Internet, Unicast/Broadcast/Multicast/Anycast, Protocol (Syntax/Semantics/Timing), Firewall/Proxy và Circuit vs Packet Switching**.',
+          },
+          {
             type: 'table',
-            title: '6. So sánh 4 Đồ hình mạng (Network Topology) — 01 - Overview.pdf Slides 39–44',
+            title: '6. [Ngoài trọng tâm KTHP] So sánh 4 Đồ hình mạng (Network Topology) — 01 - Overview.pdf Slides 39–44',
             headers: ['Đồ hình', 'Cấu trúc kết nối', 'Ưu điểm (Slide 44)', 'Nhược điểm (Slide 44)'],
             rows: [
               [
@@ -231,7 +245,7 @@ export const csc10008Part1Chapters: Chapter[] = [
           {
             type: 'callout',
             variant: 'info',
-            title: 'Phân biệt Đồ hình Vật lý (Physical Topology) vs Đồ hình Logic (Logical Topology) — Slide 39',
+            title: '[Ngoài trọng tâm KTHP] Phân biệt Đồ hình Vật lý (Physical Topology) vs Đồ hình Logic (Logical Topology) — Slide 39',
             content:
               '**Đồ hình vật lý** mô tả cách đi dây/bố trí đường truyền thật sự ngoài thực tế; **Đồ hình logic** mô tả con đường mà dữ liệu thật sự di chuyển bên trong mạng (VD: mạng dùng Hub đấu dây vật lý dạng *Star*, nhưng dữ liệu phát quảng bá chung 1 đường truyền nên hoạt động logic tương tự *Bus*).',
           },
@@ -289,8 +303,9 @@ P_{\text{congestion}}(N = 35) &= P(X > 10) = \sum_{k=11}^{35} \binom{35}{k} (0.1
               method: 'Tương ứng chính xác: **Unicast** (1–1), **Broadcast** (1–all), **Multicast** (1–group), **Anycast** (1–any in group).',
             },
             {
-              signal: 'Câu trắc nghiệm hỏi "đồ hình nào có điểm hỏng đơn ở trung tâm" vs "độ dự phòng cao nhất nhưng tốn cáp nhất".',
+              signal: '[Ngoài trọng tâm KTHP] Câu trắc nghiệm hỏi "đồ hình nào có điểm hỏng đơn ở trung tâm" vs "độ dự phòng cao nhất nhưng tốn cáp nhất".',
               method: 'Điểm hỏng đơn ở nút trung tâm = **Star**; Dự phòng cao nhất & đắt cáp nhất = **Mesh**; Dùng terminator ở 2 đầu cáp trục = **Bus**.',
+              note: 'Giữ lại để đủ nội dung `MMT.pdf` (không ra trong đề thi thử 80 câu KTHP).',
             },
           ],
         },
@@ -368,7 +383,7 @@ P(X > 10 \mid N = 35,\ p = 0.1) &= \sum_{k=11}^{35} \binom{35}{k}(0.1)^k(0.9)^{3
           },
           {
             id: 'csc10008-c1-ex3',
-            title: '[Gợi ý tư duy] Phân tích Ưu/Nhược điểm Đồ hình mạng (Topology)',
+            title: '[Ngoài trọng tâm KTHP] [Gợi ý tư duy] Phân tích Ưu/Nhược điểm Đồ hình mạng (Topology)',
             difficulty: 'medium',
             problem:
               '[Gợi ý tư duy] Một công ty muốn thiết kế mạng LAN cho văn phòng sao cho **khi 1 máy tính trạm gặp sự cố hỏng card mạng hoặc đứt cáp riêng thì các máy còn lại vẫn hoạt động bình thường**, dễ quản lý tập trung và tiết kiệm cáp hơn Mesh. Đồ hình nào phù hợp nhất và rủi ro lớn nhất của nó là gì?',
@@ -430,11 +445,11 @@ P(X > 10 \mid N = 35,\ p = 0.1) &= \sum_{k=11}^{35} \binom{35}{k}(0.1)^k(0.9)^{3
           },
         ],
         quickChecklist: [
-          'Phân biệt được Network Edge (hosts), Access Network (DSL/Cable/FTTH/Ethernet/Wi-Fi) và Network Core (routers, Routing vs Forwarding).',
-          'Thuộc bảng so sánh LAN / MAN / WAN và Intranet / Extranet / Internet.',
-          'Phân biệt chính xác 4 kiểu truyền (Unicast, Broadcast, Multicast, Anycast) và 3 yếu tố của Protocol (Syntax, Semantics, Timing).',
-          'So sánh rành mạch Circuit Switching (FDMA/TDMA, 10 user) vs Packet Switching (Statistical Multiplexing, Store-and-Forward, 35 user).',
-          'Nắm rõ ưu/nhược điểm 4 đồ hình mạng (Bus, Star, Ring, Mesh) và phân biệt Firewall vs Proxy.',
+          '[Trọng tâm KTHP] Phân biệt được Network Edge (hosts), Access Network và Network Core (routers, Routing vs Forwarding).',
+          '[Trọng tâm KTHP] Thuộc bảng so sánh LAN / MAN / WAN và Intranet / Extranet / Internet.',
+          '[Trọng tâm KTHP] Phân biệt chính xác 4 kiểu truyền (Unicast, Broadcast, Multicast, Anycast) và 3 yếu tố của Protocol (Syntax, Semantics, Timing).',
+          '[Trọng tâm KTHP] So sánh rành mạch Circuit Switching (FDMA/TDMA, 10 user) vs Packet Switching (Statistical Multiplexing, Store-and-Forward, 35 user).',
+          '[Ngoài trọng tâm KTHP — giữ đủ MMT.pdf] Nắm ưu/nhược điểm 4 đồ hình mạng (Bus, Star, Ring, Mesh) và phân biệt Đồ hình vật lý/logic.',
         ],
         flashcards: [
           {
@@ -553,7 +568,7 @@ P(X > 10 \mid N = 35,\ p = 0.1) &= \sum_{k=11}^{35} \binom{35}{k}(0.1)^k(0.9)^{3
             title: '2. Công thức Tổng Độ trễ tại một nút mạng (Nodal Delay — 01 - Overview.pdf Slides 22–25)',
             formula: String.raw`\begin{aligned}
 d_{\text{nodal}} &= d_{\text{proc}} + d_{\text{queue}} + d_{\text{trans}} + d_{\text{prop}} \\
-d_{\text{trans}} &= \frac{L}{R} \quad (\text{s}), \qquad d_{\text{prop}} = \frac{d}{s} \quad (\text{hay } \frac{d}{c}) \quad (\text{s})
+d_{\text{trans}} &= \frac{L}{R} \quad (\text{s}), \qquad d_{\text{prop}} = \frac{d}{s} \quad (\text{or } \frac{d}{c}) \quad (\text{s})
 \end{aligned}`,
             condition: String.raw`Quy đổi đơn vị bắt buộc: $L$ tính bằng **bit** ($1\text{ byte} = 8\text{ bits}$); $R$ tính bằng **bps** ($1\text{ Mbps} = 1000^2\text{ bps} = 10^6\text{ bps}$ theo đúng Slide 23); $d$ tính bằng mét ($\text{m}$); tốc độ lan truyền $s$ (hoặc $c$) trong cáp $\approx 2 \times 10^8\text{ m/s}$ đến $3 \times 10^8\text{ m/s}$.`,
           },
@@ -1376,7 +1391,7 @@ d_{\text{end-to-end}}^{(2)} &= (N + P - 1) \cdot \frac{L}{R} = (3 + 2 - 1) \time
         id: 'CSC10008-c1-t4',
         title: 'Phương tiện truyền dẫn (Network Media) & Thiết bị mạng (Collision vs Broadcast Domain)',
         summary:
-          'Hệ thống đầy đủ phương tiện truyền dẫn hữu tuyến (Cáp đồng trục, Cáp xoắn đôi UTP/STP, Cáp quang Đơn mode/Đa mode) vs vô tuyến (Radio, Microwave, Hồng ngoại, Laser, Vệ tinh), phân loại thiết bị mạng theo tầng OSI (Modem, Repeater, Hub, Bridge, Switch, Router, NIC, AP) và kỹ thuật đếm Collision Domain – Broadcast Domain (Ví dụ 1 & Ví dụ 2 Thietbimang.pdf Slides 27–32).',
+          'Trọng tâm KTHP về Thiết bị mạng: Switch (L2 vs L3, bảng CAM MAC–Port, Self-learning, Filtering/Forwarding/Flooding, Loop avoidance, 3 chế độ chuyển mạch Store-and-forward / Cut-through 14B / Fragment-free 64B), Bridge (MMT.pdf tr. 38–39), Router, VLAN (IEEE 802.1Q), địa chỉ MAC 48-bit và Broadcast Domain. Đồng thời giữ đủ 100% nội dung MMT.pdf [Ngoài trọng tâm KTHP]: Phương tiện truyền dẫn vật lý (cáp đồng trục, UTP/STP, cáp quang, wireless Wi-Fi/Bluetooth), NIC, Modem và Collision Domain chi tiết.',
         keywords: [
           'network media',
           'coaxial',
@@ -1400,7 +1415,15 @@ d_{\text{end-to-end}}^{(2)} &= (N + P - 1) \cdot \frac{L}{R} = (3 + 2 - 1) \time
           'hub',
           'bridge',
           'switch',
+          'switch l3',
           'cam',
+          'mac address',
+          'oui',
+          'self-learning',
+          'filtering',
+          'forwarding',
+          'flooding',
+          'loop avoidance',
           'store-and-forward',
           'cut-through',
           'fragment-free',
@@ -1410,6 +1433,7 @@ d_{\text{end-to-end}}^{(2)} &= (N + P - 1) \cdot \frac{L}{R} = (3 + 2 - 1) \time
           'collision domain',
           'broadcast domain',
           'vlan',
+          '802.1q',
         ],
         coreTheory: [
           {
@@ -1420,9 +1444,17 @@ d_{\text{end-to-end}}^{(2)} &= (N + P - 1) \cdot \frac{L}{R} = (3 + 2 - 1) \time
               'Hai tệp `Network media.pdf` (có ghi chú viết tay *"Ko học cấu trúc"* ở trang 3 và *"Nhà smart"* ở trang 17) và các trang giữa của `Thietbimang.pdf` bị trống hình slide khi xuất từ OneNote Web. Toàn bộ thông số, bảng so sánh phương tiện truyền dẫn và chi tiết từng thiết bị mạng dưới đây được đối chiếu trọn vẹn từ các slide đã hiển thị trong `Thietbimang.pdf` (Slides 1, 27–32) kết hợp trực tiếp với bộ ghi chép bài giảng gốc cùng bộ môn `MMT.pdf` (Mục 08 & 09, Khoa CNTT ĐH KHTN TP.HCM) trong thư mục tài liệu môn học.',
           },
           {
+            type: 'callout',
+            variant: 'warning',
+            title: 'Phạm vi KTHP 80 câu (Ch.1 — Topic 4): Trọng tâm Thiết bị mạng vs [Ngoài trọng tâm KTHP]',
+            content:
+              '• **[Trọng tâm KTHP — Học kỹ 100%]:** **Switch**, **Router**, **VLAN (`IEEE 802.1Q`)**, **Bridge (`MMT.pdf` tr. 38–39)**, **địa chỉ MAC (`48-bit`)**, **Bảng CAM (`Content Addressable Memory`: ánh xạ `MAC–Port`, tự học self-learning, lọc/chuyển tiếp filtering/forwarding, chống lặp loop avoidance)**, **3 chế độ chuyển mạch của Switch (`Store-and-forward`, `Cut-through` 14 byte, `Fragment-free` 64 byte)**, và **Switch L2 vs Switch L3 / VLAN tách Broadcast Domain**.\n• **[Ngoài trọng tâm KTHP — Giữ đủ `MMT.pdf`, không ra trong đề thi thử 80 câu KTHP]:** **Phương tiện truyền dẫn vật lý** (cáp quang, cáp đồng trục, cáp xoắn UTP/STP, chuẩn wireless Wi-Fi/Bluetooth), phần cứng **NIC**, **Modem**, và bài toán đếm **Collision Domain chi tiết**.',
+          },
+          {
             type: 'bullets',
-            title: '1. Phương tiện truyền dẫn Hữu tuyến (Guided Media) — Network media.pdf & MMT.pdf Mục 08',
+            title: '1. [Ngoài trọng tâm KTHP] Phương tiện truyền dẫn Hữu tuyến & Vô tuyến — Network media.pdf & MMT.pdf Mục 08',
             items: [
+              '**Lưu ý phạm vi `[Ngoài trọng tâm KTHP]`:** Toàn bộ mục Phương tiện truyền dẫn vật lý (cáp đồng trục, cáp xoắn UTP/STP, cáp quang, đường truyền vô tuyến / chuẩn Wi-Fi, Bluetooth) *vẫn giữ nguyên 100% để đủ `MMT.pdf` (Mục 08, trang 34–36), không ra trong đề thi thử 80 câu KTHP*.',
               '**5 yếu tố đánh giá phương tiện truyền dẫn:** Chi phí (Cost), Tốc độ (Speed), Suy giảm tín hiệu (Attenuation), Nhiễu điện từ/môi trường (Interference) và An toàn/bảo mật (Security).',
               '**Cáp đồng trục (Coaxial Cable):** Gồm 4 phần (lõi đồng trung tâm, lớp cách điện, lưới/lá kim loại ngoài nối đất chắn nhiễu EMI, vỏ nhựa). Gồm 2 loại chuẩn Ethernet cổ điển: **Thinnet (`10BASE2`)** đường kính $6\\text{ mm}$, dài tối đa **$185\\text{ m}$** (tối đa $30$ điểm nối); **Thicknet (`10BASE5`)** đường kính $13\\text{ mm}$, dài tối đa **$500\\text{ m}$**.',
               '**Cáp xoắn đôi (Twisted Pair):** Hai dây dẫn xoắn lại với nhau để triệt nhiễu từ ngoài và giảm **nhiễu xuyên âm (crosstalk)**; càng xoắn chặt (nhiều vòng/m) càng chống nhiễu tốt. Gồm **UTP** (*Unshielded Twisted Pair*: rẻ nhất, suy giảm cao, dễ nhiễu EMI, dài tối đa **$100\\text{ m}$**, đầu nối **RJ-45**) và **STP** (*Shielded Twisted Pair*: có lớp bọc chống nhiễu tốt hơn UTP, đắt hơn UTP/Thinnet nhưng rẻ hơn quang/Thicknet, dài tối đa **$100\\text{ m}$**, đầu nối **RJ-45** hoặc **DIN/DB-9**).',
@@ -1433,7 +1465,7 @@ d_{\text{end-to-end}}^{(2)} &= (N + P - 1) \cdot \frac{L}{R} = (3 + 2 - 1) \time
           },
           {
             type: 'table',
-            title: '2. Bảng So sánh các Phương tiện truyền dẫn (Nguyên bản slide HCMUS — MMT.pdf tr. 36)',
+            title: '2. [Ngoài trọng tâm KTHP] Bảng So sánh các Phương tiện truyền dẫn (Nguyên bản slide HCMUS — MMT.pdf tr. 36)',
             headers: ['Phương tiện', 'Chi phí (Cost)', 'Tốc độ (Speed)', 'Suy hao (Atten)', 'Nhiễu (Interfere)', 'Bảo mật (Security)'],
             rows: [
               ['**UTP**', 'Low', '1–100 Mbps', 'High', 'High', 'Low'],
@@ -1449,71 +1481,143 @@ d_{\text{end-to-end}}^{(2)} &= (N + P - 1) \cdot \frac{L}{R} = (3 + 2 - 1) \time
           {
             type: 'table',
             title: '3. Phân loại Thiết bị mạng theo Tầng OSI & Đặc điểm cốt lõi (Thietbimang.pdf & MMT.pdf Mục 09)',
-            headers: ['Thiết bị', 'Tầng OSI', 'Chức năng & Cơ chế hoạt động chính', 'Lưu ý trắc nghiệm cực hay gặp'],
+            headers: ['Thiết bị', 'Tầng OSI', 'Chức năng & Cơ chế hoạt động chính', 'Phạm vi KTHP & Lưu ý trắc nghiệm'],
             rows: [
               [
-                '**Modem** *(MOdulate–DEModulate)*',
+                '**Modem** *(MOdulate–DEModulate)* `[Ngoài trọng tâm KTHP]`',
                 '**Tầng 1** (Physical)',
-                'Điều chế tín hiệu số (Digital) $\\to$ tương tự (Analog) và giải điều chế ngược lại để truyền qua **mạng điện thoại**.',
-                'Dùng để truy cập từ xa (Dial-up, ADSL modem).',
+                String.raw`Điều chế tín hiệu số (Digital) $\to$ tương tự (Analog) và giải điều chế ngược lại để truyền qua **mạng điện thoại**.`,
+                '`[Ngoài trọng tâm KTHP]` Dùng để truy cập từ xa (Dial-up, ADSL modem); giữ đủ `MMT.pdf`.',
               ],
               [
                 '**Repeater** (Bộ lặp)',
                 '**Tầng 1** (Physical)',
                 'Nối 2 nhánh mạng, **khuếch đại/tái sinh tín hiệu** bị suy hao mà không xử lý nội dung gói tin.',
-                'Khuếch đại cả nhiễu nên số lượng có hạn; **mở rộng Collision Domain**; kéo dài dây cáp.',
+                'Khuếch đại cả nhiễu nên số lượng có hạn; kéo dài dây cáp; mở rộng CD (`[Ngoài trọng tâm KTHP]`).',
               ],
               [
                 '**Hub**',
                 '**Tầng 1** (Physical)',
                 'Tập kết dây mạng; tín hiệu vào 1 cổng bị **broadcast ra tất cả các cổng khác** (*shared link*, **half-duplex**).',
-                '3 loại: *Passive* (ko khuếch đại), *Active* (repeater nhiều cổng), *Intelligent* (có switching). Không nhận dạng packet, không giảm tải, **mở rộng CD**.',
+                '3 loại: *Passive* (ko khuếch đại), *Active* (repeater nhiều cổng), *Intelligent* (có switching). Không nhận dạng packet, không giảm tải, không tách Broadcast Domain.',
               ],
               [
-                '**Bridge** (Cầu nối)',
+                '**Bridge** (Cầu nối) **`[Trọng tâm KTHP]`**',
                 '**Tầng 2** (Data Link)',
-                'Nối 2 nhánh mạng vật lý, duy trì bảng **MAC–Port** (tự động/thủ công); nếu đích cùng segment thì hủy (lọc), khác segment thì chuyển tiếp.',
-                'Chậm và đắt hơn Repeater; không tìm đường tối ưu; **phân tách Collision Domain**.',
+                'Nối **2 nhánh mạng vật lý**, duy trì bảng **`MAC–Port`** (khởi tạo/duy trì **tự động hoặc thủ công**); đích cùng nhánh thì **hủy frame**, khác nhánh thì chuyển tiếp.',
+                '**`[Trọng tâm KTHP]`** Chậm và đắt hơn Repeater; **không có khả năng tìm đường tối ưu** khi có nhiều đường đi (`MMT.pdf` tr. 38–39); không tách Broadcast Domain.',
               ],
               [
-                '**Switch**',
+                '**Switch** **`[Trọng tâm KTHP]`**',
                 '**Tầng 2** *(Switch L3 có định tuyến ở Tầng 3)*',
-                'Là Bridge nhiều cổng, hỗ trợ **full-duplex**, duy trì bảng **CAM (MAC–Port)** với 3 chức năng: **Self-learning**, **Filtering/Forwarding**, **Tránh loop**.',
-                '3 chế độ chuyển mạch: **Store-and-forward** (đọc hết & kiểm lỗi), **Cut-through** (đọc 14 byte đầu chứa Dest MAC rồi đẩy đi, không kiểm lỗi), **Fragment-free** (đọc 1 phần). Tách **CD**; dùng **VLAN** tách được **BD**.',
+                'Là Bridge nhiều cổng, hỗ trợ **full-duplex**, duy trì bảng **CAM (`Content Addressable Memory`: `MAC–Port`)** với 3 chức năng: **Self-learning**, **Filtering/Forwarding**, **Tránh loop**.',
+                '**`[Trọng tâm KTHP]`** 3 chế độ chuyển mạch: **Store-and-forward** (đọc hết & kiểm lỗi), **Cut-through** (đọc 14 byte đầu chứa Dest MAC, không kiểm lỗi), **Fragment-free** (đọc 64 byte đầu). Dùng **VLAN (`802.1Q`)** hoặc **Switch L3** tách được **Broadcast Domain**.',
               ],
               [
-                '**Router**',
+                '**Router** **`[Trọng tâm KTHP]`**',
                 '**Tầng 3** (Network)',
                 'Nối kết các **mạng logic khác nhau**, xử lý theo địa chỉ **IP**, chạy thuật toán **Routing** (OSPF, RIP, BGP...) và **Forwarding**.',
-                '**Phân tách cả Collision Domain lẫn Broadcast Domain!** (Brouter kết hợp Bridge + Router; Gateway nối mạng khác giao thức).',
+                '**`[Trọng tâm KTHP]`** **Phân tách Broadcast Domain** (mỗi cổng Router là 1 Broadcast Domain riêng)! (Brouter kết hợp Bridge + Router; Gateway nối mạng khác giao thức).',
               ],
               [
-                '**NIC & Access Point (AP)**',
+                '**NIC & Access Point (AP)** `[Ngoài trọng tâm KTHP]`',
                 'L1–L2 *(AP hiện đại có thể tích hợp Router)*',
-                '**NIC:** chuyển tín hiệu máy tính $\\leftrightarrow$ môi trường truyền. **AP:** thu/phát sóng radio thiết lập mạng không dây (vai trò như Hub/Switch không dây).',
-                'Bảng chọn nhanh Slide 32: Nhiều máy trong 1 Net $\\to$ **SW/Hub/Bridge**; Nhiều Net $\\to$ **Router**; Điện thoại $\\to$ **Modem**; Kéo dài cáp $\\to$ **Repeater**; Không dây $\\to$ **AP**.',
+                String.raw`**NIC:** chuyển tín hiệu máy tính $\leftrightarrow$ môi trường truyền. **AP:** thu/phát sóng radio thiết lập mạng không dây (vai trò như Hub/Switch không dây).`,
+                String.raw`[Ngoài trọng tâm KTHP] (phần cứng NIC & chuẩn không dây Wi-Fi/Bluetooth). Bảng Slide 32: Nhiều máy trong 1 Net $\to$ **SW/Hub/Bridge**; Nhiều Net $\to$ **Router**; Điện thoại $\to$ **Modem**; Kéo dài cáp $\to$ **Repeater**; Không dây $\to$ **AP**.`,
+              ],
+            ],
+          },
+          {
+            type: 'bullets',
+            title: '3a. [Trọng tâm KTHP] Địa chỉ MAC (48-bit), Bridge & Switch — Bảng CAM (MMT.pdf tr. 8, 38–39)',
+            items: [
+              '**Địa chỉ MAC (48-bit = 6 bytes — `MMT.pdf` tr. 8):** Địa chỉ vật lý ở **Tầng 2 (Data Link)**, biểu diễn dạng 6 cặp hexa (VD: `1A:2F:BB:76:09:AD`). **3 bytes đầu (24-bit OUI — *Organizationally Unique Identifier*)** do tổ chức **IEEE** ấn định cho từng nhà sản xuất; **3 bytes sau** do nhà sản xuất gán duy nhất cho mỗi giao diện mạng. Địa chỉ **Broadcast MAC** là **`FF:FF:FF:FF:FF:FF`** (48 bit `1`).',
+              '**Bridge — Cầu nối Tầng 2 (`MMT.pdf` tr. 38–39):** Thiết bị nối kết **2 nhánh mạng vật lý** (cho phép mở rộng cùng 1 mạng logic với nhiều kiểu chạy cáp khác nhau và tách mạng thành nhiều phần để giảm lưu lượng). Duy trì bảng địa chỉ **`MAC–Port`** được khởi tạo & duy trì **tự động hoặc thủ công**. Quy tắc: nếu trạm nhận **cùng nhánh (segment)** với trạm gửi thì **hủy (lọc) frame**; ngược lại chuyển tiếp sang nhánh đích. Nhược điểm kinh điển hay ra thi: chậm & đắt hơn Repeater và **không có khả năng tìm đường đi tối ưu** khi có nhiều đường đi.',
+              '**Switch & Bảng CAM (`Content Addressable Memory` — `MMT.pdf` tr. 39):** Switch là "Bridge nhiều cổng", chạy **full-duplex**, sử dụng bộ nhớ tốc độ cao **bảng CAM** lưu ánh xạ **`MAC–Port`** để đẩy frame chính xác tới cổng máy đích thay vì phát tán mù như Hub. Switch thực hiện **3 chức năng cốt lõi**:\n  1. **Tự học địa chỉ MAC (*Self-learning*):** Khi nhận frame đi vào cổng $p$, Switch đọc trường **`Source MAC`** để tự ghi/cập nhật `(Src MAC → port p)` vào bảng CAM (cắm là chạy — *plug-and-play*).\n  2. **Lọc / Chuyển tiếp (*Filtering / Forwarding*) & *Flooding*:** Tra trường **`Destination MAC`** trong bảng CAM — nếu trùng cổng vào $p$ $\\Rightarrow$ **Filtering** (lọc/hủy frame); nếu thuộc cổng khác $q$ $\\Rightarrow$ **Forwarding** (chỉ đẩy ra duy nhất cổng $q$); nếu chưa có trong bảng CAM hoặc là Broadcast `FF:FF:FF:FF:FF:FF` $\\Rightarrow$ **Flooding** (đẩy ra mọi cổng khác trừ cổng $p$).\n  3. **Chống lặp (*Loop avoidance* / Tránh loop):** Ngăn vòng lặp vô tận (Broadcast storm) khi mạng có nhiều Switch nối vòng (nhờ giao thức Spanning Tree — STP).',
+            ],
+          },
+          {
+            type: 'table',
+            title: '3b. [Trọng tâm KTHP] 3 Chế độ Chuyển mạch của Switch & Vì sao Dest MAC đứng trước Src MAC (MMT.pdf tr. 33 & 39)',
+            headers: ['Chế độ chuyển mạch', 'Dữ liệu đọc trước khi đẩy đi', 'Kiểm tra lỗi (FCS/CRC)', 'Độ trễ & Trọng tâm trắc nghiệm KTHP'],
+            rows: [
+              [
+                '**`Store-and-forward`**\n*(Chuyển mạch đầy đủ)*',
+                'Đọc **hết toàn bộ frame** vào bộ đệm của Switch rồi mới chuyển tiếp.',
+                String.raw`**Có kiểm lỗi đầy đủ** (kiểm CRC/FCS $\to$ kiểm Type; sai thì hủy bỏ).`,
+                'Độ trễ cao nhất trong 3 chế độ, nhưng **đảm bảo chính xác cao nhất**, không lan truyền frame hỏng.',
+              ],
+              [
+                '**`Cut-through`**\n*(Chuyển mạch nhanh)*',
+                'Chỉ đọc **`14` bytes đầu tiên** (**8B Preamble/SOF + 6B `Dest MAC`**) là đẩy đi ngay.',
+                '**Không phát hiện được gói tin lỗi** (chưa đọc tới FCS ở cuối frame).',
+                'Độ trễ thấp nhất. **Giải thích bẫy kinh điển (`MMT.pdf` tr. 33 & 39):** Ở tầng Transport (`Src Port → Dest Port`) và Network (`Src IP → Dest IP`) địa chỉ nguồn đứng trước, nhưng riêng tầng Data Link **`Dest MAC` đứng trước `Src MAC`** để Switch đọc ngay địa chỉ đích trong 14 byte đầu và tra bảng CAM tức thì!',
+              ],
+              [
+                '**`Fragment-free`**',
+                'Đọc **1 phần đầu frame — `64` bytes đầu tiên** (kích thước tối thiểu của khung Ethernet hợp lệ).',
+                String.raw`Lọc được các khung lỗi ngắn (*runt frames* $< 64\text{ B}$), không kiểm CRC phần sau.`,
+                'Cân bằng giữa tốc độ (`Cut-through`) và độ tin cậy (`Store-and-forward`).',
               ],
             ],
           },
           {
             type: 'table',
-            title: '4. Ma trận Collision Domain vs Broadcast Domain (Thietbimang.pdf Slides 27–29)',
-            headers: ['Khái niệm / Thiết bị', 'Ảnh hưởng tới Collision Domain (Miền đụng độ)', 'Ảnh hưởng tới Broadcast Domain (Miền quảng bá)', 'Kết quả Ví dụ 1 Slide 29 (4 nhánh/cổng)'],
+            title: '3c. [Trọng tâm KTHP] So sánh Switch Layer 2, VLAN (IEEE 802.1Q), Switch Layer 3 & Router',
+            headers: ['Thiết bị / Cơ chế', 'Tầng OSI & Địa chỉ xử lý', 'Tách Broadcast Domain?', 'Cách giao tiếp giữa các miền / VLAN'],
+            rows: [
+              [
+                '**Switch Layer 2**\n*(Mặc định, không VLAN)*',
+                'Tầng 2 (`Data Link`) — xử lý **MAC** qua bảng CAM.',
+                '**KHÔNG** (toàn bộ cổng chung `1` Broadcast Domain).',
+                'Gói Broadcast (`FF:FF:FF:FF:FF:FF`, ARP Request) lan tới tất cả các cổng của Switch.',
+              ],
+              [
+                '**Switch L2 + VLAN**\n**(`IEEE 802.1Q`)**',
+                'Tầng 2 — chia 1 Switch vật lý thành nhiều mạng LAN ảo độc lập; liên kết **Trunk** giữa các Switch chèn **4-byte 802.1Q tag** (TPID `0x8100` + 12-bit VLAN ID).',
+                '**CÓ** (mỗi VLAN là **`1` Broadcast Domain độc lập**).',
+                'Gói ARP Broadcast bị cô lập trong từng VLAN; muốn truyền **giữa 2 VLAN khác nhau** bắt buộc qua **Router** hoặc **Switch L3**.',
+              ],
+              [
+                '**Switch Layer 3**',
+                'Tầng 2 + **Tầng 3** (Switch tích hợp thêm tính năng định tuyến IP, dùng trong mạng lớn — `MMT.pdf` tr. 39–40).',
+                '**CÓ** (nhờ tính năng định tuyến & phân tách VLAN).',
+                'Tự định tuyến gói tin giữa các VLAN / subnet ở tốc độ phần cứng cao.',
+              ],
+              [
+                '**Router**',
+                'Tầng 3 (`Network`) — xử lý **IP** (Routing & Forwarding).',
+                '**CÓ** (mỗi cổng/interface đang nối mạng của Router là **`1` Broadcast Domain riêng**, kể cả liên kết giữa 2 Router!).',
+                'Định tuyến liên mạng giữa các subnet/LAN khác nhau và chặn mọi gói Broadcast tầng 2 đi xuyên qua.',
+              ],
+            ],
+          },
+          {
+            type: 'table',
+            title: '4. Ma trận Broadcast Domain [Trọng tâm KTHP] & Collision Domain [Ngoài trọng tâm KTHP] (Thietbimang.pdf Slides 27–29)',
+            headers: ['Khái niệm / Thiết bị', 'Collision Domain [Ngoài trọng tâm KTHP]', 'Broadcast Domain [Trọng tâm KTHP]', 'Kết quả Ví dụ 1 Slide 29 (4 nhánh/cổng)'],
             rows: [
               [
                 '**Định nghĩa (Slide 27)**',
                 'Miền dùng chung có khả năng xảy ra đụng độ khi 2 segment gửi dữ liệu đồng thời.',
-                'Miền các node nhận được gói tin broadcast từ 1 node khác (1 BD gồm $1\\text{--}n$ CD).',
+                String.raw`Miền các node nhận được gói tin broadcast từ 1 node khác (1 BD gồm $1\text{--}n$ CD).`,
                 'Mọi máy trong 1 CD luôn cùng 1 BD; ngược lại không chắc!',
               ],
               ['**Repeater / Hub (L1)**', '**Mở rộng** (Gộp chung vào $1$ CD)', '**Không tách** ($1$ BD)', '**1 CD · 1 BD**'],
               ['**Bridge / Switch L2 (L2)**', '**Phân tách** (Mỗi cổng/nhánh là $1$ CD)', '**Không tách** ($1$ BD chung)', '**4 CD · 1 BD**'],
-              ['**Router / Switch VLAN (L3)**', '**Phân tách** (Mỗi cổng là $1$ CD)', '**Phân tách** (Mỗi cổng/VLAN là $1$ BD)', '**4 CD · 4 BD**'],
+              ['**Router / Switch VLAN (802.1Q) / Switch L3**', '**Phân tách** (Mỗi cổng là $1$ CD)', '**Phân tách** (Mỗi cổng Router / mỗi VLAN là $1$ BD)', '**4 CD · 4 BD**'],
             ],
           },
           {
+            type: 'callout',
+            variant: 'tip',
+            title: '[Trọng tâm KTHP] Quy tắc đếm Broadcast Domain chuẩn 100% khi có Router & Switch chia VLAN 802.1Q',
+            content:
+              'Trong đề thi thử 80 câu KTHP, phần **đếm Broadcast Domain** là trọng tâm (phần đếm Collision Domain chi tiết thuộc `[Ngoài trọng tâm KTHP]`, vẫn giữ đủ theo `Thietbimang.pdf` Slides 27–30). Quy tắc đếm BD không bao giờ sót:\n1. Mỗi **cổng (interface) đang kết nối** của **Router** tạo ra 1 Broadcast Domain (đừng quên **liên kết nối trực tiếp giữa 2 Router** cũng là **1 Broadcast Domain riêng**!).\n2. Nếu một Switch L2 được cấu hình chia thành **$k$ VLAN (`IEEE 802.1Q`)** độc lập, Switch đó tách thành **$k$ Broadcast Domain** (gói ARP Broadcast chỉ lan trong cùng 1 VLAN).\n3. Switch L2 không chia VLAN, Bridge và Hub **KHÔNG** tạo thêm Broadcast Domain mới.',
+          },
+          {
             type: 'diagram',
-            title: 'Sơ đồ Ví dụ 2 (Thietbimang.pdf Slide 30): 1 Router + 2 Hub + 1 Switch = 8 CD & 3 BD',
+            title: 'Sơ đồ Ví dụ 2 (Thietbimang.pdf Slide 30): 3 BD [Trọng tâm KTHP] & 8 CD [Ngoài trọng tâm KTHP]',
             mermaid: `flowchart TB
   RT["Router trung tam (3 cong -> 3 Broadcast Domains)"]
   subgraph BD1["BD 1: Nhanh Hub trai (1 CD)"]
@@ -1542,53 +1646,54 @@ d_{\text{end-to-end}}^{(2)} &= (N + P - 1) \cdot \frac{L}{R} = (3 + 2 - 1) \time
             {
               type: 'callout',
               variant: 'intuition',
-              title: '[Gợi ý tư duy] Ẩn dụ Bộ đàm & Loa phát thanh cho Collision Domain vs Broadcast Domain',
+              title: '[Ngoài trọng tâm KTHP] [Gợi ý tư duy] Ẩn dụ Bộ đàm & Loa phát thanh cho Collision Domain vs Broadcast Domain',
               content:
-                '[Gợi ý tư duy] **Collision Domain** giống nhóm người nói chung **1 kênh bộ đàm** (2 người bấm nói cùng lúc sẽ nhiễu sóng = đụng độ): **Hub** bắt cả phòng dùng chung 1 bộ đàm, còn **Switch** phát cho mỗi người 1 đường dây điện thoại riêng (tách CD)! **Broadcast Domain** giống phạm vi nghe tiếng **loa thông báo toàn phòng**: **Switch L2** vẫn để tiếng loa vang qua mọi cổng, chỉ có **Router** (bức tường cách âm) hoặc **Switch cấu hình VLAN** mới chặn được gói Broadcast!',
+                '[Gợi ý tư duy] **Collision Domain** *(chi tiết đếm CD thuộc `[Ngoài trọng tâm KTHP]`)* giống nhóm người nói chung **1 kênh bộ đàm** (2 người bấm nói cùng lúc sẽ nhiễu sóng = đụng độ): **Hub** bắt cả phòng dùng chung 1 bộ đàm, còn **Switch** phát cho mỗi người 1 đường dây điện thoại riêng (tách CD)! **Broadcast Domain** *(`[Trọng tâm KTHP]`)* giống phạm vi nghe tiếng **loa thông báo toàn phòng**: **Switch L2** vẫn để tiếng loa vang qua mọi cổng, chỉ có **Router** (bức tường cách âm) hoặc **Switch cấu hình VLAN** mới chặn được gói Broadcast!',
             },
           ],
           derivations: [
             {
               type: 'bullets',
-              title: 'Thuật toán 3 bước đếm chuẩn 100% Collision Domain & Broadcast Domain trên mọi sơ đồ thi',
+              title: '[Ngoài trọng tâm KTHP] Thuật toán 3 bước đếm chuẩn 100% Collision Domain & Broadcast Domain trên mọi sơ đồ thi (BD: Trọng tâm KTHP · CD: Ngoài trọng tâm KTHP)',
               items: [
-                '**Bước 1 — Đếm Broadcast Domain (BD):** Chỉ nhìn vào **Router** (và VLAN nếu đề nhắc). Mỗi cổng đang kết nối mạng của Router cắt sơ đồ thành **1 Broadcast Domain** riêng biệt. Nếu mạng không có Router (và không chia VLAN) thì tổng số BD luôn bằng **$1$**!',
-                '**Bước 2 — Đếm Collision Domain (CD):** Nhìn vào từng cổng đang nối dây của **Router, Switch và Bridge**: (a) mỗi liên kết nối trực tiếp tới 1 PC hoặc nối giữa 2 thiết bị L2/L3 (như Switch–Router, Switch–Switch) tính là **$1$ CD**; (b) cả một cụm **Hub/Repeater** cùng toàn bộ các máy và dây uplink nối vào nó chỉ gộp thành **duy nhất $1$ CD**!',
+                '**Bước 1 — Đếm Broadcast Domain (BD) `[Trọng tâm KTHP]`:** Chỉ nhìn vào **Router** (và VLAN nếu đề nhắc). Mỗi cổng đang kết nối mạng của Router cắt sơ đồ thành **1 Broadcast Domain** riêng biệt. Nếu mạng không có Router (và không chia VLAN) thì tổng số BD luôn bằng **$1$**!',
+                '**Bước 2 — Đếm Collision Domain (CD) `[Ngoài trọng tâm KTHP]`:** Nhìn vào từng cổng đang nối dây của **Router, Switch và Bridge**: (a) mỗi liên kết nối trực tiếp tới 1 PC hoặc nối giữa 2 thiết bị L2/L3 (như Switch–Router, Switch–Switch) tính là **$1$ CD**; (b) cả một cụm **Hub/Repeater** cùng toàn bộ các máy và dây uplink nối vào nó chỉ gộp thành **duy nhất $1$ CD**!',
                 '**Bước 3 — Kiểm chứng Ví dụ 2 (`Thietbimang.pdf` Slide 30):** 1 Router có 3 cổng nối ra 1 Hub trái (5 PC), 1 Hub dưới (5 PC) và 1 Switch phải (5 PC): tổng **BD = $3$** (3 cổng Router); tổng **CD = $1$ (cụm Hub trái + dây lên Router) $+ 1$ (cụm Hub dưới + dây lên Router) $+ 6$ (Switch phải gồm 5 dây tới 5 PC + 1 dây nối lên Router) $= 8$ CD**!',
               ],
             },
           ],
           patterns: [
             {
-              signal: 'Đề hỏi loại cáp "không bị nhiễu điện từ (EMI), suy hao thấp nhất, bảo mật cao nhất, dùng LED (đa mode) / LASER (đơn mode)".',
+              signal: '[Ngoài trọng tâm KTHP] Đề hỏi loại cáp "không bị nhiễu điện từ (EMI), suy hao thấp nhất, bảo mật cao nhất, dùng LED (đa mode) / LASER (đơn mode)".',
               method: 'Chọn ngay **Cáp quang (Fiber Optic)**.',
+              note: 'Giữ đủ `MMT.pdf` Mục 08; không ra trong đề thi thử 80 câu KTHP.',
             },
             {
-              signal: 'Đề hỏi khoảng cách tối đa chuẩn: `100 m`, `185 m`, `500 m`.',
-              method: 'Khớp 1–1: **UTP / STP** = **$100\\text{ m}$**; **Thinnet (`10BASE2`)** = **$185\\text{ m}$** (30 điểm nối); **Thicknet (`10BASE5`)** = **$500\\text{ m}$**.',
+              signal: '[Ngoài trọng tâm KTHP] Đề hỏi khoảng cách tối đa chuẩn: `100 m`, `185 m`, `500 m`.',
+              method: String.raw`Khớp 1–1: **UTP / STP** = **$100\text{ m}$**; **Thinnet (` + '`10BASE2`' + String.raw`)** = **$185\text{ m}$** (30 điểm nối); **Thicknet (` + '`10BASE5`' + String.raw`)** = **$500\text{ m}$**.`,
             },
             {
-              signal: 'Đề hỏi thiết bị nào "phân tách Collision Domain NHƯNG KHÔNG phân tách Broadcast Domain".',
-              method: 'Chọn ngay **Switch (L2)** hoặc **Bridge**; loại ngay Hub/Repeater (không tách cái nào) và Router (tách cả hai).',
+              signal: '[Trọng tâm KTHP] Đề hỏi thiết bị tách **Broadcast Domain** hoặc hỏi giao tiếp giữa 2 **VLAN (IEEE 802.1Q)**.',
+              method: 'Tách Broadcast Domain = **Router**, **Switch L2 có chia VLAN (`802.1Q`)** hoặc **Switch L3**. Switch L2 mặc định & Bridge **KHÔNG** tách Broadcast Domain! Giao tiếp giữa 2 VLAN khác nhau bắt buộc qua **Router / Switch L3**.',
             },
             {
-              signal: 'Đề hỏi thiết bị nào "phân tách CẢ Collision Domain LẪN Broadcast Domain".',
-              method: 'Chọn **Router** (hoặc **Switch có VLAN / Switch Layer 3** nếu nằm trong đáp án).',
+              signal: '[Trọng tâm KTHP] Đề hỏi Switch học bảng **CAM (`MAC–Port`)** bằng trường nào, hoặc phân biệt 3 hành động Filtering / Forwarding / Flooding và đặc điểm **Bridge**.',
+              method: 'Switch tự học (**Self-learning**) bằng **`Source MAC`**; tra cứu lọc/chuyển tiếp bằng **`Destination MAC`** (cùng cổng = Filtering, khác cổng = Forwarding, chưa có / Broadcast = Flooding). **Bridge** nối 2 nhánh vật lý, bảng `MAC–Port` tự động/thủ công, hủy frame cùng nhánh và **không tìm đường tối ưu**.',
             },
             {
-              signal: 'Đề hỏi chế độ chuyển mạch Switch "đọc 14 byte đầu tiên rồi chuyển ngay, không kiểm lỗi" vs "đọc trọn frame rồi kiểm lỗi".',
-              method: 'Đọc 14 byte đầu (Dest MAC) không kiểm lỗi = **Cut-through**; đọc hết gói & kiểm lỗi = **Store-and-forward**; đọc một phần đầu = **Fragment-free**.',
+              signal: '[Trọng tâm KTHP] Đề hỏi chế độ chuyển mạch Switch "đọc 14 byte đầu rồi đẩy ngay, không kiểm lỗi" vs "đọc 64 byte đầu" vs "đọc trọn frame & kiểm lỗi".',
+              method: '14 byte đầu (8B Preamble + 6B Dest MAC), không kiểm lỗi = **Cut-through**; 64 byte đầu = **Fragment-free**; đọc trọn frame & kiểm FCS/CRC = **Store-and-forward**.',
             },
             {
-              signal: 'Đề hỏi nhu cầu: "kéo dài dây cáp" / "truyền qua điện thoại" / "nối nhiều mạng logic" / "mạng không dây".',
-              method: 'Theo Slide 32: kéo dài cáp = **Repeater**; qua điện thoại = **Modem**; nối nhiều Net = **Router**; không dây = **AP (Access Point)**.',
+              signal: '[Ngoài trọng tâm KTHP] Đề hỏi thiết bị nào "phân tách Collision Domain NHƯNG KHÔNG phân tách Broadcast Domain" hoặc chọn Modem/Repeater/AP theo Slide 32.',
+              method: 'Tách CD nhưng không tách BD = **Switch (L2) / Bridge**. Slide 32: kéo dài cáp = **Repeater**; qua điện thoại = **Modem**; nối nhiều Net = **Router**; không dây = **AP**.',
             },
           ],
         },
         workedExamples: [
           {
             id: 'csc10008-c1-ex14',
-            title: 'Ví dụ 1 Slide 29 (Thietbimang.pdf) — So sánh Collision Domain & Broadcast Domain giữa Hub, Bridge, Switch, Router',
+            title: 'Ví dụ 1 Slide 29 (Thietbimang.pdf) — Broadcast Domain [Trọng tâm KTHP] & Collision Domain [Ngoài trọng tâm KTHP]',
             difficulty: 'medium',
             problem:
               '**Ví dụ 1 nguyên bản Slide 29 (`Thietbimang.pdf`):** Xét 4 thiết bị mạng trung tâm đều có $4$ nhánh/cổng kết nối lần lượt là **Hub**, **Bridge**, **Switch (L2)** và **Router** (ở Bridge, Switch và Router có 1 nhánh nối xuống 1 Hub gắn 3 PC). Cặp giá trị **(Số Collision Domain, Số Broadcast Domain)** tương ứng của 4 sơ đồ là gì?',
@@ -1620,7 +1725,7 @@ d_{\text{end-to-end}}^{(2)} &= (N + P - 1) \cdot \frac{L}{R} = (3 + 2 - 1) \time
           },
           {
             id: 'csc10008-c1-ex15',
-            title: 'Ví dụ 2 Slide 30 (Thietbimang.pdf) — Đếm Collision Domain & Broadcast Domain trên sơ đồ hỗn hợp',
+            title: 'Ví dụ 2 Slide 30 (Thietbimang.pdf) — Đếm Broadcast Domain [Trọng tâm KTHP] & Collision Domain [Ngoài trọng tâm KTHP]',
             difficulty: 'hard',
             problem:
               '**Ví dụ 2 nguyên bản Slide 30 (`Thietbimang.pdf`):** Một sơ đồ mạng gồm **$1$ Router** ở trung tâm có $3$ cổng kết nối với 3 nhánh: nhánh trái nối vào **$1$ Hub** (gắn $5$ PC), nhánh dưới nối vào **$1$ Hub** (gắn $5$ PC), và nhánh phải nối vào **$1$ Switch L2** (gắn $5$ PC). Toàn mạng có bao nhiêu **Collision Domain** và bao nhiêu **Broadcast Domain**?',
@@ -1661,7 +1766,7 @@ d_{\text{end-to-end}}^{(2)} &= (N + P - 1) \cdot \frac{L}{R} = (3 + 2 - 1) \time
           },
           {
             id: 'csc10008-c1-ex16',
-            title: 'Chọn Thiết bị mạng theo Nhu cầu & Tầng OSI (Thietbimang.pdf Slide 32 & MMT.pdf)',
+            title: '[Ngoài trọng tâm KTHP] Chọn Thiết bị mạng theo Nhu cầu & Tầng OSI (Thietbimang.pdf Slide 32 & MMT.pdf)',
             difficulty: 'basic',
             problem:
               'Theo bảng tổng kết thiết bị mạng Slide 32 (`Thietbimang.pdf`), khi có nhu cầu: **(1) Kéo dài dây cáp mạng bị suy hao**, **(2) Truyền dữ liệu máy tính qua mạng điện thoại**, và **(3) Kết nối nhiều mạng logic khác nhau**, ta cần chọn lần lượt các thiết bị nào?',
@@ -1691,7 +1796,7 @@ d_{\text{end-to-end}}^{(2)} &= (N + P - 1) \cdot \frac{L}{R} = (3 + 2 - 1) \time
           },
           {
             id: 'csc10008-c1-ex17',
-            title: '[Gợi ý tư duy] Phương tiện truyền dẫn: Cáp quang (LED/LASER) vs Cáp xoắn đôi vs Đồng trục',
+            title: '[Ngoài trọng tâm KTHP] [Gợi ý tư duy] Phương tiện truyền dẫn: Cáp quang (LED/LASER) vs Cáp xoắn đôi vs Đồng trục',
             difficulty: 'basic',
             problem:
               '[Gợi ý tư duy] Trong các phương tiện truyền dẫn hữu tuyến (`Network media.pdf` & `MMT.pdf` Mục 08), phát biểu nào sau đây **ĐÚNG**?',
@@ -1752,71 +1857,124 @@ d_{\text{end-to-end}}^{(2)} &= (N + P - 1) \cdot \frac{L}{R} = (3 + 2 - 1) \time
               'Nhớ thêm chế độ thứ 3 của Switch: **Fragment-free** (đọc 1 phần đầu frame — thường 64 byte đầu — để lọc khung lỗi ngắn do đụng độ rồi mới chuyển).',
             ],
           },
+          {
+            id: 'csc10008-c1-ex19',
+            title: '[Trọng tâm KTHP] Đếm Broadcast Domain với 2 Router + Switch chia VLAN (802.1Q) & Bảng CAM / Bridge',
+            difficulty: 'medium',
+            problem:
+              'Một mạng doanh nghiệp gồm **2 Router (`R1`, `R2`)** nối trực tiếp với nhau qua 1 liên kết WAN. Cổng LAN của `R1` nối xuống **`SW1` (Switch L2 được cấu hình chia thành 2 VLAN độc lập: `VLAN 10` và `VLAN 20`)**; cổng LAN của `R2` nối xuống **`SW2` (Switch L2 mặc định không chia VLAN)** có gắn 1 Bridge nối thêm nhánh phụ. Toàn mạng có tổng cộng bao nhiêu **Broadcast Domain**, và phát biểu nào sau đây **ĐÚNG** về bảng CAM và Bridge?',
+            mcqOptions: [
+              {
+                label: 'A',
+                text: 'Tổng cộng **$4$ Broadcast Domain** (`VLAN 10`, `VLAN 20`, liên kết `R1–R2`, và nhánh `SW2 + Bridge`); Switch tự học bảng CAM từ **`Source MAC`**, còn Bridge **không** có khả năng tìm đường tối ưu.',
+                isCorrect: true,
+              },
+              {
+                label: 'B',
+                text: 'Tổng cộng **$3$ Broadcast Domain** (bỏ qua liên kết giữa `R1` và `R2`); Switch tự học bảng CAM từ **`Destination MAC`**.',
+                isCorrect: false,
+              },
+              {
+                label: 'C',
+                text: 'Tổng cộng **$5$ Broadcast Domain** vì Bridge dưới `SW2` tách thêm 1 Broadcast Domain riêng.',
+                isCorrect: false,
+              },
+              {
+                label: 'D',
+                text: 'Tổng cộng **$2$ Broadcast Domain** vì Switch Layer 2 chia VLAN không thể tách Broadcast Domain.',
+                isCorrect: false,
+              },
+            ],
+            thinkingSteps: [
+              'Bước 1 (Đếm Broadcast Domain): `SW1` chia 2 VLAN (`VLAN 10`, `VLAN 20`) = **2 BD**; liên kết trực tiếp giữa `R1–R2` = **1 BD**; nhánh `SW2` (không VLAN) + Bridge = **1 BD** (Bridge không tách BD!). Tổng = $2 + 1 + 1 = 4$ BD.',
+              'Bước 2 (Kiểm tra Bảng CAM & Bridge): Switch tự học (*Self-learning*) dựa vào **`Source MAC`** của frame đi vào (không phải `Destination MAC`), và theo `MMT.pdf` tr. 38–39 Bridge **không** có khả năng tìm đường tối ưu khi có nhiều đường đi.',
+            ],
+            solutionSteps: [
+              {
+                type: 'bullets',
+                title: 'Lời giải chi tiết — Đáp án đúng: A',
+                items: [
+                  '**4 Broadcast Domain:** (1) `VLAN 10` trên `SW1`; (2) `VLAN 20` trên `SW1`; (3) Liên kết giữa `R1` và `R2`; (4) Toàn bộ nhánh LAN sau `R2` gồm `SW2` và Bridge (vì cả Switch L2 mặc định lẫn Bridge đều không chặn gói Broadcast tầng 2).',
+                  '**Bảng CAM (`Content Addressable Memory`):** Switch đọc `Source MAC` của frame đến tại cổng $p$ để học `(Src MAC → port p)`, và tra `Destination MAC` để quyết định Filtering / Forwarding / Flooding.',
+                  '**Bridge (`MMT.pdf` tr. 38–39):** Nối 2 nhánh vật lý, dùng bảng `MAC–Port` tự động hoặc thủ công, hủy frame cùng nhánh, và **không** tìm đường đi tối ưu.',
+                  '**Loại B, C, D:** B quên liên kết `R1–R2` và nhầm Switch học bằng `Destination MAC`; C nhầm Bridge tách BD; D sai bản chất VLAN 802.1Q.',
+                ],
+              },
+            ],
+            pitfalls: [
+              'Bẫy siêu hay gặp trong đề KTHP: **quên đếm liên kết giữa 2 Router (`R1–R2`) là 1 Broadcast Domain riêng**, hoặc nhầm **Switch tự học bằng `Destination MAC`** thay vì **`Source MAC`**!',
+            ],
+          },
         ],
         quickChecklist: [
-          'Nhớ thông số khoảng cách chuẩn: UTP/STP ($100\\text{ m}$), Thinnet `10BASE2` ($185\\text{ m}$), Thicknet `10BASE5` ($500\\text{ m}$), Cáp quang (vài km).',
-          'Phân biệt bộ phát cáp quang: **LED** cho **Đa mode (Multi-mode)** và **LASER** cho **Đơn mode (Single-mode)**; bộ thu là **PIN photodiode**.',
-          'Nắm bảng so sánh 8 phương tiện truyền dẫn (`Cost`, `Speed`, `Attenuation`, `Interference`, `Security`) và ưu/nhược điểm vô tuyến.',
-          'Thuộc tầng OSI của mọi thiết bị: L1 (Modem, Repeater, Hub), L2 (Bridge, Switch), L3 (Router, Brouter).',
-          'Phân biệt 3 loại Hub (Passive, Active, Intelligent) và 3 chế độ chuyển mạch Switch (Store-and-forward, Cut-through, Fragment-free).',
-          'Đếm thành thạo số Collision Domain và Broadcast Domain trên sơ đồ có Router, Switch, Bridge, Hub (đừng quên dây nối Switch–Router!).',
+          '[Trọng tâm KTHP] Nắm vững địa chỉ MAC 48-bit (3B OUI IEEE + 3B nhà sản xuất, Broadcast `FF:FF:FF:FF:FF:FF`) và cơ chế bảng CAM của Switch (`Self-learning` từ `Src MAC`, `Filtering/Forwarding/Flooding` theo `Dst MAC`, `Loop avoidance`).',
+          '[Trọng tâm KTHP] Thuộc 3 chế độ chuyển mạch của Switch: **Store-and-forward** (đọc hết, kiểm CRC), **Cut-through** (14 byte đầu, không kiểm lỗi, giải thích vì sao `Dest MAC` đứng trước `Src MAC`), **Fragment-free** (64 byte đầu).',
+          '[Trọng tâm KTHP] Nắm đặc điểm **Bridge** (`MMT.pdf` tr. 38–39: nối 2 nhánh vật lý, bảng `MAC–Port` tự động/thủ công, hủy frame cùng nhánh, không tìm đường tối ưu).',
+          '[Trọng tâm KTHP] Phân biệt **Switch L2** (không tách BD) vs **Switch L2 + VLAN 802.1Q** / **Switch L3** / **Router** (tách BD) và đếm chuẩn tổng số **Broadcast Domain** (nhớ tính cả liên kết Router–Router!).',
+          '[Ngoài trọng tâm KTHP — giữ đủ MMT.pdf] Thông số cáp vật lý (UTP/STP `100 m`, Thinnet `185 m`, Thicknet `500 m`, Cáp quang LED/LASER), NIC, Modem, chuẩn không dây và đếm Collision Domain chi tiết.',
         ],
         flashcards: [
           {
             id: 'csc10008-c1-fc23',
-            question: 'Chiều dài tối đa của cáp UTP/STP, Thinnet (`10BASE2`) và Thicknet (`10BASE5`) là bao nhiêu?',
-            answer:
-              '**UTP / STP:** $100\\text{ m}$ (đầu RJ-45). **Thinnet (`10BASE2`):** $185\\text{ m}$ (đường kính $6\\text{ mm}$, tối đa $30$ điểm nối). **Thicknet (`10BASE5`):** $500\\text{ m}$ (đường kính $13\\text{ mm}$).',
-            tag: 'Network Media',
+            question: '[Ngoài trọng tâm KTHP] Chiều dài tối đa của cáp UTP/STP, Thinnet (`10BASE2`) và Thicknet (`10BASE5`) là bao nhiêu?',
+            answer: String.raw`**UTP / STP:** $100\text{ m}$ (đầu RJ-45). **Thinnet (` + '`10BASE2`' + String.raw`):** $185\text{ m}$ (đường kính $6\text{ mm}$, tối đa $30$ điểm nối). **Thicknet (` + '`10BASE5`' + String.raw`):** $500\text{ m}$ (đường kính $13\text{ mm}$).`,
+            tag: 'Media [Ngoài KTHP]',
           },
           {
             id: 'csc10008-c1-fc24',
-            question: 'Trong cáp quang, bộ phát Tx dùng nguồn sáng gì cho Đa mode và Đơn mode? Bộ thu Rx là gì?',
+            question: '[Ngoài trọng tâm KTHP] Trong cáp quang, bộ phát Tx dùng nguồn sáng gì cho Đa mode và Đơn mode? Bộ thu Rx là gì?',
             answer:
               'Bộ phát **Tx**: **LED** cho **Đa mode (Multi-mode)**, **LASER** cho **Đơn mode (Single-mode)**. Bộ thu **Rx**: **PIN photodiode** đổi xung ánh sáng thành tín hiệu điện.',
-            tag: 'Fiber Optic',
+            tag: 'Fiber [Ngoài KTHP]',
           },
           {
             id: 'csc10008-c1-fc25',
-            question: 'Tại sao hai dây đồng trong cáp xoắn đôi (Twisted Pair) được xoắn lại với nhau?',
+            question: '[Ngoài trọng tâm KTHP] Tại sao hai dây đồng trong cáp xoắn đôi (Twisted Pair) được xoắn lại với nhau?',
             answer:
               'Để giảm nhiễu điện từ bên ngoài và triệt **nhiễu xuyên âm (crosstalk)** giữa các cặp dây; mật độ xoắn càng chặt thì khả năng chống nhiễu càng cao.',
-            tag: 'Twisted Pair',
+            tag: 'Media [Ngoài KTHP]',
           },
           {
             id: 'csc10008-c1-fc26',
             question: 'Phân loại các thiết bị Modem, Repeater, Hub, Bridge, Switch, Router theo tầng OSI.',
             answer:
-              '**Tầng 1 (Physical):** Modem, Repeater, Hub. **Tầng 2 (Data Link):** Bridge, Switch. **Tầng 3 (Network):** Router, Brouter *(Switch L3 / VLAN có thể hoạt động L3)*.',
+              '**Tầng 1 (Physical):** Modem `[Ngoài KTHP]`, Repeater, Hub. **Tầng 2 (Data Link):** Bridge, Switch. **Tầng 3 (Network):** Router, Brouter *(Switch L3 / VLAN 802.1Q tách Broadcast Domain)*.',
             tag: 'Network Devices',
           },
           {
             id: 'csc10008-c1-fc27',
-            question: 'Kể tên 3 loại Hub và 3 chế độ chuyển mạch của Switch.',
+            question: 'Kể tên 3 chế độ chuyển mạch của Switch và giải thích vì sao `Dest MAC` đứng trước `Src MAC`.',
             answer:
-              '**3 loại Hub:** Passive Hub (ko khuếch đại), Active Hub (repeater nhiều cổng), Intelligent/Smart Hub (có switching). **3 chế độ Switch:** Store-and-forward, Cut-through (14 byte đầu, ko kiểm lỗi), Fragment-free.',
-            tag: 'Hub & Switch',
+              '**3 chế độ Switch:** (1) **Store-and-forward** (đọc hết, kiểm CRC), (2) **Cut-through** (đọc 14 byte đầu gồm 8B Preamble + 6B Dest MAC rồi đẩy đi ngay, không kiểm lỗi), (3) **Fragment-free** (đọc 64 byte đầu). Đặt `Dest MAC` trước `Src MAC` để Switch đọc ngay địa chỉ đích sớm nhất và tra bảng CAM trong chế độ Cut-through.',
+            tag: 'Switch [Trọng tâm KTHP]',
           },
           {
             id: 'csc10008-c1-fc28',
-            question: 'Thiết bị nào mở rộng CD? Thiết bị nào tách CD? Thiết bị nào tách BD?',
+            question: 'Thiết bị nào tách Broadcast Domain? Thiết bị nào KHÔNG tách Broadcast Domain?',
             answer:
-              '**Mở rộng CD:** Repeater, Hub. **Phân tách CD (không tách BD):** Switch (L2), Bridge. **Phân tách cả CD & BD:** Router, Switch (VLAN / L3).',
-            tag: 'Domains',
+              '**Tách Broadcast Domain:** **Router**, **Switch L2 có chia VLAN (`IEEE 802.1Q`)** và **Switch L3**. **KHÔNG tách Broadcast Domain:** Hub, Repeater, Bridge và Switch L2 mặc định (không chia VLAN).',
+            tag: 'Broadcast Domain',
           },
           {
             id: 'csc10008-c1-fc29',
-            question: 'Một Switch 8 cổng gắn 8 PC (không chia VLAN) có bao nhiêu Collision Domain và Broadcast Domain?',
+            question: 'Một Switch 8 cổng gắn 8 PC (không chia VLAN) vs chia thành 2 VLAN có bao nhiêu Broadcast Domain?',
             answer:
-              '**8 Collision Domains** (mỗi cổng Switch tách 1 miền đụng độ riêng, chạy full-duplex) và **1 Broadcast Domain** (Switch L2 không chặn gói broadcast).',
-            tag: 'Domains',
+              'Không chia VLAN: **1 Broadcast Domain** (tất cả 8 PC nhận gói Broadcast của nhau). Khi chia thành **2 VLAN (`802.1Q`)**: **2 Broadcast Domain** độc lập (gói ARP Broadcast bị cô lập trong từng VLAN). *(Về CD `[Ngoài KTHP]`: mỗi cổng Switch là 1 CD = 8 CD.)*',
+            tag: 'VLAN 802.1Q',
           },
           {
             id: 'csc10008-c1-fc30',
-            question: 'Theo bảng tổng kết Slide 32 (`Thietbimang.pdf`), chọn thiết bị nào để: truyền qua điện thoại, kéo dài cáp, lập mạng không dây, nối nhiều Net?',
+            question: 'Nêu 3 chức năng cốt lõi của bảng CAM (`Content Addressable Memory`) trên Switch và đặc điểm chính của Bridge (`MMT.pdf` tr. 38–39).',
             answer:
-              'Truyền qua điện thoại: **Modem**; Kéo dài dây cáp: **Repeater**; Thiết lập mạng không dây: **AP (Access Point)**; Kết nối nhiều Net: **Router**.',
-            tag: 'Device Selection',
+              '**Switch (bảng CAM `MAC–Port`):** (1) **Self-learning** từ `Source MAC`, (2) **Filtering / Forwarding / Flooding** theo `Destination MAC`, (3) **Loop avoidance** (tránh loop). **Bridge:** nối 2 nhánh vật lý, bảng `MAC–Port` tự động/thủ công, hủy frame nếu đích cùng nhánh, và **không** tìm đường tối ưu.',
+            tag: 'CAM & Bridge',
+          },
+          {
+            id: 'csc10008-c1-fc31',
+            question: 'Cấu tạo của địa chỉ MAC 48-bit và địa chỉ Broadcast MAC là gì?',
+            answer:
+              'MAC dài **48 bit (6 bytes)**: **3 bytes đầu (OUI)** do **IEEE** ấn định cho nhà sản xuất + **3 bytes sau** do nhà sản xuất gán cho từng giao diện mạng. Địa chỉ Broadcast MAC là **`FF:FF:FF:FF:FF:FF`**.',
+            tag: 'MAC Address',
           },
         ],
       },

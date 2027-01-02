@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Award,
+  BookOpen,
   Calendar,
   ChevronDown,
   ChevronUp,
@@ -31,6 +32,8 @@ interface MockExamHubProps {
   exams: MockExam[];
   attempts: MockExamAttempt[];
   initialSubjectFilter?: string | null;
+  hasExamPrepGuide?: (examId: string) => boolean;
+  onOpenExamPrep?: (examId: string) => void;
   onStartExam: (examId: string) => void;
   onReviewAttempt: (examId: string, attemptId: string) => void;
   onDeleteAttempt: (attemptId: string) => void;
@@ -102,6 +105,8 @@ export const MockExamHub: React.FC<MockExamHubProps> = ({
   exams,
   attempts,
   initialSubjectFilter = null,
+  hasExamPrepGuide,
+  onOpenExamPrep,
   onStartExam,
   onReviewAttempt,
   onDeleteAttempt,
@@ -488,11 +493,22 @@ export const MockExamHub: React.FC<MockExamHubProps> = ({
                       <button
                         type="button"
                         onClick={() => onStartExam(exam.id)}
-                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#a7c080]/65 bg-[#a7c080]/20 px-4 py-2.5 text-sm font-semibold text-[#a7c080] transition-colors hover:bg-[#a7c080]/30"
+                        className="inline-flex min-h-[44px] flex-1 min-w-[140px] items-center justify-center gap-2 rounded-xl border border-[#a7c080]/65 bg-[#a7c080]/20 px-4 py-2.5 text-sm font-semibold text-[#a7c080] transition-colors hover:bg-[#a7c080]/30"
                       >
                         <Play className="h-4 w-4 fill-current shrink-0" aria-hidden="true" />
                         <span>Bắt đầu thi thử</span>
                       </button>
+
+                      {hasExamPrepGuide?.(exam.id) && onOpenExamPrep && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenExamPrep(exam.id)}
+                          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#7fbbb3]/55 bg-[#7fbbb3]/15 px-3.5 py-2.5 text-sm font-semibold text-[#7fbbb3] transition-colors hover:bg-[#7fbbb3]/25"
+                        >
+                          <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>Ôn lý thuyết</span>
+                        </button>
+                      )}
 
                       {examAttempts.length > 0 && (
                         <button

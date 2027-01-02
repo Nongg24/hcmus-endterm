@@ -24,6 +24,7 @@ import {
   getMockExamById,
   getMockExamCountBySubject,
 } from './data/mockExams';
+import { getExamPrepGuide, hasExamPrepGuide } from './data/examPrep';
 import {
   ROADMAP_EXCLUDED_POLITICS_CODES,
   ROADMAP_PHASES,
@@ -49,7 +50,12 @@ type AppRoute =
   | { view: 'roadmap' }
   | { view: 'topic'; topicId: string }
   | { view: 'exams'; subjectCode: string | null }
-  | { view: 'exam'; examId: string; attemptId: string | null };
+  | {
+      view: 'exam';
+      examId: string;
+      attemptId: string | null;
+      startInPrep?: boolean;
+    };
 
 function parseRouteFromHash(): AppRoute {
   const hash = window.location.hash || '';
@@ -72,7 +78,13 @@ function parseRouteFromHash(): AppRoute {
     if (getMockExamById(examId)) {
       const params = new URLSearchParams(examMatch[2] ?? '');
       const attemptId = params.get('attempt');
-      return { view: 'exam', examId, attemptId: attemptId || null };
+      const startInPrep = !attemptId && params.get('prep') === '1';
+      return {
+        view: 'exam',
+        examId,
+        attemptId: attemptId || null,
+        startInPrep,
+      };
     }
   }
 
@@ -227,12 +239,19 @@ export const App: React.FC = () => {
   }, []);
 
   const navigateToExam = useCallback(
-    (examId: string, attemptId: string | null = null) => {
+    (
+      examId: string,
+      attemptId: string | null = null,
+      opts?: { prep?: boolean }
+    ) => {
       if (!getMockExamById(examId)) return;
-      setRoute({ view: 'exam', examId, attemptId });
+      const startInPrep = !attemptId && Boolean(opts?.prep);
+      setRoute({ view: 'exam', examId, attemptId, startInPrep });
       setHighlightExampleId(null);
       const targetHash = attemptId
         ? `#exam/${encodeURIComponent(examId)}?attempt=${encodeURIComponent(attemptId)}`
+        : startInPrep
+        ? `#exam/${encodeURIComponent(examId)}?prep=1`
         : `#exam/${encodeURIComponent(examId)}`;
       if (window.location.hash !== targetHash) {
         window.location.hash = targetHash;
@@ -245,7 +264,12 @@ export const App: React.FC = () => {
   const handleRecordMockAttempt = useCallback(
     (attempt: MockExamAttempt) => {
       recordMockExamAttempt(attempt);
-      setRoute({ view: 'exam', examId: attempt.examId, attemptId: attempt.id });
+      setRoute({
+        view: 'exam',
+        examId: attempt.examId,
+        attemptId: attempt.id,
+        startInPrep: false,
+      });
       const reviewHash = `#exam/${encodeURIComponent(attempt.examId)}?attempt=${encodeURIComponent(attempt.id)}`;
       window.history.replaceState(null, '', reviewHash);
     },
@@ -253,9 +277,15 @@ export const App: React.FC = () => {
   );
 
   const handleStartFreshMockAttempt = useCallback((examId: string) => {
-    setRoute({ view: 'exam', examId, attemptId: null });
+    setRoute({ view: 'exam', examId, attemptId: null, startInPrep: false });
     const freshHash = `#exam/${encodeURIComponent(examId)}`;
     window.history.replaceState(null, '', freshHash);
+  }, []);
+
+  const handleExitPrepMode = useCallback((examId: string) => {
+    setRoute({ view: 'exam', examId, attemptId: null, startInPrep: false });
+    const takingHash = `#exam/${encodeURIComponent(examId)}`;
+    window.history.replaceState(null, '', takingHash);
   }, []);
 
   const handleSelectSearchItem = useCallback(
@@ -303,7 +333,14 @@ export const App: React.FC = () => {
     const initialAttempt = route.attemptId
       ? store.mockExamAttempts.find((a) => a.id === route.attemptId) ?? null
       : null;
-    return { exam, subject, initialAttempt };
+    const prepGuide = getExamPrepGuide(exam.id);
+    return {
+      exam,
+      subject,
+      initialAttempt,
+      prepGuide,
+      startInPrep: Boolean(route.startInPrep),
+    };
   }, [route, store.mockExamAttempts]);
 
   // Flat topic order for Prev / Next navigation
@@ -542,6 +579,11 @@ export const App: React.FC = () => {
               exam={activeMockExamBundle.exam}
               subject={activeMockExamBundle.subject}
               initialAttempt={activeMockExamBundle.initialAttempt}
+              prepGuide={activeMockExamBundle.prepGuide}
+              initialPrepMode={activeMockExamBundle.startInPrep}
+              onExitPrepMode={() =>
+                handleExitPrepMode(activeMockExamBundle.exam.id)
+              }
               onRecordAttempt={handleRecordMockAttempt}
               onUpdateAttempt={updateMockExamAttempt}
               onStartFreshAttempt={() =>
@@ -570,6 +612,10 @@ export const App: React.FC = () => {
               exams={MOCK_EXAMS}
               attempts={store.mockExamAttempts}
               initialSubjectFilter={route.subjectCode}
+              hasExamPrepGuide={hasExamPrepGuide}
+              onOpenExamPrep={(examId) =>
+                navigateToExam(examId, null, { prep: true })
+              }
               onStartExam={(examId) => navigateToExam(examId)}
               onReviewAttempt={(examId, attemptId) =>
                 navigateToExam(examId, attemptId)

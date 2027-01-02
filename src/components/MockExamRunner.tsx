@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
+  BookOpen,
   Brain,
   CheckCircle2,
   CheckSquare,
@@ -28,6 +29,7 @@ import {
 } from 'lucide-react';
 import type {
   EverforestAccent,
+  ExamPrepGuide,
   MockExam,
   MockExamAttempt,
   MockExamQuestion,
@@ -38,12 +40,16 @@ import { MathText } from './MathText';
 import { CodeBlock } from './CodeBlock';
 import { DiagramBlock } from './DiagramBlock';
 import { ContentRenderer } from './ContentRenderer';
+import { ExamPrepPanel } from './ExamPrepPanel';
 import { isShortAnswerCorrect } from '../utils/examGrading';
 
 interface MockExamRunnerProps {
   exam: MockExam;
   subject: Subject;
   initialAttempt?: MockExamAttempt | null;
+  prepGuide?: ExamPrepGuide;
+  initialPrepMode?: boolean;
+  onExitPrepMode?: () => void;
   onRecordAttempt: (attempt: MockExamAttempt) => void;
   onUpdateAttempt: (attempt: MockExamAttempt) => void;
   onStartFreshAttempt?: () => void;
@@ -185,6 +191,9 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
   exam,
   subject,
   initialAttempt = null,
+  prepGuide,
+  initialPrepMode = false,
+  onExitPrepMode,
   onRecordAttempt,
   onUpdateAttempt,
   onStartFreshAttempt,
@@ -193,9 +202,14 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
 }) => {
   const totalDurationSec = Math.max(60, exam.durationMinutes * 60);
 
-  const [mode, setMode] = useState<'taking' | 'review'>(
-    initialAttempt ? 'review' : 'taking'
+  const [mode, setMode] = useState<'prep' | 'taking' | 'review'>(() =>
+    initialAttempt
+      ? 'review'
+      : initialPrepMode && prepGuide
+      ? 'prep'
+      : 'taking'
   );
+  const [showEmbeddedPrep, setShowEmbeddedPrep] = useState(false);
   const [activeAttempt, setActiveAttempt] = useState<MockExamAttempt | null>(
     initialAttempt
   );
@@ -266,10 +280,11 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
     [exam.questions]
   );
 
-  // Sync state when switching exam or opening a specific saved attempt
+  // Sync state when switching exam, toggling prep route, or opening a saved attempt
   useEffect(() => {
     const examChanged = prevExamIdRef.current !== exam.id;
     prevExamIdRef.current = exam.id;
+    const shouldStartPrep = !initialAttempt && initialPrepMode && Boolean(prepGuide);
 
     if (initialAttempt && initialAttempt.examId === exam.id) {
       if (!examChanged && activeAttemptRef.current?.id === initialAttempt.id && mode === 'review') {
@@ -300,10 +315,37 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
       setFlagged({});
       setRevealedQuestions({});
       setShowInstructions(false);
+      setShowEmbeddedPrep(false);
       setIsSubmitModalOpen(false);
       const allOpen: Record<string, boolean> = {};
       for (const q of exam.questions) allOpen[q.id] = true;
       setExpandedSolutions(allOpen);
+    } else if (shouldStartPrep) {
+      if (!examChanged && mode === 'prep') {
+        return;
+      }
+      activeAttemptRef.current = null;
+      answersRef.current = {};
+      shortAnswersRef.current = {};
+      writtenScoresRef.current = {};
+      checkedRubricsRef.current = {};
+      revealedQuestionsRef.current = {};
+      setMode('prep');
+      setActiveAttempt(null);
+      setRemainingSeconds(totalDurationSec);
+      setIsPaused(false);
+      setIsTimeUp(false);
+      setAnswers({});
+      setShortAnswers({});
+      setWrittenNotes({});
+      setWrittenScores({});
+      setCheckedRubrics({});
+      setFlagged({});
+      setRevealedQuestions({});
+      setShowInstructions(true);
+      setShowEmbeddedPrep(false);
+      setIsSubmitModalOpen(false);
+      setExpandedSolutions({});
     } else if (examChanged || mode !== 'taking') {
       activeAttemptRef.current = null;
       answersRef.current = {};
@@ -324,10 +366,11 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
       setFlagged({});
       setRevealedQuestions({});
       setShowInstructions(true);
+      setShowEmbeddedPrep(false);
       setIsSubmitModalOpen(false);
       setExpandedSolutions({});
     }
-  }, [exam.id, initialAttempt?.id, totalDurationSec]);
+  }, [exam.id, initialAttempt?.id, initialPrepMode, Boolean(prepGuide), totalDurationSec]);
 
   // Countdown timer tick while taking exam
   useEffect(() => {
@@ -529,6 +572,32 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleStartFromPrep = () => {
+    activeAttemptRef.current = null;
+    answersRef.current = {};
+    shortAnswersRef.current = {};
+    writtenScoresRef.current = {};
+    checkedRubricsRef.current = {};
+    revealedQuestionsRef.current = {};
+    setRemainingSeconds(totalDurationSec);
+    setIsPaused(false);
+    setIsTimeUp(false);
+    setAnswers({});
+    setShortAnswers({});
+    setWrittenNotes({});
+    setWrittenScores({});
+    setCheckedRubrics({});
+    setFlagged({});
+    setRevealedQuestions({});
+    setExpandedSolutions({});
+    setShowEmbeddedPrep(false);
+    setShowInstructions(true);
+    setIsSubmitModalOpen(false);
+    setMode('taking');
+    onExitPrepMode?.();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleRetakeExam = () => {
     activeAttemptRef.current = null;
     answersRef.current = {};
@@ -548,6 +617,7 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
     setCheckedRubrics({});
     setFlagged({});
     setRevealedQuestions({});
+    setShowEmbeddedPrep(false);
     setExpandedSolutions({});
     setIsSubmitModalOpen(false);
     onStartFreshAttempt?.();
@@ -779,7 +849,26 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {mode === 'taking' ? (
+            {mode === 'prep' ? (
+              <>
+                <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#7fbbb3]/50 bg-[#7fbbb3]/15 px-2.5 sm:px-3 font-mono text-xs font-semibold text-[#7fbbb3]">
+                  <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>
+                    <span className="hidden sm:inline">Chưa bấm giờ · </span>
+                    {exam.durationMinutes}:00
+                  </span>
+                </span>
+
+                <button
+                  type="button"
+                  onClick={handleStartFromPrep}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#a7c080] bg-[#a7c080] px-3 sm:px-4 font-mono text-xs sm:text-sm font-bold text-[#1e2326] transition-opacity hover:opacity-90"
+                >
+                  <Play className="h-4 w-4 fill-current shrink-0" aria-hidden="true" />
+                  <span>Bắt đầu làm bài</span>
+                </button>
+              </>
+            ) : mode === 'taking' ? (
               <>
                 {/* Live Timer */}
                 <div
@@ -867,7 +956,18 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
         </div>
       </div>
 
-      {/* Main Content + Desktop Right Navigator */}
+      {/* Standalone Pre-Exam Theory Mode OR Main Content + Desktop Right Navigator */}
+      {mode === 'prep' && prepGuide ? (
+        <div className="mx-auto w-full max-w-4xl min-w-0 px-3.5 py-5 sm:px-6">
+          <ExamPrepPanel
+            guide={prepGuide}
+            exam={exam}
+            variant="standalone"
+            onSelectTopic={onSelectTopic}
+            onStartTimedExam={handleStartFromPrep}
+          />
+        </div>
+      ) : (
       <div className="mx-auto flex w-full max-w-7xl min-w-0 items-start gap-6 px-3.5 py-5 sm:px-6">
         {/* Left/Main Exam Column */}
         <div className="min-w-0 max-w-full flex-1 space-y-5">
@@ -1110,6 +1210,51 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                     </li>
                   ))}
                 </ul>
+              )}
+            </section>
+          )}
+
+          {/* Embedded Pre-Exam Theory Reference Accordion (collapsed by default) */}
+          {prepGuide && (
+            <section className="rounded-xl border border-[#7fbbb3]/45 bg-[#2e383c]/85 overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setShowEmbeddedPrep((prev) => !prev)}
+                aria-expanded={showEmbeddedPrep}
+                className="flex min-h-[44px] w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-semibold text-[#e5dcc5] transition-colors hover:bg-[#374145]/50"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <BookOpen
+                    className="h-4 w-4 shrink-0 text-[#7fbbb3]"
+                    aria-hidden="true"
+                  />
+                  <span className="min-w-0 break-words [overflow-wrap:anywhere]">
+                    Lý thuyết ôn nhanh gắn với đề này ({prepGuide.items.length}{' '}
+                    trọng tâm · ~{prepGuide.estimatedMinutes}p)
+                  </span>
+                </span>
+                {showEmbeddedPrep ? (
+                  <ChevronUp
+                    className="h-4 w-4 shrink-0 text-[#9da9a0]"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <ChevronDown
+                    className="h-4 w-4 shrink-0 text-[#9da9a0]"
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+
+              {showEmbeddedPrep && (
+                <div className="border-t border-[#495156]/70 p-3.5 sm:p-4">
+                  <ExamPrepPanel
+                    guide={prepGuide}
+                    exam={exam}
+                    variant="embedded"
+                    onSelectTopic={onSelectTopic}
+                  />
+                </div>
               )}
             </section>
           )}
@@ -1839,9 +1984,10 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
           </div>
         </aside>
       </div>
+      )}
 
       {/* Mobile / Tablet Question Palette Slide-Over Sheet */}
-      {isMobilePaletteOpen && (
+      {mode !== 'prep' && isMobilePaletteOpen && (
         <div
           className="fixed inset-0 z-50 flex justify-end xl:hidden"
           role="dialog"

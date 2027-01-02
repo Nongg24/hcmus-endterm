@@ -39,6 +39,17 @@ export default defineConfig({
             return 'data-mock-exams';
           }
 
+          // Per-subject exam prep guide chunks (scales cleanly across subjects)
+          const examPrepSubjectMatch = /\/src\/data\/examPrep\/([A-Za-z]{3}\d{5})(?:\.ts|\/)/.exec(
+            normalized
+          );
+          if (examPrepSubjectMatch) {
+            return `data-exam-prep-${examPrepSubjectMatch[1].toLowerCase()}`;
+          }
+          if (normalized.includes('/src/data/examPrep/')) {
+            return 'data-exam-prep';
+          }
+
           // Per-subject data chunks (scales cleanly as each subject's theory is ingested)
           if (normalized.endsWith('/src/data/schedule.ts')) {
             return 'data-schedule';

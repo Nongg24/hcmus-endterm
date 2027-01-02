@@ -13,7 +13,7 @@ export const csc10008Part2Chapters: Chapter[] = [
         id: 'CSC10008-c2-t1',
         title: 'Kiến trúc Ứng dụng Mạng (Client–Server, P2P), Socket & Dịch vụ Giao vận',
         summary:
-          'Mục tiêu tầng Ứng dụng, định danh tiến trình (IP + Port), so sánh Client–Server vs P2P cùng công thức thời gian phân phối tệp, BitTorrent/DASH/CDN, yêu cầu dịch vụ TCP vs UDP và vòng đời lập trình Socket.',
+          'Trọng tâm KTHP tầng Ứng dụng: định danh tiến trình (IP + Port 16-bit 0–65535 và 3 dải Well-known/Registered/Ephemeral), 6 dịch vụ tiêu biểu theo MMT.pdf tr. 12 ánh xạ TCP vs UDP, bảng Master Ports chuẩn, so sánh Client–Server vs P2P cùng công thức thời gian phân phối tệp, BitTorrent/DASH/CDN và vòng đời lập trình Socket.',
         keywords: [
           'application layer',
           'client-server',
@@ -21,10 +21,14 @@ export const csc10008Part2Chapters: Chapter[] = [
           'p2p',
           'process',
           'port',
+          'well-known port',
+          'registered port',
+          'ephemeral port',
           'socket',
           'stream socket',
           'datagram socket',
           'tcp vs udp',
+          '6 dịch vụ application',
           'file distribution time',
           'bittorrent',
           'dash',
@@ -35,12 +39,12 @@ export const csc10008Part2Chapters: Chapter[] = [
         coreTheory: [
           {
             type: 'bullets',
-            title: '1. Mục tiêu Tầng Ứng dụng & Định danh Tiến trình (Process Addressing)',
+            title: '1. [Trọng tâm KTHP] Mục tiêu Tầng Ứng dụng, Định danh Tiến trình & 3 Dải Port 16-bit',
             items: [
               '**Mục tiêu (Slide `05 - Application Layer`):** Cung cấp trực tiếp các dịch vụ mạng cho người dùng cuối chạy trên các thiết bị đầu cuối (*End Systems*), bao gồm: **E-mail, Web, Instant Message, Telnet, SSH, FTP, P2P file sharing, Networked Games, Video conference**. Trong mô hình TCP/IP, tầng Ứng dụng đảm nhận gộp vai trò của 3 tầng trên cùng trong OSI (*Application, Presentation, Session*).',
               '**Tiến trình (Process) và Tiểu trình (Thread):** *Process* là chương trình đang chạy trên một host; *Thread* là luồng thực thi bên trong tiến trình. Hai tiến trình trên cùng một máy trao đổi qua cơ chế liên tiến trình của hệ điều hành (*shared memory / message passing*), còn trên hai máy khác nhau phải giao tiếp qua mạng bằng **Socket**.',
-              '**Địa chỉ định danh tiến trình (Process Identifier):** Để một tiến trình nhận được thông điệp chính xác qua mạng, cần đủ **2 thành phần**: **Địa chỉ IP** (định danh máy chủ — 32-bit với IPv4) và **Số hiệu cổng (Port number — 16-bit)** định danh tiến trình đích trên máy đó.',
-              '**Phân loại 3 dải Port (16-bit: `0` đến `65535`):** `0–1023` là **Port chuẩn (Well-known ports)** dành cho dịch vụ hệ thống (HTTP `80`, SMTP `25`, DNS `53`...); `1024–49151` là **Port cố định đăng ký trước (Registered ports)**; `49152–65535` là **Port linh động (Dynamic / Ephemeral ports)** cấp tạm cho tiến trình Client.',
+              '**Địa chỉ định danh tiến trình (Process Identifier — Trọng tâm `Ques.pdf`):** Để một tiến trình nhận được thông điệp chính xác qua mạng, cần đủ **2 thành phần**: **Địa chỉ IP** (định danh máy chủ — 32-bit với IPv4) và **Số hiệu cổng (Port number — 16-bit, giá trị `0` đến `65535`)** định danh tiến trình đích trên máy đó.',
+              '**Phân loại 3 dải Port 16-bit (`0–65535`, `MMT.pdf` tr. 11):**\n  • **`0–1023` — Well-known Ports (Port chuẩn):** Dành cho dịch vụ hệ thống chuẩn hóa (`FTP 20/21`, `SSH 22`, `Telnet 23`, `SMTP 25`, `DNS 53`, `DHCP 67/68`, `HTTP 80`, `POP3 110`, `IMAP 143`, `HTTPS 443`).\n  • **`1024–49151` — Registered Ports (Port cố định đăng ký trước):** Dành cho các ứng dụng/dịch vụ người dùng đã đăng ký.\n  • **`49152–65535` — Ephemeral / Dynamic Ports (Port linh động):** Hệ điều hành cấp tạm thời cho tiến trình Client khi khởi tạo kết nối.',
             ],
           },
           {
@@ -114,7 +118,56 @@ D_{\text{P2P}} &\ge \max\left\{\frac{F}{u_s},\ \frac{F}{d_{\min}},\ \frac{NF}{u_
           },
           {
             type: 'table',
-            title: '6. Bảng Tra nhanh Master Ports các Giao thức Tầng Ứng dụng (Phải thuộc 100%)',
+            title: '5b. [Trọng tâm KTHP] 6 Dịch vụ Tầng Application Tiêu biểu ↔ Yêu cầu Dịch vụ ↔ TCP vs UDP (MMT.pdf tr. 12)',
+            headers: ['STT & Dịch vụ (MMT.pdf tr. 12)', 'Yêu cầu dịch vụ (Mất dữ liệu · Thời gian)', 'TCP', 'UDP', 'Port & Lưu ý KTHP'],
+            rows: [
+              [
+                '**1. Web (`HTTP`, `HTTPS`)**',
+                'Không chấp nhận mất · Thông lượng tùy biến · Không yêu cầu thời gian cứng',
+                '**Dùng TCP**',
+                '*Không (mặc định)*',
+                'Port `80` / `443` *(riêng **HTTP/3** dùng **QUIC trên UDP `443`**!)*',
+              ],
+              [
+                '**2. Email (`SMTP`, `IMAP`, `POP3`)**',
+                'Không chấp nhận mất · Thông lượng tùy biến · Không yêu cầu thời gian',
+                '**Dùng TCP**',
+                'Không',
+                'SMTP `25` (`587/465`), POP3 `110`, IMAP `143`',
+              ],
+              [
+                '**3. Truyền file (`FTP`)**',
+                'Không chấp nhận mất · Thông lượng tùy biến · Không yêu cầu thời gian',
+                '**Dùng TCP**',
+                'Không',
+                'Port `21` (Control) & `20` (Data — Active), out-of-band, stateful',
+              ],
+              [
+                '**4. Voice/Video (`VoIP`, `Streaming`)**',
+                'Chấp nhận mất ít · Thông lượng cao · Nhạy thời gian (`< 100 ms` real-time / vài giây livestream)',
+                'Không *(ưu tiên UDP)*',
+                '**Dùng UDP**',
+                'Ưu tiên độ trễ thấp, không bắt tay 3 bước *(streaming lưu trữ DASH có thể dùng HTTP/TCP)*',
+              ],
+              [
+                '**5. Game online**',
+                'Chấp nhận mất ít · Thông lượng `kbps+` · Nhạy thời gian (`< 100 ms`)',
+                'Không',
+                '**Dùng UDP**',
+                'Cập nhật trạng thái nhanh, không bị nghẽn do truyền lại TCP',
+              ],
+              [
+                '**6. DNS (`Domain Name System`)**',
+                'Truy vấn ngắn gọn, cần phản hồi nhanh độ trễ thấp',
+                '*Chỉ Zone Transfer / gói lớn*',
+                '**Dùng UDP** *(mặc định)*',
+                '**UDP `53`** cho truy vấn thường; **TCP `53`** cho Zone Transfer / gói phản hồi lớn',
+              ],
+            ],
+          },
+          {
+            type: 'table',
+            title: '6. [Trọng tâm KTHP] Bảng Tra nhanh Master Ports các Giao thức Tầng Ứng dụng (Phải thuộc 100%)',
             headers: ['Giao thức', 'Port mặc định', 'Tầng Giao vận', 'Chức năng cốt lõi'],
             rows: [
               ['**FTP**', '`21` (Control), `20` (Data — Active)', 'TCP', 'Truyền tệp giữa Client và Server (out-of-band, stateful)'],
@@ -192,6 +245,10 @@ D_{\text{P2P}} &\ge \max\left\{\frac{F}{u_s},\ \frac{F}{d_{\min}},\ \frac{NF}{u_
             },
           ],
           patterns: [
+            {
+              signal: '[Trọng tâm KTHP] Đề hỏi phân loại 6 dịch vụ tầng Application theo `MMT.pdf` tr. 12 dùng **TCP** hay **UDP**.',
+              method: 'Nhớ nhanh nhóm **3–3**: **TCP** = `Web (HTTP/HTTPS)`, `Email (SMTP/IMAP/POP3)`, `Truyền file (FTP)` (không chấp nhận mất dữ liệu); **UDP** = `Voice/Video (VoIP, Streaming)`, `Game online`, `DNS` (ưu tiên tốc độ/độ trễ thấp; ngoại lệ nhớ thêm: HTTP/3 dùng QUIC/UDP 443, DNS Zone Transfer dùng TCP 53).',
+            },
             {
               signal: 'Đề hỏi dịch vụ nào TCP KHÔNG đảm bảo / khác biệt dịch vụ TCP vs UDP.',
               method: 'Loại ngay các phương án nói về tin cậy/thứ tự/flow/congestion control; chọn phương án nhắc đến **băng thông tối thiểu (throughput), giới hạn thời gian trễ (timing), hoặc mã hóa bảo mật (security)**.',
@@ -364,9 +421,10 @@ D_{\text{P2P}} &= \max\left\{\frac{F}{u_s},\ \frac{F}{d_{\min}},\ \frac{NF}{u_s 
           },
         ],
         quickChecklist: [
+          '[Trọng tâm KTHP] Thuộc bảng 6 dịch vụ tầng Application theo `MMT.pdf` tr. 12 ↔ TCP vs UDP: **TCP** (`Web HTTP/HTTPS`, `Email SMTP/IMAP/POP3`, `FTP`) vs **UDP** (`Voice/Video VoIP/Streaming`, `Game online`, `DNS query` — ngoại lệ HTTP/3 QUIC/UDP 443, DNS Zone Transfer TCP 53).',
+          '[Trọng tâm KTHP] Thuộc 3 dải Port 16-bit (`0–1023` Well-known, `1024–49151` Registered, `49152–65535` Ephemeral) và bảng Master Ports: FTP `20/21`, SSH `22`, Telnet `23`, SMTP `25`, DNS `53`, DHCP `67/68`, HTTP `80`, POP3 `110`, IMAP `143`, HTTPS `443`.',
           'Phân biệt chính xác 2 kiến trúc Client–Server và P2P (đặc biệt: Client luôn khởi tạo kết nối; P2P có tính tự mở rộng).',
-          'Thuộc và tính nhanh công thức thời gian phân phối tệp $D_{\\text{cs}}$ và $D_{\\text{P2P}}$ (nhớ đổi Byte → bit bằng cách nhân 8).',
-          'Thuộc bảng Master Ports: FTP `20/21`, SSH `22`, Telnet `23`, SMTP `25`, DNS `53`, DHCP `67/68`, HTTP `80`, POP3 `110`, IMAP `143`, HTTPS `443`.',
+          String.raw`Thuộc và tính nhanh công thức thời gian phân phối tệp $D_{\text{cs}}$ và $D_{\text{P2P}}$ (nhớ đổi Byte $\to$ bit bằng cách nhân 8).`,
           'Nhớ 3 dịch vụ TCP KHÔNG cung cấp: Timing, Minimum Throughput, Security.',
           'Phân biệt trình tự hàm Socket TCP Server (`socket–bind–listen–accept`) với TCP Client và UDP (`sendto/recvfrom`).',
         ],
@@ -419,6 +477,13 @@ D_{\text{P2P}} &= \max\left\{\frac{F}{u_s},\ \frac{F}{d_{\min}},\ \frac{NF}{u_s 
               '**Dynamic, Adaptive Streaming over HTTP**. Chính **Client** (trình phát phía người dùng) đo băng thông khả dụng và chủ động chọn mức bitrate + URL máy chủ để tải từng chunk video.',
             tag: 'Streaming',
           },
+          {
+            id: 'csc10008-c2-fc7b',
+            question: 'Liệt kê 6 dịch vụ tầng Application tiêu biểu theo `MMT.pdf` tr. 12 và cho biết dịch vụ nào chạy TCP, dịch vụ nào chạy UDP.',
+            answer:
+              '**3 dịch vụ chạy TCP:** (1) **Web** (`HTTP/HTTPS` — riêng HTTP/3 dùng QUIC/UDP 443), (2) **Email** (`SMTP/IMAP/POP3`), (3) **Truyền file** (`FTP`).\n**3 dịch vụ chạy UDP:** (4) **Voice/Video** (`VoIP, Streaming`), (5) **Game online**, (6) **DNS** (`UDP 53` cho truy vấn thường; `TCP 53` cho Zone Transfer).',
+            tag: '6 Dịch vụ [KTHP]',
+          },
         ],
       },
 
@@ -429,11 +494,13 @@ D_{\text{P2P}} &= \max\left\{\frac{F}{u_s},\ \frac{F}{d_{\min}},\ \frac{NF}{u_s 
         id: 'CSC10008-c2-t2',
         title: 'Web, HTTP (1.0/1.1/2/3), Cookies, Web Cache (Proxy) & Firewall',
         summary:
-          'Cơ chế Non-persistent vs Persistent HTTP và công thức tính RTT, định dạng bản tin Request/Response, Methods (trọng tâm GET/POST) & Status Codes, Cookies và vấn đề an toàn mạng, Web Caching (Conditional GET, tính độ trễ) và phân biệt Firewall – Proxy – NAT.',
+          'Trọng tâm KTHP Web & HTTP: HTTP/1.0 vs HTTP/1.1 vs HTTP/2 vs HTTP/3 & HTTPS (TLS/SSL, port 443), Non-persistent vs Persistent HTTP (công thức RTT), Stateful vs Stateless (Cookie / Session / Token & An toàn mạng), Methods (GET/POST/HEAD/PUT/PATCH/DELETE) & Status Codes, Web Cache (Conditional GET: If-Modified-Since & 304 Not Modified), và so sánh sắc nét Firewall (L3/L4 vs L7) – Proxy (Forward/Reverse/Transparent) – Web Cache – NAT.',
         keywords: [
           'http',
           'https',
+          'tls/ssl',
           'stateless',
+          'stateful vs stateless',
           'non-persistent http',
           'persistent http',
           'rtt',
@@ -441,25 +508,31 @@ D_{\text{P2P}} &= \max\left\{\frac{F}{u_s},\ \frac{F}{d_{\min}},\ \frac{NF}{u_s 
           'http post',
           'status code',
           'cookies',
+          'session',
+          'token',
           'an toàn mạng',
           'web cache',
           'proxy server',
+          'forward proxy',
+          'reverse proxy',
           'transparent proxy',
           'conditional get',
           'if-modified-since',
           '304 not modified',
           'firewall',
+          'packet-filtering firewall',
+          'application firewall',
           'http/2',
           'http/3',
         ],
         coreTheory: [
           {
             type: 'bullets',
-            title: '1. Trang Web, URL và Bản chất Giao thức HTTP',
+            title: '1. [Trọng tâm KTHP] Trang Web, HTTP/HTTPS (443) & Bản chất Stateless vs Stateful (MMT.pdf tr. 12–13)',
             items: [
               '**Trang Web & Object:** Một trang web bao gồm nhiều **object** (tệp HTML cơ sở, ảnh JPEG/PNG, CSS, JavaScript, âm thanh...) lưu trên Web Server. Mỗi object được định danh bằng một **URL** gồm `host name` + `path name` (VD: `www.someschool.edu/someDept/pic.gif`).',
-              '**HTTP (HyperText Transfer Protocol):** Giao thức tầng Ứng dụng theo mô hình **Client–Server** (trình duyệt gửi HTTP Request, Web Server trả HTTP Response), hoạt động theo kiểu **Pull protocol**, sử dụng **TCP port `80`** (bản bảo mật **HTTPS** = HTTP + TLS/SSL dùng port **`443`**).',
-              '**HTTP là giao thức phi trạng thái (Stateless):** Server **không** lưu trữ thông tin về các request trước đó của client. Lý do thiết kế: giao thức đơn giản, dễ quản lý, mở rộng tốt (vì mô hình stateful rất phức tạp khi khôi phục và dễ mất đồng bộ khi client hoặc server bị sập). Để duy trì trạng thái đăng nhập/giỏ hàng, ứng dụng Web dùng **Cookies, Sessions hoặc Tokens**.',
+              '**HTTP & HTTPS (`MMT.pdf` tr. 13–14):** **HTTP** (*HyperText Transfer Protocol*) thuộc tầng Application theo mô hình **Client–Server** và kiểu **Pull protocol**, dùng **TCP port `80`**. **HTTPS** = **HTTP + TLS/SSL** (mặc định **port `443`**; TCP cho HTTP/1.1 & HTTP/2, UDP/QUIC cho HTTP/3) nhằm **mã hóa dữ liệu đầu-cuối**, xác thực máy chủ qua chứng chỉ số và chống nghe lén/giả mạo.',
+              '**Stateful vs Stateless — Vì sao HTTP chọn Stateless? (`MMT.pdf` tr. 13):**\n  • **HTTP là phi trạng thái (*Stateless*):** Mỗi request độc lập, Server **không** tự lưu lịch sử các request trước đó của Client → giúp giao thức **đơn giản, dễ quản lý, tăng tính mở rộng**.\n  • **Nhược điểm của mô hình *Stateful*:** Nếu Server giữ trạng thái kết nối ứng dụng, việc **khôi phục trạng thái rất khó** và **dễ mất đồng bộ** khi Client hoặc Server gặp sự cố/sập nguồn.\n  • **Duy trì trạng thái ở tầng ứng dụng:** Vì HTTP gốc stateless, ứng dụng Web bổ sung trạng thái đăng nhập/giỏ hàng bằng **Cookies** (lưu mã định danh ở trình duyệt), **Sessions** (lưu phiên trên Server, gắn qua Session ID trong Cookie) hoặc **Tokens** (như JWT gửi trong header `Authorization`).',
             ],
           },
           {
@@ -542,7 +615,7 @@ Content-Type: text/html <CR><LF>
           },
           {
             type: 'bullets',
-            title: '5. Cookies (4 thành phần) & Vấn đề An toàn mạng (Trọng tâm ôn thi)',
+            title: '5. [Trọng tâm KTHP] Cookies (4 thành phần), Session/Token & Vấn đề An toàn mạng',
             items: [
               '**4 thành phần của cơ chế Cookie:** (1) Dòng header **`Set-Cookie:`** trong bản tin HTTP Response từ Server; (2) Dòng header **`Cookie:`** tự động đính kèm trong các HTTP Request kế tiếp từ trình duyệt; (3) **Tệp cookie** lưu trên máy người dùng do trình duyệt quản lý; (4) **Cơ sở dữ liệu (Back-end database)** tại Website ánh xạ mã định danh cookie tới hồ sơ người dùng.',
               '**Công dụng:** Xác thực phiên đăng nhập (*authorization*), giỏ hàng trực tuyến (*shopping carts*), gợi ý cá nhân hóa, giữ trạng thái phiên trên nền HTTP stateless.',
@@ -551,12 +624,47 @@ Content-Type: text/html <CR><LF>
           },
           {
             type: 'bullets',
-            title: '6. Web Cache (Proxy Server), Conditional GET & Tiến hóa HTTP/2 – HTTP/3',
+            title: '6. [Trọng tâm KTHP] Web Cache (Proxy Server) & Conditional GET (`If-Modified-Since` → `304 Not Modified`)',
             items: [
-              '**Web Cache (Proxy Server):** Máy chủ trung gian lưu bản sao các đối tượng HTTP được truy cập gần đây. Proxy đồng thời là **Server** đối với trình duyệt Client và là **Client** đối với Origin Server (khi xảy ra *cache miss*). **2 lợi ích lớn:** (1) giảm thời gian phản hồi cho Client, (2) giảm mạnh lưu lượng trên đường truyền truy cập (access link) ra Internet.',
-              '**Conditional GET (Kiểm tra tính mới của Cache):** Proxy gửi gói `GET` kèm dòng header **`If-Modified-Since: <date>`** tới Origin Server. Nếu đối tượng chưa thay đổi sau mốc thời gian đó, Origin Server trả về **`HTTP/1.1 304 Not Modified`** (không gửi lại phần dữ liệu object); ngược lại trả **`200 OK`** kèm bản mới.',
-              '**HTTP/2:** Vẫn chạy trên TCP nhưng chia các đối tượng thành nhiều **frame** nhỏ truyền xen kẽ (*multiplexing*) và cho phép gán độ ưu tiên, giảm hiện tượng tắc nghẽn đầu hàng (**Head-of-Line — HOL blocking**) ở tầng ứng dụng.',
-              '**HTTP/3:** Chuyển xuống chạy trên giao thức **QUIC** (xây dựng trên nền **UDP**), tích hợp sẵn bảo mật TLS, giảm độ trễ thiết lập kết nối và khắc phục hoàn toàn HOL blocking ở tầng giao vận.',
+              '**Web Cache (Proxy Server):** Máy chủ trung gian lưu bản sao các đối tượng HTTP được truy cập gần đây. Proxy đồng thời là **Server** đối với trình duyệt Client và là **Client** đối với Origin Server (khi xảy ra *cache miss*). **2 lợi ích lớn (`MMT.pdf` tr. 14):** (1) giảm thời gian phản hồi cho Client, (2) giảm mạnh lưu lượng (*traffic*) trên đường truyền truy cập (access link) ra Internet.',
+              '**Conditional GET (Kiểm tra tính mới của Cache):** Proxy gửi gói `GET` kèm dòng header **`If-Modified-Since: <date>`** tới Origin Server. Nếu đối tượng chưa thay đổi sau mốc thời gian đó, Origin Server trả về **`HTTP/1.1 304 Not Modified`** (không gửi lại phần dữ liệu object — Entity Body rỗng); ngược lại trả **`200 OK`** kèm phiên bản mới.',
+            ],
+          },
+          {
+            type: 'table',
+            title: '6b. [Trọng tâm KTHP] So sánh HTTP/1.0 vs HTTP/1.1 vs HTTP/2 vs HTTP/3 & HTTPS (MMT.pdf tr. 13–14)',
+            headers: ['Phiên bản / Giao thức', 'Tầng Giao vận & Port', 'Cơ chế truyền tải & Xử lý HOL Blocking', 'Bảo mật & Đặc điểm KTHP'],
+            rows: [
+              [
+                '**HTTP/1.0**',
+                '**TCP** port `80`',
+                '**Non-persistent** mặc định: mỗi object mở 1 kết nối TCP riêng (`2 RTT + L/R`).',
+                'Không mã hóa (văn bản rõ); tốn nhiều RTT và chi phí hệ điều hành.',
+              ],
+              [
+                '**HTTP/1.1**',
+                '**TCP** port `80`',
+                '**Persistent** mặc định: giữ chung 1 kết nối TCP cho nhiều object (`~1 RTT/object`), nhưng các phản hồi đi tuần tự nên vẫn bị **HOL blocking** ở tầng ứng dụng.',
+                'Không mã hóa (cần bọc TLS thành HTTPS); chuẩn phổ biến rộng rãi.',
+              ],
+              [
+                '**HTTP/2**',
+                '**TCP** port `80` / `443`',
+                'Chia object thành nhiều **frame** nhỏ truyền xen kẽ (*multiplexing*) và hỗ trợ gán độ ưu tiên → **giảm delay tải trang & giảm HOL blocking ở tầng ứng dụng** (nhưng mất 1 gói TCP vẫn gây HOL ở tầng Transport).',
+                'Trong thực tế hầu hết trình duyệt chạy HTTP/2 trên nền TLS (`HTTPS 443`).',
+              ],
+              [
+                '**HTTP/3**',
+                '**QUIC** trên **UDP** port `443`',
+                'Đa luồng (*multi-stream*) độc lập trên nền **QUIC/UDP**: **khắc phục hoàn toàn HOL blocking** ở cả tầng vận chuyển lẫn ứng dụng; thiết lập kết nối nhanh (**1 RTT**).',
+                '**Tích hợp sẵn bảo mật TLS** trong QUIC (`MMT.pdf` tr. 14: *"Bổ sung bảo mật, nhanh hơn"*).',
+              ],
+              [
+                '**HTTPS**',
+                '**HTTP + TLS/SSL** (mặc định **port `443`**)',
+                'TCP (`443`) cho HTTP/1.1 & HTTP/2; UDP (`443`) cho HTTP/3.',
+                '**Mã hóa dữ liệu** đầu-cuối, xác thực danh tính Server, bảo vệ thông tin đăng nhập & Cookie cờ **`Secure`**.',
+              ],
             ],
           },
           {
@@ -570,23 +678,43 @@ T_{\text{avg}} &= h \cdot T_{\text{LAN}} + (1 - h)\cdot\left(T_{\text{LAN}} + T_
           },
           {
             type: 'table',
-            title: '7. Phân biệt Firewall, Proxy Server (Transparent Proxy) và NAT (Trọng tâm đề thi)',
-            headers: ['Thành phần', 'Chức năng cốt lõi', 'Tầng hoạt động & Đặc điểm nhận diện'],
+            title: '7. [Trọng tâm KTHP] So sánh Sắc nét Firewall (L3/L4 vs L7), Proxy (Forward / Reverse / Transparent), Web Cache & NAT',
+            headers: ['Thành phần', 'Tầng OSI & Vị trí', 'Chức năng cốt lõi & Đặc điểm nhận diện trong đề KTHP'],
             rows: [
               [
-                '**Firewall (Tường lửa)**',
-                '**Lọc và kiểm soát lưu lượng mạng** vào/ra (cho phép hoặc chặn) dựa trên tập quy tắc bảo mật.',
-                'Tường lửa lọc gói truyền thống xét thông tin **Layer 3/4** (IP, Port, cờ TCP); **Application Firewall** phân tích sâu tới **Layer 7**.',
+                '**Packet-Filtering Firewall**\n*(Tường lửa lọc gói)*',
+                '**Layer 3 / 4**\n(Router biên / cổng mạng)',
+                '**Lọc và kiểm soát lưu lượng** (cho phép hoặc chặn) theo tập quy tắc bảo mật dựa trên **IP nguồn/đích, Port nguồn/đích, giao thức TCP/UDP và cờ TCP**; xử lý nhanh nhưng không đọc sâu nội dung tầng ứng dụng.',
               ],
               [
-                '**Proxy Server**',
-                'Máy chủ **trung gian** đứng giữa Client và Server để **chuyển tiếp yêu cầu**, **lưu cache** tăng tốc truy cập, kiểm soát nội dung và **che giấu IP Client** trước Server đích.',
-                'Hoạt động chủ yếu ở **Layer 7 (Application)**. **Transparent Proxy:** người dùng **không cần cấu hình** Proxy trên trình duyệt — thiết bị mạng tự động chuyển hướng lưu lượng qua Proxy.',
+                '**Application Firewall / WAF**\n*(Tường lửa tầng ứng dụng)*',
+                '**Layer 7 (Application)**',
+                'Phân tích sâu tới **nội dung giao thức ứng dụng** (HTTP header, URL, Cookie, payload) để chặn truy cập trái phép và tấn công mức ứng dụng (như XSS, SQL Injection).',
               ],
               [
-                '**NAT (Network Address Translation)**',
-                '**Chuyển đổi địa chỉ IP** (và Port với NAPT/PAT) giữa các miền địa chỉ khác nhau, phổ biến nhất là giúp nhiều thiết bị **Private IP** dùng chung **Public IP** ra Internet.',
-                'Hoạt động tại **Router biên (Layer 3/4)**; không có chức năng lưu Web Cache như Proxy.',
+                '**Forward Proxy**\n*(Proxy phía Client)*',
+                '**Layer 7**\n(Đặt phía mạng **Client**)',
+                'Máy chủ trung gian đứng thay mặt **Client** gửi yêu cầu ra Internet; giúp **kiểm soát truy cập** người dùng nội bộ, lọc nội dung và **che giấu địa chỉ IP Client** trước Server đích.',
+              ],
+              [
+                '**Reverse Proxy**\n*(Proxy phía Server)*',
+                '**Layer 7**\n(Đặt ngay trước cụm **Server**)',
+                'Máy chủ trung gian đứng trước cụm Web Server nội bộ để đón request từ Internet thay cho Server; giúp **che giấu IP/cấu trúc Server thật**, **cân bằng tải (load balancing)**, chấm dứt mã hóa **TLS/HTTPS** và bảo vệ Server.',
+              ],
+              [
+                '**Transparent Proxy**\n*(Proxy trong suốt)*',
+                '**Layer 7** + chuyển hướng mạng',
+                'Proxy mà **người dùng KHÔNG cần cấu hình** địa chỉ Proxy trên trình duyệt/thiết bị — thiết bị mạng tự động chặn và chuyển hướng lưu lượng Web đi qua Proxy.',
+              ],
+              [
+                '**Web Cache (Proxy Cache)**',
+                '**Layer 7**\n(Thường tích hợp trên Proxy)',
+                '**Lưu bản sao tạm** các đối tượng HTTP hay truy cập và xác thực bằng **Conditional GET (`If-Modified-Since` → `304 Not Modified`)**, giúp **giảm thời gian phản hồi** và **giảm lưu lượng access link**.',
+              ],
+              [
+                '**NAT**\n*(Network Address Translation)*',
+                '**Layer 3 / 4**\n(Router biên)',
+                '**Chuyển đổi địa chỉ IP** (và Port với NAPT/PAT) giữa **Private IP** nội bộ và **Public IP** ra Internet; **không** có chức năng lưu Web Cache như Proxy và **không** phân tích nội dung L7 như Application Firewall.',
               ],
             ],
           },
@@ -839,12 +967,11 @@ T_{\text{avg}} &\approx 0.4 \times 0 + 0.6 \times 2 = 1.2\ \text{s}
           },
         ],
         quickChecklist: [
-          'Phân biệt Non-persistent HTTP (HTTP/1.0: 2 RTT + L/R mỗi object) và Persistent HTTP (HTTP/1.1+: giữ 1 kết nối TCP, ~1 RTT mỗi object).',
-          'Tính thành thạo tổng số RTT cho 1 tệp HTML + $M$ object ở 4 chế độ (tuần tự, song song, không pipelining, có pipelining).',
-          'Thuộc ý nghĩa 7 HTTP Methods (`GET, POST, HEAD, PUT, PATCH, DELETE, OPTIONS`) và nhóm mã Status Code (`200, 301, 304, 400, 401, 403, 404, 500, 505`).',
-          'Nêu đủ 4 thành phần của Cookie và rủi ro an toàn mạng (tracking, Session Hijacking, XSS; cờ bảo vệ `Secure`, `HttpOnly`, `SameSite`).',
-          'Hiểu Conditional GET (`If-Modified-Since` → `304 Not Modified`) và tính được $\\rho_{\\text{cache}}$ và $T_{\\text{avg}}$.',
-          'Phân biệt dứt khoát Firewall, Proxy Server, Transparent Proxy và NAT.',
+          '[Trọng tâm KTHP] So sánh sắc nét **HTTP/1.1** (Persistent TCP), **HTTP/2** (chia frame truyền xen kẽ trên TCP, giảm HOL tầng ứng dụng), **HTTP/3** (**QUIC/UDP `443`**, tích hợp TLS, hết HOL tầng giao vận) và **HTTPS** (**HTTP + TLS/SSL**, port **`443`**).',
+          '[Trọng tâm KTHP] Phân biệt **Stateful vs Stateless**: vì sao HTTP chọn stateless (`MMT.pdf` tr. 13), 4 thành phần của **Cookie**, vai trò **Cookie / Session / Token**, và rủi ro **An toàn mạng** (tracking, Session Hijacking, XSS; cờ bảo vệ `Secure`, `HttpOnly`, `SameSite`).',
+          '[Trọng tâm KTHP] Nắm vững **Web Cache** & **Conditional GET (`If-Modified-Since` → `304 Not Modified`)**, cùng công thức tính $\\rho_{\\text{cache}}$ và $T_{\\text{avg}}$.',
+          '[Trọng tâm KTHP] Phân biệt dứt khoát **Firewall L3/L4 (Packet-filter)** vs **Application Firewall (L7)** vs **Forward Proxy** vs **Reverse Proxy** vs **Transparent Proxy** vs **Web Cache** vs **NAT**.',
+          'Tính thành thạo tổng số RTT cho 1 tệp HTML + $M$ object (Non-persistent vs Persistent HTTP) và thuộc ý nghĩa HTTP Methods (`GET, POST, HEAD, PUT, PATCH, DELETE, OPTIONS`) & Status Codes (`200, 301, 304, 400, 401, 403, 404, 500, 505`).',
         ],
         flashcards: [
           {
@@ -898,10 +1025,10 @@ T_{\text{avg}} &\approx 0.4 \times 0 + 0.6 \times 2 = 1.2\ \text{s}
           },
           {
             id: 'csc10008-c2-fc15',
-            question: 'Phân biệt ngắn gọn: Firewall vs Proxy Server vs Transparent Proxy vs NAT.',
+            question: 'Phân biệt ngắn gọn: Firewall (L3/L4 vs L7) vs Forward Proxy vs Reverse Proxy vs Transparent Proxy vs NAT.',
             answer:
-              '**Firewall**: lọc/chặn lưu lượng theo quy tắc bảo mật; **Proxy**: máy chủ trung gian chuyển tiếp, lưu cache và ẩn IP client; **Transparent Proxy**: Proxy tự động chuyển hướng không cần cấu hình trên trình duyệt; **NAT**: chuyển đổi địa chỉ IP (Private ↔ Public).',
-            tag: 'Firewall & Proxy',
+              '**Packet-filter Firewall (L3/L4):** lọc gói theo IP/Port/TCP flags; **Application Firewall (L7):** lọc sâu nội dung ứng dụng (HTTP/WAF). **Forward Proxy:** đứng phía Client, ẩn IP Client & kiểm soát truy cập ra ngoài; **Reverse Proxy:** đứng trước cụm Server, ẩn IP Server thật & cân bằng tải; **Transparent Proxy:** tự chuyển hướng không cần cấu hình trên trình duyệt; **NAT (L3/L4):** dịch Private IP ↔ Public IP, không lưu cache.',
+            tag: 'Firewall & Proxy [KTHP]',
           },
         ],
       },
@@ -937,11 +1064,11 @@ T_{\text{avg}} &\approx 0.4 \times 0 + 0.6 \times 2 = 1.2\ \text{s}
         coreTheory: [
           {
             type: 'bullets',
-            title: '1. Giao thức Truyền tệp FTP (File Transfer Protocol)',
+            title: '1. [Trọng tâm KTHP] Giao thức Truyền tệp FTP (Control 21 / Data 20 · Out-of-band · Stateful)',
             items: [
-              '**Chức năng & Tầng giao vận:** FTP thuộc tầng Ứng dụng, dùng mô hình **Client–Server** trên nền **TCP** để tải lên/tải xuống tệp giữa máy khách và máy chủ từ xa.',
-              '**Cơ chế Out-of-band (2 kết nối TCP tách biệt):** Khác với HTTP (*in-band* — gửi lệnh điều khiển và dữ liệu chung trên 1 kết nối TCP), FTP tách riêng: **(1) Control Connection (`TCP port 21`)** luôn giữ mở suốt phiên để truyền thông tin xác thực và lệnh (`USER`, `PASS`, `LIST`, `RETR`, `STOR`); **(2) Data Connection (`TCP port 20` trong Active FTP truyền thống)** được mở mới cho từng tệp/danh sách cần truyền rồi đóng lại sau khi truyền xong.',
-              '**Trạng thái (Stateful):** FTP Server **duy trì trạng thái** của từng phiên người dùng (thư mục làm việc hiện tại, thông tin xác thực đã đăng nhập) — giới hạn số phiên đồng thời mà server có thể quản lý.',
+              '**Chức năng & Tầng giao vận:** FTP (*File Transfer Protocol*) thuộc tầng Ứng dụng, dùng mô hình **Client–Server** trên nền **TCP** (vì truyền tệp không chấp nhận mất dữ liệu) để tải lên/tải xuống tệp giữa máy khách và máy chủ từ xa.',
+              '**Cơ chế Out-of-band (2 kết nối TCP tách biệt):** Khác với HTTP (*in-band* — gửi lệnh điều khiển và dữ liệu chung trên 1 kết nối TCP), FTP tách riêng 2 kết nối TCP độc lập:\n  • **Control Connection (`TCP port 21`):** luôn giữ mở suốt phiên để truyền thông tin xác thực và lệnh điều khiển (`USER`, `PASS`, `LIST`, `RETR`, `STOR`).\n  • **Data Connection (`TCP port 20` trong Active FTP truyền thống; Passive FTP mở cổng > 1023 trên Server):** được mở mới riêng cho từng tệp/danh sách cần truyền rồi đóng ngay sau khi truyền xong.',
+              '**Trạng thái (Stateful):** Khác với HTTP (*stateless*), FTP Server **duy trì trạng thái (stateful)** của từng phiên người dùng (thư mục làm việc hiện tại, thông tin xác thực đã đăng nhập) — điều này làm giới hạn số phiên đồng thời mà server quản lý được.',
             ],
           },
           {
@@ -1012,14 +1139,14 @@ S: 221 hamburger.edu closing connection`,
           },
           {
             type: 'table',
-            title: '5. So sánh các Giao thức Truy cập Thư (Mail Access): POP3 vs IMAP vs HTTP Webmail',
-            headers: ['Tiêu chí', 'POP3 (Post Office Protocol v3)', 'IMAP (Internet Message Access Protocol)', 'Webmail (HTTP/HTTPS)'],
+            title: '5. [Trọng tâm KTHP] Bảng So sánh Toàn diện: SMTP (Push, 25/587) vs POP3 (Pull tải về, 110) vs IMAP (Đồng bộ Server, 143) & Webmail',
+            headers: ['Tiêu chí', 'SMTP (Gửi / Chuyển tiếp)', 'POP3 (Tải thư về máy)', 'IMAP (Đồng bộ trên Server)', 'Webmail (HTTP/HTTPS)'],
             rows: [
-              ['Port mặc định', '**TCP port `110`**', '**TCP port `143`**', '**TCP port `80` / `443`**'],
-              ['Cách tải & lưu thư', 'Tải toàn bộ thư về máy cục bộ. Có 2 chế độ: **Download-and-delete** (tải về rồi xóa khỏi Server — mặc định truyền thống) và **Download-and-keep**.', 'Chỉ tải danh sách/header thư trước, người dùng chọn thư nào mới tải nội dung; **giữ lại toàn bộ thư và cấu trúc thư mục trên Mail Server**.', 'Người dùng xem/gửi thư trực tiếp qua trình duyệt; thư lưu trên Mail Server.'],
-              ['Trạng thái giữa các phiên', '**Stateless across sessions** (không duy trì cấu trúc thư mục trên Server).', '**Stateful across sessions** (duy trì trạng thái đã đọc, gắn cờ, thư mục trên Server).', 'Quản lý qua phiên Web (Cookie/Session).'],
-              ['Đồng bộ nhiều thiết bị', '**Không đồng bộ** (đặc biệt ở chế độ download-and-delete: thư đã tải về máy A sẽ không còn để máy B tải).', '**Đồng bộ tốt trên nhiều thiết bị** (laptop, điện thoại, máy tính bảng cùng thấy trạng thái giống nhau).', '**Đồng bộ tốt** trên mọi thiết bị có trình duyệt.'],
-              ['Các pha / thao tác tiêu biểu', '3 pha: *Authorization* (`user`/`pass`) → *Transaction* (`list`/`retr`/`dele`) → *Update* (xóa thư khi `quit`).', 'Tạo/di chuyển thư mục từ xa, tải từng phần của thông điệp (VD chỉ tải chữ, chưa tải tệp đính kèm lớn).', 'Giao tiếp với Mail Server của mình bằng HTTP; **giữa các Mail Server vẫn dùng SMTP**!'],
+              ['**Vai trò & Chiều truyền**', '**Gửi & chuyển tiếp thư** — **Push protocol** (đẩy từ Client → Mail Server gửi và giữa các Mail Server).', '**Nhận / tải thư** — **Pull protocol** (tải thư từ Mailbox trên Mail Server về máy Client).', '**Nhận / quản lý thư** — **Pull & đồng bộ 2 chiều** trực tiếp trên Mail Server.', 'Gửi & đọc thư qua trình duyệt *(giữa 2 Mail Server vẫn dùng **SMTP**!)*'],
+              ['**Giao vận & Port mặc định**', '**TCP `25`** (client submission: **`587`/`465`**)', '**TCP `110`**', '**TCP `143`**', '**TCP `80` / `443`**'],
+              ['**Cách tải & Lưu trữ thư (`MMT.pdf` tr. 15)**', 'Đẩy thông điệp dạng **7-bit ASCII** (kết thúc bằng `CRLF.CRLF`) vào **Mailbox** của Server đích.', 'Tải **toàn bộ thư về máy cục bộ**. 2 chế độ: **Download-and-delete** (xóa khỏi Server sau khi tải — mặc định truyền thống) và **Download-and-keep**.', 'Chỉ tải **danh sách/tiêu đề trước**, chọn thư nào mới tải nội dung; **giữ lại toàn bộ thư và cây thư mục trên Mail Server**.', 'Người dùng xem/soạn thư trên trình duyệt; thư lưu trên Mail Server.'],
+              ['**Trạng thái giữa các phiên**', 'Kết nối TCP persistent qua 3 pha: `HELO` → `MAIL FROM/RCPT TO/DATA` → `QUIT`.', '**Stateless across sessions** (không duy trì cấu trúc thư mục trên Server).', '**Stateful across sessions** (duy trì trạng thái đã đọc, gắn cờ, thư mục trên Server).', 'Quản lý qua phiên Web (Cookie/Session).'],
+              ['**Đồng bộ nhiều thiết bị**', 'Không áp dụng (giao thức chuyển thư).', '**Không đồng bộ** (thư đã tải về máy A sẽ không đồng bộ trạng thái sang máy B).', '**Đồng bộ tốt trên nhiều thiết bị** (laptop, điện thoại, máy tính bảng).', '**Đồng bộ tốt** trên mọi thiết bị có trình duyệt.'],
             ],
           },
         ],
@@ -1300,9 +1427,11 @@ S: 221 hamburger.edu closing connection`,
         id: 'CSC10008-c2-t4',
         title: 'Hệ thống Phân giải Tên miền (DNS) & Cấp phát IP Động (DHCP)',
         summary:
-          'Kiến trúc phân cấp DNS, truy vấn Recursive vs Iterative, Authoritative vs Non-authoritative, Caching & TTL, bảng Resource Records (A, AAAA, NS, CNAME, MX, PTR, SOA), phân giải ngược in-addr.arpa, DNS Forwarder & Delegation (slide company.com.vn), và quy trình DHCP DORA 4 gói tin cùng Relay Agent.',
+          'Trọng tâm KTHP DNS & DHCP: DNS UDP/TCP 53, vai trò tổ chức ICANN (điều phối hệ thống tên miền toàn cầu, Root DNS/TLD và không gian IP), kiến trúc phân cấp DNS (Root 13 logical → TLD → Authoritative → Local DNS cache TTL), truy vấn Recursive vs Iterative, Authoritative vs Non-authoritative, bảng Resource Records (A, AAAA, NS, CNAME, MX, PTR, SOA), phân giải ngược in-addr.arpa, DNS Forwarder & Delegation (company.com.vn), và quy trình DHCP DORA (UDP 67/68) cùng Relay Agent.',
         keywords: [
           'dns',
+          'icann',
+          'ietf',
           'port 53',
           'zone transfer',
           'root dns',
@@ -1333,12 +1462,24 @@ S: 221 hamburger.edu closing connection`,
         coreTheory: [
           {
             type: 'bullets',
-            title: '1. Kiến trúc Phân cấp DNS & Các Loại Máy chủ DNS (`DNS.pdf` Slides 1–15)',
+            title: '1. [Trọng tâm KTHP] DNS (UDP/TCP 53), Vai trò ICANN & Phân cấp DNS (`DNS.pdf` Slides 1–15, `MMT.pdf` tr. 16)',
             items: [
               '**DNS (Domain Name System):** Cơ sở dữ liệu **phân tán và phân cấp** ở tầng Ứng dụng dùng để phân giải tên miền thành địa chỉ IP (và phân giải ngược IP → tên miền), hỗ trợ đặt bí danh (*host/mail server aliasing*) và phân tải (*load distribution*).',
-              '**Tầng Giao vận & Port:** **UDP port `53`** cho các câu truy vấn DNS thông thường (nhanh, gọn); **TCP port `53`** cho **Zone Transfer** (đồng bộ cơ sở dữ liệu giữa **Primary NS** và **Secondary NS**) và các gói phản hồi có kích thước lớn.',
-              '**Hệ thống phân cấp 3 tầng + Local DNS:** **(1) Root DNS Server** (`13` máy chủ gốc logic `A`–`M`, chỉ dẫn tới TLD phù hợp); **(2) TLD DNS Server** (quản lý tên miền cấp cao chung *gTLD* như `.com, .org, .edu` và mã quốc gia *ccTLD* như `.vn, .us, .ca`); **(3) Authoritative DNS Server** (quản lý chính thức một zone/tên miền cụ thể); cùng **(4) Local DNS Server** (máy chủ DNS mặc định của ISP/tổ chức, đóng vai trò trung gian proxy cho host).',
+              '**Tầng Giao vận & Port `53` (`MMT.pdf` tr. 16):** **UDP port `53`** cho các **truy vấn DNS thông thường** (nhanh, gọn, không tốn bắt tay TCP); **TCP port `53`** cho **Zone Transfer** (đồng bộ toàn bộ cơ sở dữ liệu vùng giữa **Primary NS** và **Secondary NS**) và các gói phản hồi có kích thước lớn vượt giới hạn gói UDP.',
+              '**Vai trò tổ chức ICANN (`NetworkLayer.pdf` p.32 — Trọng tâm KTHP):** **ICANN** (*Internet Corporation for Assigned Names and Numbers*) là tổ chức phi lợi nhuận toàn cầu chịu trách nhiệm **điều phối hệ thống tên miền toàn cầu** (quản lý vùng gốc **Root DNS**, phê duyệt/quản trị các tên miền cấp cao **TLD** như `.com, .org, .edu` và các nhà đăng ký tên miền *registrar*) đồng thời **phân bổ không gian địa chỉ IP** thông qua 5 tổ chức đăng ký khu vực (RIRs). *(Phân biệt rõ: **IETF/RFC** xây dựng tiêu chuẩn giao thức Internet như TCP/IP/HTTP/DNS; **IEEE** chuẩn hóa tầng vật lý/liên kết như Ethernet 802.3, VLAN 802.1Q.)*',
+              '**Hệ thống phân cấp DNS (`Root 13 logical → TLD → Authoritative → Local DNS cache TTL`):**\n  1. **Root DNS Server:** gồm **`13` máy chủ gốc logic (`A`–`M`)** (triển khai nhân bản toàn cầu qua Anycast), chỉ dẫn tới TLD Server phù hợp.\n  2. **TLD DNS Server:** quản lý tên miền cấp cao chung (*gTLD*: `.com, .org, .edu, .net`) và mã quốc gia (*ccTLD*: `.vn, .us, .ca`).\n  3. **Authoritative DNS Server:** máy chủ trực tiếp quản lý chính thức một zone/tên miền cụ thể (gồm **Primary NS** quản lý bản gốc và **Secondary NS** sao lưu qua TCP `53`).\n  4. **Local DNS Server:** máy chủ DNS mặc định của ISP/tổ chức, đóng vai trò trung gian (proxy) nhận truy vấn từ Host và lưu bộ nhớ đệm (**Cache**) theo thời gian sống **TTL**.',
               '**Phân biệt Authoritative vs Non-authoritative DNS Server (`DNS.pdf` Slide 15):** **Authoritative DNS Server** là máy chủ trực tiếp quản lý tên miền đang phân giải và đưa ra **câu trả lời cuối cùng có thẩm quyền**. **Non-authoritative DNS Server** không trực tiếp quản lý tên miền đó mà có được câu trả lời nhờ **caching** hoặc **forwarder**.',
+            ],
+          },
+          {
+            type: 'table',
+            title: '1b. [Trọng tâm KTHP] So sánh Truy vấn Đệ quy (Recursive) vs Truy vấn Tuần tự (Iterative)',
+            headers: ['Tiêu chí', 'Truy vấn Đệ quy (Recursive Query)', 'Truy vấn Tuần tự (Iterative Query)'],
+            rows: [
+              ['**Ai đi tìm tiếp?**', 'Máy chủ DNS được hỏi phải **tự đi truy vấn tiếp** các máy chủ khác cho đến khi có **kết quả IP cuối cùng** rồi mới trả về.', 'Máy chủ DNS được hỏi nếu không biết sẽ **chỉ trả về địa chỉ Name Server kế tiếp gần nhất** để bên hỏi tự đi truy vấn tiếp.'],
+              ['**Luồng chuẩn (`MMT.pdf` tr. 17)**', '`Client → Server 1 → Server 2 → ... → Kết quả trả về` (dạng dây chuyền).', '`Client/Local → Root → Local → TLD → Local → Auth → Local → Client` (Local DNS chủ động hỏi từng cấp).'],
+              ['**Tải trên Root / TLD**', '**Rất nặng** cho các máy chủ cấp trên (Root/TLD) nên không dùng giữa Local DNS với Root.', '**Giảm tải tối đa** cho Root và TLD DNS Server.'],
+              ['**Ứng dụng thực tế trên Internet**', 'Dùng ở chặng đầu: **Host → Local DNS Server** (để Host nhẹ nhất).', 'Dùng ở các chặng sau: **Local DNS Server ↔ Root / TLD / Authoritative**.'],
             ],
           },
           {
@@ -1381,7 +1522,7 @@ S: 221 hamburger.edu closing connection`,
           },
           {
             type: 'table',
-            title: '2. Bảng DNS Resource Records (RR) dạng (Name, Value, Type, TTL)',
+            title: '2. [Trọng tâm KTHP] Bảng DNS Resource Records (RR) dạng (Name, Value, Type, TTL)',
             headers: ['Loại Record', 'Name', 'Value', 'Chức năng cốt lõi (Phải thuộc 100%)'],
             rows: [
               ['**`A`**', 'Hostname (tên miền)', 'Địa chỉ **IPv4**', 'Ánh xạ tên miền sang địa chỉ IPv4 (VD: `www.hcm.company.com.vn` → `172.29.100.4`).'],
@@ -1431,7 +1572,7 @@ S: 221 hamburger.edu closing connection`,
           },
           {
             type: 'bullets',
-            title: '5. Giao thức Cấp phát IP Động DHCP (`DHCP.pdf` & `MMT.pdf` p.16)',
+            title: '5. [Trọng tâm KTHP] Giao thức Cấp phát IP Động DHCP (UDP 67/68 — `DHCP.pdf` & `MMT.pdf` tr. 16)',
             items: [
               '**Khái niệm & Tiền thân:** **DHCP (Dynamic Host Configuration Protocol — RFC 2131 / 1533 / 1534 / 1541 / 1542)** kế thừa từ **BOOTP**, cho phép thiết bị kết nối mạng theo cơ chế *Plug-and-Play*: tự động xin cấp địa chỉ IP động (thay vì gán IP tĩnh thủ công từng PC).',
               '**5 thông số TCP/IP chính do DHCP cấp phát:** (1) **IP Address** (`yiaddr`), (2) **Subnet Mask**, (3) **Default Gateway** (địa chỉ first-hop router), (4) **DNS Server IP**, và (5) **Lease Time** (thời hạn thuê IP).',
@@ -1441,7 +1582,7 @@ S: 221 hamburger.edu closing connection`,
           },
           {
             type: 'table',
-            title: '6. Quy trình DHCP DORA — 4 Gói tin Cốt lõi (Trọng tâm thi: 1. Tên · 2. Thứ tự · 3. Chức năng)',
+            title: '6. [Trọng tâm KTHP] Quy trình DHCP DORA — 4 Gói tin Cốt lõi (1. Tên · 2. Thứ tự · 3. Chức năng)',
             headers: ['Thứ tự', 'Tên gói tin', 'Chiều & Địa chỉ (Src IP:Port → Dst IP:Port)', 'Kiểu truyền & Chức năng chính'],
             rows: [
               [
@@ -1521,6 +1662,10 @@ S: 221 hamburger.edu closing connection`,
             },
           ],
           patterns: [
+            {
+              signal: '[Trọng tâm KTHP] Đề hỏi tổ chức nào điều phối hệ thống tên miền toàn cầu (Root DNS, TLD) và phân bổ không gian địa chỉ IP.',
+              method: 'Chọn ngay **ICANN** (*Internet Corporation for Assigned Names and Numbers*). Đừng nhầm với **IETF/RFC** (chuẩn hóa giao thức Internet) hay **IEEE** (chuẩn hóa Ethernet 802.3 / VLAN 802.1Q).',
+            },
             {
               signal: 'Đề mô tả máy chủ DNS chỉ trả về "tên/IP của DNS Server kế tiếp gần nhất" thay vì tự đi tìm kết quả cuối.',
               method: 'Chọn ngay **Iterative Query (Truy vấn tuần tự)**. Ngược lại, nếu Server tự đi hỏi giùm tới khi có kết quả cuối rồi mới trả về là **Recursive Query (Truy vấn đệ quy)**.',
@@ -1716,12 +1861,12 @@ S: 221 hamburger.edu closing connection`,
           },
         ],
         quickChecklist: [
-          'Phân biệt rõ 4 cấp máy chủ DNS (Root `13`, TLD, Authoritative, Local DNS) và Authoritative vs Non-authoritative.',
-          'Vẽ và phân biệt được luồng truy vấn **Recursive (Đệ quy)** vs **Iterative (Tuần tự)** (`DNS.pdf` Slides 13–14).',
-          'Thuộc 7 bản ghi DNS (`A, AAAA, NS, CNAME, MX, PTR, SOA`) và biết đảo ngược 4 octet cho phân giải ngược `.in-addr.arpa`.',
+          '[Trọng tâm KTHP] Nêu đúng vai trò tổ chức **ICANN** (điều phối hệ thống tên miền toàn cầu, Root DNS/TLD và phân bổ không gian IP qua 5 RIRs; phân biệt với IETF và IEEE).',
+          '[Trọng tâm KTHP] Nhớ **DNS UDP `53`** (truy vấn thường) vs **TCP `53`** (Zone Transfer / gói lớn), 4 cấp máy chủ DNS (`Root 13 logical → TLD → Authoritative → Local DNS cache TTL`) và Authoritative vs Non-authoritative.',
+          '[Trọng tâm KTHP] Vẽ và phân biệt được luồng truy vấn **Recursive (Đệ quy)** vs **Iterative (Tuần tự)** (`DNS.pdf` Slides 13–14).',
+          '[Trọng tâm KTHP] Thuộc 7 bản ghi DNS (`A, AAAA, NS, CNAME, MX, PTR, SOA`) và biết đảo ngược 4 octet cho phân giải ngược `.in-addr.arpa`.',
           'Phân biệt đúng 3 cơ chế triển khai DNS: **Standard Forwarder**, **Conditional Forwarder** và **DNS Delegation**.',
-          'Thuộc lòng 4 gói tin **DHCP DORA** (Tên – Thứ tự – Chức năng), cổng **UDP `67` (Server) / `68` (Client)** và cặp IP `0.0.0.0` → `255.255.255.255`.',
-          'Nhớ 5 thông số DHCP cấp phát (IP, Subnet Mask, Default Gateway, DNS Server, Lease Time), trường `yiaddr`/`chaddr`/`giaddr` (Relay Agent) và mốc gia hạn $T_1 = 50\\%$, $T_2 = 87.5\\%$.',
+          '[Trọng tâm KTHP] Thuộc lòng 4 gói tin **DHCP DORA** (`Discover → Offer → Request → ACK`), cổng **UDP `67` (Server) / `68` (Client)**, cặp IP `0.0.0.0` → `255.255.255.255`, 5 tham số cấp phát, trường `yiaddr`/`chaddr`/`giaddr` (Relay Agent) và mốc gia hạn $T_1 = 50\\%$, $T_2 = 87.5\\%$.',
         ],
         flashcards: [
           {
@@ -1779,6 +1924,13 @@ S: 221 hamburger.edu closing connection`,
             answer:
               '`yiaddr`: IP cấp cho Client · `chaddr`: địa chỉ MAC của Client · `giaddr`: IP của **DHCP Relay Agent** (chuyển gói Broadcast DHCP qua Router sang subnet khác). Gia hạn: **$T_1 = 50\\%$ Lease Time** (Unicast Renew) và **$T_2 = 87.5\\%$ Lease Time** (Broadcast Rebind).',
             tag: 'DHCP Fields',
+          },
+          {
+            id: 'csc10008-c2-fc31',
+            question: 'Tổ chức **ICANN** có vai trò gì đối với DNS và Internet? Phân biệt ngắn với IETF và IEEE.',
+            answer:
+              '**ICANN** (*Internet Corporation for Assigned Names and Numbers*) điều phối **hệ thống tên miền toàn cầu** (Root DNS, cấp phép TLD `.com/.org/.edu...`, hệ thống registrar) và **phân bổ không gian địa chỉ IP** thông qua 5 RIRs. *(Khác với **IETF/RFC** chuẩn hóa giao thức Internet và **IEEE** chuẩn hóa Ethernet 802.3 / VLAN 802.1Q.)*',
+            tag: 'ICANN [Trọng tâm KTHP]',
           },
         ],
       },

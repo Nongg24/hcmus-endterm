@@ -921,11 +921,16 @@ N_{\max}^{\text{SR}} &= 2^{k-1} = 2^{4-1} = 8 \quad (N_{\text{send}} + N_{\text{
         id: 'CSC10008-c3-t3',
         title: 'Giao thức TCP: Cấu trúc Segment, Số học Seq/Ack, Ước lượng RTT, Kiểm soát Luồng & Quản lý Kết nối',
         summary:
-          'Toàn bộ cơ chế cốt lõi của TCP (RFC 793): cấu trúc header tối thiểu 20 byte và 6 cờ điều khiển, số học byte-stream của Sequence/Acknowledgment Number, FSM bên gửi đơn giản (Slide 3-145), ước lượng RTT/DevRTT/TimeoutInterval (EWMA), Fast Retransmit (3 Duplicate ACKs), kiểm soát luồng (rwnd), bắt tay 3 bước (Slide 3-146) và đóng kết nối 4 bước kèm vòng đời Client TIME_WAIT (Slide VN 60 & Slide Eng 3-147).',
+          'Trọng tâm KTHP giao thức TCP (RFC 793 & MMT.pdf tr. 21–22): cấu trúc đầy đủ TCP Header 20 byte (Source/Dest Port, Seq, Ack, Header Length/Data Offset, Reserved, 6 cờ URG/ACK/PSH/RST/SYN/FIN, Receive Window rwnd, Checksum, Urgent Data Pointer, Options), số học byte-stream Seq/Ack, FSM bên gửi đơn giản (Slide 3-145), ước lượng RTT/DevRTT/TimeoutInterval (EWMA), Fast Retransmit (3 Duplicate ACKs), kiểm soát luồng (rwnd), bắt tay 3 bước (SYN → SYN-ACK → ACK) và đóng kết nối 4 bước (FIN/ACK) kèm vòng đời Client TIME_WAIT (Slide VN 60 & Slide Eng 3-147).',
         keywords: [
           'tcp',
           'tcp header',
           '20 byte',
+          'data offset',
+          'header length',
+          'reserved',
+          'urgent pointer',
+          'options',
           'mss',
           'sequence number',
           'acknowledgment number',
@@ -953,26 +958,42 @@ N_{\max}^{\text{SR}} &= 2^{k-1} = 2^{4-1} = 8 \quad (N_{\text{send}} + N_{\text{
         coreTheory: [
           {
             type: 'bullets',
-            title: '1. Đặc trưng của TCP & Cấu trúc TCP Segment Header (Tối thiểu 20 Byte) (Slide VN p.24–25 & MMT.pdf)',
+            title: '1. [Trọng tâm KTHP] Đặc trưng của TCP & Cấu trúc TCP Segment Header 20 Byte (MMT.pdf tr. 21–22 & Slide VN p.24–25)',
             items: [
-              '**Đặc trưng tổng quan:** Điểm-tới-điểm (*point-to-point*: 1 bên gửi – 1 bên nhận); **dòng byte tin cậy, đúng thứ tự (*reliable, in-order byte stream*)** không có ranh giới thông điệp; **pipelined**; **song công toàn phần (*full-duplex*)**; kích thước dữ liệu ứng dụng tối đa trong một segment là **MSS** (*Maximum Segment Size* — không bao gồm TCP/IP header; ví dụ Ethernet MTU $1500\\text{ B} - 20\\text{ B IP} - 20\\text{ B TCP} = 1460\\text{ B}$).',
-              '**Kích thước TCP Header:** **Tối thiểu 20 byte** (khi không có trường `Options`, ghi chú nhấn mạnh *"phải nhớ — Tối thiểu: 20 byte"* trên slide HCMUS!) và **tối đa 60 byte** (do trường `Header Length / Data Offset` dài 4 bit đếm theo đơn vị từ 32-bit = 4 byte: từ $5 \\times 4 = 20\\text{ B}$ đến $15 \\times 4 = 60\\text{ B}$; trường `Options` dài thay đổi $0$–$40\\text{ byte}$).',
+              String.raw`**Đặc trưng tổng quan:** Điểm-tới-điểm (*point-to-point*: 1 bên gửi – 1 bên nhận); **dòng byte tin cậy, đúng thứ tự (*reliable, in-order byte stream*)** không có ranh giới thông điệp; **pipelined**; **song công toàn phần (*full-duplex*)**; kích thước dữ liệu ứng dụng tối đa trong một segment là **MSS** (*Maximum Segment Size* — không bao gồm TCP/IP header; ví dụ Ethernet MTU $1500\text{ B} - 20\text{ B IP} - 20\text{ B TCP} = 1460\text{ B}$).`,
+              String.raw`**Kích thước TCP Header:** **Tối thiểu 20 byte** (` + '`160 bit = 5 hàng × 32 bit`' + String.raw`, khi không có ` + '`Options`' + String.raw` — ghi chú nhấn mạnh *"phải nhớ — Tối thiểu: 20 byte"* trên slide HCMUS!) và **tối đa 60 byte**. Do trường ` + '`Header Length (Data Offset)`' + String.raw` dài **4 bit** đếm theo đơn vị **từ 32-bit (4 byte)**: giá trị ` + '`5`' + String.raw` $\Rightarrow 5 \times 4 = 20\text{ B}$; nếu có $12\text{ B}$ ` + '`Options`' + String.raw` thì tổng $32\text{ B} \Rightarrow$ ` + '`Header Length = 8`' + String.raw`; tối đa ` + '`15`' + String.raw` $\Rightarrow 15 \times 4 = 60\text{ B}$ (` + '`Options`' + String.raw` dài $0\text{--}40\text{ byte}$).`,
             ],
           },
           {
             type: 'table',
-            title: 'Các trường quan trọng trong TCP Segment Header (20 byte chuẩn + Options)',
-            headers: ['Trường (Field)', 'Độ dài', 'Chức năng chính'],
+            title: '1a. [Trọng tâm KTHP] Bảng đầy đủ các trường của TCP Segment Header 20 Byte + Options (MMT.pdf tr. 21–22)',
+            headers: ['Vị trí (Hàng 32-bit)', 'Tên trường (Field)', 'Độ dài', 'Chức năng cốt lõi (Phải thuộc 100%)'],
             rows: [
-              ['`Source Port` & `Dest Port`', '16 bit mỗi trường', 'Phục vụ Dồn kênh & Phân kênh (4-tuple)'],
-              ['`Sequence Number (Seq)`', '32 bit', 'Số thứ tự (theo dòng byte) của **byte đầu tiên** trong payload của segment'],
-              ['`Acknowledgment Number (Ack)`', '32 bit', 'Số thứ tự của **byte tiếp theo** bên nhận đang mong chờ (**Cumulative ACK**)'],
-              ['`Header Length` (Data Offset)', '4 bit', 'Độ dài TCP header tính theo đơn vị **từ 32-bit (4 byte)** (giá trị nhỏ nhất là `5` = 20 byte)'],
-              ['**6 Cờ điều khiển (Flags)**', '6 bit (mở rộng thêm CWR, ECE)', '`SYN` (thiết lập), `ACK` (xác nhận hợp lệ), `FIN` (đóng kết nối), `RST` (ngắt/reset kết nối), `PSH` (đẩy dữ liệu ngay lên app), `URG` (dữ liệu khẩn cấp hợp lệ)'],
-              ['`Receive Window (rwnd)`', '16 bit', 'Số byte còn trống trong bộ đệm nhận — phục vụ **Kiểm soát luồng (Flow Control)**'],
-              ['`Internet Checksum`', '16 bit', 'Kiểm tra lỗi toàn bộ segment (bù 1 16-bit, bắt buộc trong TCP)'],
-              ['`Urgent Data Pointer`', '16 bit', 'Chỉ vị trí kết thúc dữ liệu khẩn cấp khi cờ `URG = 1`'],
-              ['`Options`', '0–40 byte (thay đổi)', 'Tùy chọn mở rộng: thương lượng MSS, Window Scaling, SACK, Timestamps'],
+              ['Hàng 1 (Byte `0–1`)', '**`Source Port`**', '**16 bits** (2 B)', 'Số hiệu cổng của tiến trình gửi — phục vụ Dồn kênh & Phân kênh (4-tuple).'],
+              ['Hàng 1 (Byte `2–3`)', '**`Destination Port`**', '**16 bits** (2 B)', 'Số hiệu cổng của tiến trình đích (`80` HTTP, `443` HTTPS, `25` SMTP...).'],
+              ['Hàng 2 (Byte `4–7`)', '**`Sequence Number (Seq)`**', '**32 bits** (4 B)', 'Số thứ tự (theo dòng byte) của **byte đầu tiên** trong phần dữ liệu (payload) của segment.'],
+              ['Hàng 3 (Byte `8–11`)', '**`Acknowledgment Number (Ack)`**', '**32 bits** (4 B)', 'Số thứ tự của **byte tiếp theo** mà bên nhận đang mong chờ (**Cumulative ACK**; hợp lệ khi cờ `ACK = 1`).'],
+              ['Hàng 4 (4 bit đầu)', '**`Header Length` (`Data Offset`)**', '**4 bits**', 'Độ dài TCP header tính theo đơn vị **từ 32-bit (4 byte)** — chỉ ra vị trí bắt đầu của phần Data (`5` = 20 B chuẩn, `15` = 60 B tối đa).'],
+              ['Hàng 4 (6 bit kế)', '**`Reserved`** *(cùng bit ECN mở rộng)*', '**6 bits** *(RFC 793; sơ đồ `MMT.pdf` tr. 21 tách 3b `resv` + 3b `NS, CWR, ECE`)*', 'Các bit dự phòng cho tương lai (mặc định bằng `0`); trong TCP hiện đại 3 bit cuối được dùng cho kiểm soát tắc nghẽn tường minh (`NS`, `CWR`, `ECE`).'],
+              ['Hàng 4 (6 bit cờ)', '**6 Cờ điều khiển (`Flags`)**', '**6 bits** (mỗi cờ 1 bit)', 'Gồm 6 cờ chuẩn: **`URG`, `ACK`, `PSH`, `RST`, `SYN`, `FIN`** (chi tiết từng cờ ở bảng `1b` ngay bên dưới!).'],
+              ['Hàng 4 (Byte `14–15`)', '**`Receive Window` (`rwnd` / Window Size)**', '**16 bits** (2 B)', 'Số byte còn trống trong bộ đệm nhận có thể tiếp nhận thêm — phục vụ **Kiểm soát luồng (Flow Control)**.'],
+              ['Hàng 5 (Byte `16–17`)', '**`Checksum`**', '**16 bits** (2 B)', 'Tổng kiểm tra 16-bit bù 1 kiểm tra tính toàn vẹn của segment (bắt buộc trong TCP).'],
+              ['Hàng 5 (Byte `18–19`)', '**`Urgent Data Pointer`**', '**16 bits** (2 B)', 'Chỉ vị trí kết thúc của dữ liệu khẩn cấp trong phần payload (chỉ có hiệu lực khi cờ **`URG = 1`**).'],
+              ['**Tổng phần cố định**', '**TCP Base Header**', '**160 bits = 20 bytes**', '5 hàng × 32 bit = **20 byte tối thiểu** (khi không có `Options`).'],
+              ['Hàng 6+ *(tùy chọn)*', '**`Options`** (+ Padding)', '**0–40 bytes** (thay đổi, bội của 4 B)', 'Tùy chọn mở rộng: thương lượng **MSS**, *Window Scaling*, *SACK*, *Timestamps*...'],
+            ],
+          },
+          {
+            type: 'table',
+            title: '1b. [Trọng tâm KTHP] Ý nghĩa 6 Cờ Điều khiển TCP (Flags — MMT.pdf tr. 21–22)',
+            headers: ['Cờ (1 bit)', 'Tên đầy đủ', 'Chức năng chính khi bật bằng `1`'],
+            rows: [
+              ['**`URG`**', 'Urgent', 'Chỉ thị rằng trường **`Urgent Data Pointer`** đang hợp lệ (có dữ liệu khẩn cấp trong segment).'],
+              ['**`ACK`**', 'Acknowledgment', 'Chỉ thị rằng trường **`Acknowledgment Number`** hợp lệ (bật ở hầu hết mọi gói sau bước `SYN` đầu tiên).'],
+              ['**`PSH`**', 'Push', 'Yêu cầu bên nhận **đẩy dữ liệu ngay lập tức** lên tầng ứng dụng thay vì chờ đầy bộ đệm.'],
+              ['**`RST`**', 'Reset', '**Thiết lập lại / ngắt đột ngột** một kết nối bị lỗi hoặc không hợp lệ.'],
+              ['**`SYN`**', 'Synchronize', 'Dùng để **thiết lập kết nối** và đồng bộ số thứ tự ban đầu (`ISN`) trong bắt tay 3 bước (**tiêu tốn 1 số thứ tự**).'],
+              ['**`FIN`**', 'Finish', 'Dùng để **đóng kết nối** theo chiều gửi (báo đã gửi hết dữ liệu; **tiêu tốn 1 số thứ tự**).'],
             ],
           },
           {
@@ -1006,11 +1027,25 @@ N_{\max}^{\text{SR}} &= 2^{k-1} = 2^{4-1} = 8 \quad (N_{\text{send}} + N_{\text{
           },
           {
             type: 'bullets',
-            title: '5. Quản lý Kết nối TCP: Bắt tay 3 bước (Slide 3-146), Đóng 4 bước (Slide 3-147) & SYN Flood',
+            title: '5. [Trọng tâm KTHP] Quản lý Kết nối TCP: Bắt tay 3 bước (`SYN → SYN-ACK → ACK`), Đóng 4 bước (`FIN/ACK`) & SYN Flood',
             items: [
-              '**Thiết lập kết nối — 3-Way Handshake (Slide Eng 3-146):** (1) Client gửi `SYN=1, Seq=x` (chuyển sang `SYN_SENT`); (2) Server nhận ở `LISTEN`, cấp phát buffer/biến kết nối, trả `SYN=1, ACK=1, Seq=y, Ack=x+1` (chuyển `SYN_RCVD`); (3) Client cấp phát buffer, gửi `ACK=1, Seq=x+1, Ack=y+1` (có thể mang kèm dữ liệu ngay, chuyển `ESTABLISHED`) → Server nhận `ACK` và chuyển sang `ESTABLISHED`.',
+              '**Thiết lập kết nối — Bắt tay 3 bước (`3-Way Handshake`, `MMT.pdf` tr. 22 & Slide Eng 3-146):** (1) Client gửi `SYN=1, Seq=x` (chuyển sang `SYN_SENT`); (2) Server nhận ở `LISTEN`, cấp phát buffer/biến kết nối, trả `SYN=1, ACK=1, Seq=y, Ack=x+1` (chuyển `SYN_RCVD`); (3) Client cấp phát buffer, gửi `ACK=1, Seq=x+1, Ack=y+1` (có thể mang kèm dữ liệu ngay, chuyển `ESTABLISHED`) → Server nhận `ACK` và chuyển sang `ESTABLISHED`.',
               '**Tấn công SYN Flood:** Kẻ tấn công gửi hàng loạt gói `SYN` giả mạo mà không bao giờ gửi bước 3 `ACK`, làm cạn kiệt tài nguyên hàng đợi bán mở (`SYN_RCVD`) của Server. Biện pháp phòng chống kinh điển là **SYN Cookies** (Server không cấp phát trạng thái ở bước 2 mà mã hóa hàm băm vào số `Seq=y`).',
-              '**Đóng kết nối — 4-Way Teardown (Slide VN 60 & Slide Eng 3-147):** Do TCP là **full-duplex**, mỗi chiều đóng độc lập: (1) Client gọi `close()`, gửi `FIN=1, Seq=u` → `FIN_WAIT_1`; (2) Server trả `ACK=1, Ack=u+1` → `CLOSE_WAIT` (vẫn có thể gửi nốt dữ liệu!), Client sang `FIN_WAIT_2`; (3) Server gọi `close()`, gửi `FIN=1, Seq=v` → `LAST_ACK`; (4) Client trả `ACK=1, Ack=v+1` → **`TIME_WAIT`** (chờ **`2 × MSL`** — ví dụ **30 giây** trên Slide VN 60 — để kịp gửi lại gói `ACK` cuối nếu bị mất và để các gói tin cũ trễ trên mạng hết hạn) rồi mới về `CLOSED`!',
+              '**Đóng kết nối — Đóng 4 bước (`4-Way Teardown`, Slide VN 60 & Slide Eng 3-147):** Do TCP là **song công toàn phần (*full-duplex*)**, mỗi chiều đóng độc lập bằng một cặp `FIN/ACK` *(một số tóm tắt ngắn như `MMT.pdf` tr. 22 gọi gọn là hai bên đồng ý đóng 2 chiều, còn chi tiết đầy đủ RFC 793 gồm 4 bước `FIN → ACK → FIN → ACK`)*: (1) Client gọi `close()`, gửi `FIN=1, Seq=u` → `FIN_WAIT_1`; (2) Server trả `ACK=1, Ack=u+1` → `CLOSE_WAIT` (vẫn có thể gửi nốt dữ liệu!), Client sang `FIN_WAIT_2`; (3) Server gọi `close()`, gửi `FIN=1, Seq=v` → `LAST_ACK`; (4) Client trả `ACK=1, Ack=v+1` → **`TIME_WAIT`** (chờ **`2 × MSL`** — ví dụ **30 giây** trên Slide VN 60 — để kịp gửi lại gói `ACK` cuối nếu bị mất và để các gói tin cũ trễ trên mạng hết hạn) rồi mới về `CLOSED`!',
+            ],
+          },
+          {
+            type: 'table',
+            title: '5b. [Trọng tâm KTHP] Cơ chế `Seq`/`Ack` từng bước: Bắt tay 3 bước & Đóng kết nối 4 bước',
+            headers: ['Giai đoạn & Bước', 'Chiều gửi', 'Cờ bật', 'Seq · Ack', 'Tiêu tốn Seq?', 'Trạng thái sau bước'],
+            rows: [
+              ['**Thiết lập — Bước 1**', 'Client → Server', '**`SYN = 1`**', '`Seq = x`', '**`+1`** (dù 0 B data)', 'Client: `SYN_SENT`'],
+              ['**Thiết lập — Bước 2**', 'Server → Client', '**`SYN = 1, ACK = 1`**', '`Seq = y`, `Ack = x + 1`', '**`+1`** (dù 0 B data)', 'Server: `SYN_RCVD`'],
+              ['**Thiết lập — Bước 3**', 'Client → Server', '**`ACK = 1`**', '`Seq = x + 1`, `Ack = y + 1`', '**`+0`** *(nếu 0 B data)*', 'Client & Server: **`ESTABLISHED`**'],
+              ['**Đóng — Bước 1**', 'Client → Server', '**`FIN = 1`** *(+`ACK`)*', '`Seq = u`', '**`+1`** (dù 0 B data)', 'Client: `FIN_WAIT_1`'],
+              ['**Đóng — Bước 2**', 'Server → Client', '**`ACK = 1`**', '`Seq = v`, `Ack = u + 1`', '**`+0`**', 'Client: `FIN_WAIT_2` · Server: **`CLOSE_WAIT`** *(còn gửi được data)*'],
+              ['**Đóng — Bước 3**', 'Server → Client', '**`FIN = 1`** *(+`ACK`)*', '`Seq = v`, `Ack = u + 1`', '**`+1`** (dù 0 B data)', 'Server: `LAST_ACK`'],
+              ['**Đóng — Bước 4**', 'Client → Server', '**`ACK = 1`**', '`Seq = u + 1`, `Ack = v + 1`', '**`+0`**', 'Client: **`TIME_WAIT`** (' + String.raw`$2\times\text{MSL}$` + ' / 30s) → `CLOSED`; Server: `CLOSED`'],
             ],
           },
           {
@@ -1303,14 +1338,73 @@ N_{\max}^{\text{SR}} &= 2^{k-1} = 2^{4-1} = 8 \quad (N_{\text{send}} + N_{\text{
               'Nhầm đơn vị của trường `Header Length` trong TCP (và IPv4) là byte thay vì **4 byte (32-bit word)**.',
             ],
           },
+          {
+            id: 'csc10008-c3-ex12b',
+            title: '[Trọng tâm KTHP] Truy vết `Seq`/`Ack` trọn vòng đời: Bắt tay 3 bước, Truyền dữ liệu & Đóng kết nối 4 bước (`FIN/ACK`)',
+            difficulty: 'medium',
+            problem: String.raw`Client mở kết nối TCP tới Server bằng bắt tay 3 bước với số thứ tự ban đầu $\text{ISN}_C = 1000$, Server chọn $\text{ISN}_S = 4000$. Gói ` + '`ACK`' + String.raw` ở bước 3 của bắt tay 3 bước **không mang dữ liệu**. Ngay sau khi vào ` + '`ESTABLISHED`' + String.raw`, Client gửi đúng $1$ segment dữ liệu dài $120\text{ byte}$, Server gửi ` + '`ACK`' + String.raw` xác nhận (0 byte dữ liệu). Sau đó Client chủ động đóng kết nối bằng gói ` + '`FIN`' + String.raw` (0 byte dữ liệu) và Server phản hồi ` + '`ACK`' + String.raw` xác nhận ` + '`FIN`' + String.raw` đó. Cặp giá trị **` + '`(Seq, Ack)`' + String.raw`** của **(I) gói ` + '`ACK`' + String.raw` bước 3 (kết thúc bắt tay 3 bước)** và **(II) gói ` + '`ACK`' + String.raw` của Server xác nhận ` + '`FIN`' + String.raw` của Client** lần lượt là:`,
+            mcqOptions: [
+              {
+                label: 'A',
+                text: '(I) `(Seq = 1001, Ack = 4001)`; (II) `(Seq = 4001, Ack = 1122)`.',
+                isCorrect: true,
+              },
+              {
+                label: 'B',
+                text: '(I) `(Seq = 1000, Ack = 4000)`; (II) `(Seq = 4001, Ack = 1121)`.',
+                isCorrect: false,
+              },
+              {
+                label: 'C',
+                text: '(I) `(Seq = 1001, Ack = 4001)`; (II) `(Seq = 4001, Ack = 1121)`.',
+                isCorrect: false,
+              },
+              {
+                label: 'D',
+                text: '(I) `(Seq = 1001, Ack = 4001)`; (II) `(Seq = 4002, Ack = 1123)`.',
+                isCorrect: false,
+              },
+            ],
+            thinkingSteps: [
+              'Nhớ quy tắc tiêu tốn số thứ tự: `SYN` = **`+1`**, `FIN` = **`+1`**, `ACK` thuần (0 B) = **`+0`**, dữ liệu $L$ byte = **`+L`**.',
+              'Bắt tay 3 bước: (1) Client `SYN, Seq=1000` → (2) Server `SYN-ACK, Seq=4000, Ack=1001` → (3) Client `ACK, Seq=1001, Ack=4001` (vế I xong, loại B!).',
+              String.raw`Truyền $120\text{ B}$ dữ liệu: vì gói ` + '`ACK`' + String.raw` bước 3 tốn ` + '`+0`' + String.raw`, segment dữ liệu vẫn bắt đầu ở ` + '`Seq = 1001`' + String.raw` (byte $1001 \dots 1120$) → Server ` + '`ACK`' + String.raw`: ` + '`Seq = 4001, Ack = 1121`' + String.raw`.`,
+              'Đóng kết nối: Client gửi `FIN, Seq = 1121` (tốn `+1`!) → Server trả `ACK`: `Seq = 4001` (Server chưa gửi data hay `FIN`!), `Ack = 1121 + 1 = 1122` → chọn ngay A!',
+            ],
+            solutionSteps: [
+              {
+                type: 'table',
+                title: 'Bảng truy vết từng gói tin — Đáp án đúng: A',
+                headers: ['Bước', 'Chiều', 'Cờ & Payload', 'Seq', 'Ack', 'Ghi chú số học'],
+                rows: [
+                  ['1', 'Client → Server', '`SYN` (0 B)', '$1000$', '—', '`SYN` tiêu tốn `+1`'],
+                  ['2', 'Server → Client', '`SYN, ACK` (0 B)', '$4000$', '$1001$', '`SYN` tiêu tốn `+1`; xác nhận $1000+1$'],
+                  ['3 (I)', 'Client → Server', '`ACK` (0 B)', '**$1001$**', '**$4001$**', '`ACK` thuần tiêu tốn **`+0`**!'],
+                  ['4', 'Client → Server', String.raw`Data **$120\text{ B}$**`, '$1001$', '$4001$', String.raw`Mang các byte $1001 \dots 1120$`],
+                  ['5', 'Server → Client', '`ACK` (0 B)', '$4001$', '$1121$', 'Xác nhận $1001 + 120 = 1121$ (`+0`)'],
+                  ['6', 'Client → Server', '`FIN, ACK` (0 B)', '$1121$', '$4001$', '`FIN` tiêu tốn **`+1`**!'],
+                  ['7 (II)', 'Server → Client', '`ACK` (0 B)', '**$4001$**', '**$1122$**', 'Xác nhận $1121 + 1 = 1122$; Server chưa gửi `FIN` nên `Seq` vẫn là $4001$'],
+                ],
+              },
+              {
+                type: 'text',
+                content:
+                  '**Kết luận:** Chọn **A** (`(1001, 4001)` và `(4001, 1122)`). Nếu tiếp tục bước 8–9 đóng chiều Server→Client: Server gửi `FIN, Seq = 4001, Ack = 1122` → Client trả `ACK, Seq = 1122, Ack = 4002` rồi vào `TIME_WAIT`.',
+              },
+            ],
+            pitfalls: [
+              '**Bẫy đáp án C (`Ack = 1121`):** Quên rằng cờ **`FIN`** cũng tiêu tốn **1 số thứ tự ảo** giống cờ `SYN`!',
+              '**Bẫy đáp án D (`Seq = 4002, Ack = 1123`):** Nhầm rằng gói `ACK` thuần (0 byte) cũng làm tăng `Seq` thêm `+1`!',
+            ],
+          },
         ],
         quickChecklist: [
-          'Nhớ TCP Header tối thiểu **20 byte** (`Header Length = 5` từ 32-bit), tối đa **60 byte** (`Options` 0–40 B), và thuộc ý nghĩa 6 cờ `URG, ACK, PSH, RST, SYN, FIN`.',
-          'Nắm vững quy tắc số học byte-stream: `Seq` = byte đầu payload, `Ack` = byte tiếp theo mong đợi (Cumulative ACK); `SYN`/`FIN` tốn `+1`, `ACK` thuần tốn `+0`.',
-          'Thuộc công thức EWMA: `EstimatedRTT` ($\\alpha=0.125$), `DevRTT` ($\\beta=0.25$, dùng `Est` mới), `TimeoutInterval = Est + 4*DevRTT`.',
+          '[Trọng tâm KTHP] Thuộc trọn vẹn bảng **TCP Header 20 byte (`MMT.pdf` tr. 21–22)**: `Source Port (16b)`, `Dest Port (16b)`, `Seq (32b)`, `Ack (32b)`, `Header Length/Data Offset (4b)` (`5` = 20B, `8` = 32B, `15` = 60B), `Reserved`, 6 cờ **`URG, ACK, PSH, RST, SYN, FIN`**, `Receive Window (16b - rwnd)`, `Checksum (16b)`, `Urgent Data Pointer (16b)`, `Options (0–40B)`.',
+          '[Trọng tâm KTHP] Truy vết thành thạo **Bắt tay 3 bước (`SYN → SYN-ACK → ACK`)** và **Đóng kết nối 4 bước (`FIN/ACK`)**: `SYN`/`FIN` tốn `+1`, `ACK` thuần tốn `+0`, vòng đời `LISTEN → SYN_SENT → SYN_RCVD → ESTABLISHED → FIN_WAIT_1 → CLOSE_WAIT → FIN_WAIT_2 → LAST_ACK → TIME_WAIT → CLOSED`.',
+          'Nắm vững quy tắc số học byte-stream: `Seq` = byte đầu payload, `Ack` = byte tiếp theo mong đợi (Cumulative ACK).',
+          String.raw`Thuộc công thức EWMA: ` + '`EstimatedRTT`' + String.raw` ($\alpha=0.125$), ` + '`DevRTT`' + String.raw` ($\beta=0.25$, dùng ` + '`Est`' + String.raw` mới), ` + '`TimeoutInterval = Est + 4*DevRTT`' + String.raw`.`,
           'Nhớ **Fast Retransmit**: kích hoạt khi nhận **3 Duplicate ACKs** (tổng 4 ACK giống nhau) và khi Timeout, TCP chỉ truyền lại **1 segment** cũ nhất chưa ACK (Slide 3-145).',
-          'Thuộc công thức Kiểm soát luồng: $\\text{rwnd} = \\text{RcvBuffer} - (\\text{LastByteRcvd} - \\text{LastByteRead})$ và xử lý `rwnd = 0` bằng 1-byte probe.',
-          'Thuộc trình tự trạng thái 3-Way Handshake (`LISTEN`, `SYN_SENT`, `SYN_RCVD`, `ESTABLISHED`) và 4-Way Teardown (`FIN_WAIT_1`, `CLOSE_WAIT`, `FIN_WAIT_2`, `LAST_ACK`, `TIME_WAIT`).',
+          String.raw`Thuộc công thức Kiểm soát luồng: $\text{rwnd} = \text{RcvBuffer} - (\text{LastByteRcvd} - \text{LastByteRead})$ và xử lý ` + '`rwnd = 0`' + String.raw` bằng 1-byte probe.`,
         ],
         flashcards: [
           {
@@ -1367,6 +1461,13 @@ N_{\max}^{\text{SR}} &= 2^{k-1} = 2^{4-1} = 8 \quad (N_{\text{send}} + N_{\text{
             answer:
               '(1) Để kịp **gửi lại gói `ACK` cuối cùng** nếu gói này bị mất và Server gửi lại `FIN`; (2) Đảm bảo mọi segment cũ bị trễ trên mạng đều hết hạn trước khi tái sử dụng cùng cặp port.',
             tag: 'Connection Mgmt',
+          },
+          {
+            id: 'csc10008-c3-fc22b',
+            question: 'Kể tên đầy đủ các trường trong TCP Header 20 byte và ý nghĩa 6 cờ (`URG, ACK, PSH, RST, SYN, FIN`) theo `MMT.pdf` tr. 21–22.',
+            answer:
+              '**20 byte (5 × 32 bit):** `Source Port` (16b), `Dest Port` (16b), `Seq` (32b), `Ack` (32b), `Header Length` (4b), `Reserved` (6b, có mở rộng ECN), **6 Flags** (6b), `Receive Window` (16b), `Checksum` (16b), `Urgent Pointer` (16b) [+ `Options` 0–40B]. **6 cờ:** `URG` (Urgent pointer hợp lệ), `ACK` (Ack hợp lệ), `PSH` (đẩy dữ liệu ngay), `RST` (reset kết nối), `SYN` (thiết lập), `FIN` (đóng kết nối).',
+            tag: 'TCP Header [KTHP]',
           },
         ],
       },
