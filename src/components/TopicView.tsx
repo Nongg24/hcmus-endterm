@@ -40,6 +40,7 @@ import type {
 import { ContentRenderer } from './ContentRenderer';
 import { MathText } from './MathText';
 import { CodeBlock } from './CodeBlock';
+import { FigureBlock } from './FigureBlock';
 import { getChecklistKey } from '../hooks/useStudyStore';
 
 export type TopicTabId = 'theory' | 'intuition' | 'examples' | 'review';
@@ -1001,6 +1002,10 @@ export const TopicView: React.FC<TopicViewProps> = ({
                       className="text-[15px] sm:text-base text-[#e5dcc5]"
                     />
                   </div>
+
+                  {example.problemFigure && (
+                    <FigureBlock {...example.problemFigure} />
+                  )}
 
                   {example.problemCode && (
                     <CodeBlock

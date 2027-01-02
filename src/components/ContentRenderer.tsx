@@ -4,6 +4,7 @@ import type { ContentBlock } from '../types/exam';
 import { MathText, FormulaDisplay } from './MathText';
 import { CodeBlock } from './CodeBlock';
 import { DiagramBlock } from './DiagramBlock';
+import { FigureBlock } from './FigureBlock';
 
 interface ContentRendererProps {
   blocks: ContentBlock[];
@@ -143,6 +144,27 @@ const SingleContentBlock: React.FC<{ block: ContentBlock }> = ({ block }) => {
         <div className="min-w-0 max-w-full space-y-2">
           {block.mermaid && (
             <DiagramBlock chart={block.mermaid} title={block.title} />
+          )}
+          {block.content && (
+            <MathText
+              text={block.content}
+              className="px-1 text-sm sm:text-[15px] text-[#9da9a0]"
+            />
+          )}
+        </div>
+      );
+
+    case 'figure':
+      return (
+        <div className="min-w-0 max-w-full space-y-2">
+          {block.src && (
+            <FigureBlock
+              src={block.src}
+              alt={block.alt ?? block.title ?? 'Hình minh họa vật lý'}
+              title={block.title}
+              caption={block.caption}
+              maxWidth={block.maxWidth}
+            />
           )}
           {block.content && (
             <MathText

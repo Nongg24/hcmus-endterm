@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" role="img" aria-label="So sánh nhiễu xạ Fresnel chùm song song qua lỗ tròn và đĩa tròn chắn sáng">
+  <defs>
+    <marker id="c6fp-ae-blue" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#7fbbb3"/></marker>
+    <marker id="c6fp-as-blue" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#7fbbb3"/></marker>
+    <marker id="c6fp-ae-aqua" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#83c092"/></marker>
+    <marker id="c6fp-as-aqua" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#83c092"/></marker>
+    <marker id="c6fp-ae-orange" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#e69875"/></marker>
+    <marker id="c6fp-as-orange" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#e69875"/></marker>
+    <marker id="c6fp-ae-gold" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#dbbc7f"/></marker>
+    <marker id="c6fp-as-gold" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#dbbc7f"/></marker>
+    <marker id="c6fp-ae-green" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#a7c080"/></marker>
+    <marker id="c6fp-as-green" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#a7c080"/></marker>
+    <marker id="c6fp-ae-red" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#e67e80"/></marker>
+    <marker id="c6fp-as-red" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#e67e80"/></marker>
+    <marker id="c6fp-ae-glass" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#d699b6"/></marker>
+    <marker id="c6fp-as-glass" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#d699b6"/></marker>
+    <marker id="c6fp-ae-text" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#e5dcc5"/></marker>
+    <marker id="c6fp-as-text" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#e5dcc5"/></marker>
+    <marker id="c6fp-ae-text2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#d3c6aa"/></marker>
+    <marker id="c6fp-as-text2" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#d3c6aa"/></marker>
+    <marker id="c6fp-ae-muted" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#9da9a0"/></marker>
+    <marker id="c6fp-as-muted" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#9da9a0"/></marker>
+    <radialGradient id="c6fp-bright" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8e0" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#dbbc7f" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#151a1d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c6fp-poisson" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8e0" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#a7c080" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#151a1d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    text { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .halo-bg { paint-order: stroke; stroke: #1e2326; stroke-width: 5px; stroke-linejoin: round; }
+    .halo-panel { paint-order: stroke; stroke: #272e33; stroke-width: 5px; stroke-linejoin: round; }
+    .halo-screen { paint-order: stroke; stroke: #151a1d; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#1e2326" stroke="#3c474d" stroke-width="1.5"/>
+
+  <text x="380.0" y="38.0" font-size="18" fill="#e5dcc5" text-anchor="middle" font-weight="700">Nhiễu xạ Fresnel chùm song song: Lỗ tròn vs Đĩa chắn</text>
+  <rect x="24.0" y="52.0" width="712.0" height="30.0" rx="8" fill="#dbbc7f" fill-opacity="0.12" stroke="#dbbc7f" stroke-width="1.3" stroke-opacity="0.85"/>
+  <text x="380.0" y="72.0" font-size="14" fill="#dbbc7f" text-anchor="middle" font-weight="700">Chùm song song (a → ∞):  <tspan font-style="italic">r</tspan><tspan dy="4" font-size="14" font-style="normal">k</tspan><tspan dy="-4">&#8203;</tspan> = √(k·b·λ)   |   Không màn chắn: A₀ = A₁/2,  I₀ = A₁²/4</text>
+  <rect x="24.0" y="92.0" width="348.0" height="304.0" rx="10" fill="#272e33" stroke="#495156" stroke-width="1.2"/>
+  <text x="198.0" y="116.0" font-size="15" fill="#7fbbb3" text-anchor="middle" font-weight="700">(a) Chùm song song qua Lỗ tròn</text>
+  <line x1="40.00" y1="156.00" x2="114.00" y2="156.00" stroke="#dbbc7f" stroke-width="1.7" marker-end="url(#c6fp-ae-gold)"/>
+  <line x1="40.00" y1="186.00" x2="114.00" y2="186.00" stroke="#dbbc7f" stroke-width="1.7" marker-end="url(#c6fp-ae-gold)"/>
+  <line x1="40.00" y1="216.00" x2="114.00" y2="216.00" stroke="#dbbc7f" stroke-width="1.7" marker-end="url(#c6fp-ae-gold)"/>
+  <line x1="64.00" y1="144.00" x2="64.00" y2="228.00" stroke="#dbbc7f" stroke-width="1.2" stroke-opacity="0.45"/>
+  <line x1="84.00" y1="144.00" x2="84.00" y2="228.00" stroke="#dbbc7f" stroke-width="1.2" stroke-opacity="0.45"/>
+  <rect x="124.0" y="128" width="8" height="24.0" rx="2" fill="#9da9a0"/>
+  <rect x="124.0" y="220.0" width="8" height="24.0" rx="2" fill="#9da9a0"/>
+  <line x1="128.00" y1="152.00" x2="128.00" y2="220.00" stroke="#7fbbb3" stroke-width="2.2" stroke-dasharray="3 3"/>
+  <text x="118.0" y="174.0" font-size="15" fill="#7fbbb3" text-anchor="end" font-weight="700" font-style="italic">r</text>
+  <line x1="128.00" y1="152.00" x2="304.00" y2="186.00" stroke="#7fbbb3" stroke-width="1.8"/>
+  <line x1="128.00" y1="220.00" x2="304.00" y2="186.00" stroke="#7fbbb3" stroke-width="1.8"/>
+  <line x1="128.00" y1="186.00" x2="304.00" y2="186.00" stroke="#9da9a0" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <line x1="304.00" y1="130.00" x2="304.00" y2="242.00" stroke="#d3c6aa" stroke-width="2.0"/>
+  <circle cx="304.0" cy="186.0" r="4.5" fill="#a7c080"/>
+  <text x="294.0" y="174.0" font-size="15" fill="#a7c080" text-anchor="end" font-weight="700">M</text>
+  <circle cx="338" cy="156" r="18" fill="#151a1d" stroke="#a7c080" stroke-width="1.2"/>
+  <circle cx="338" cy="156" r="12" fill="url(#c6fp-bright)"/>
+  <text x="338.0" y="187.0" font-size="14" fill="#a7c080" text-anchor="middle" font-weight="700">k=1</text>
+  <circle cx="338" cy="218" r="18" fill="#151a1d" stroke="#e67e80" stroke-width="1.2"/>
+  <circle cx="338" cy="218" r="11" fill="none" stroke="#dbbc7f" stroke-width="3.2" stroke-opacity="0.7"/>
+  <circle cx="338" cy="218" r="4.5" fill="#151a1d"/>
+  <text x="338.0" y="250.0" font-size="14" fill="#e67e80" text-anchor="middle" font-weight="700">k=2</text>
+  <line x1="130.00" y1="260.00" x2="302.00" y2="260.00" stroke="#d3c6aa" stroke-width="1.5" marker-start="url(#c6fp-as-text2)" marker-end="url(#c6fp-ae-text2)"/>
+  <text x="216.0" y="254.0" font-size="15" fill="#e5dcc5" text-anchor="middle" font-weight="700" font-style="italic">b</text>
+  <rect x="38.0" y="276.0" width="320.0" height="48.0" rx="8" fill="#a7c080" fill-opacity="0.14" stroke="#a7c080" stroke-width="1.3" stroke-opacity="0.85"/>
+  <text x="198.0" y="297.0" font-size="14" fill="#e5dcc5" text-anchor="middle" font-weight="600">k = 1 (r = √(bλ)):  <tspan font-style="italic">A</tspan><tspan dy="4" font-size="14" font-style="normal">M</tspan><tspan dy="-4">&#8203;</tspan> = A₁ = 2A₀</text>
+  <text x="198.0" y="317.0" font-size="14" fill="#a7c080" text-anchor="middle" font-weight="700">⇒  <tspan font-style="italic">I</tspan><tspan dy="4" font-size="14" font-style="normal">M</tspan><tspan dy="-4">&#8203;</tspan> = 4I₀  (sáng gấp 4 lần!)</text>
+  <rect x="38.0" y="334.0" width="320.0" height="48.0" rx="8" fill="#e67e80" fill-opacity="0.14" stroke="#e67e80" stroke-width="1.3" stroke-opacity="0.85"/>
+  <text x="198.0" y="355.0" font-size="14" fill="#e5dcc5" text-anchor="middle" font-weight="600">k = 2 (r = √(2bλ)):  <tspan font-style="italic">A</tspan><tspan dy="4" font-size="14" font-style="normal">M</tspan><tspan dy="-4">&#8203;</tspan> = A₁ − A₂ ≈ 0</text>
+  <text x="198.0" y="375.0" font-size="14" fill="#e67e80" text-anchor="middle" font-weight="700">⇒  <tspan font-style="italic">I</tspan><tspan dy="4" font-size="14" font-style="normal">M</tspan><tspan dy="-4">&#8203;</tspan> = 0  (tâm M tối hoàn toàn)</text>
+  <rect x="388.0" y="92.0" width="348.0" height="304.0" rx="10" fill="#272e33" stroke="#495156" stroke-width="1.2"/>
+  <text x="562.0" y="116.0" font-size="15" fill="#e69875" text-anchor="middle" font-weight="700">(b) Đĩa tròn chắn sáng (che m đới đầu)</text>
+  <line x1="404.00" y1="156.00" x2="478.00" y2="156.00" stroke="#dbbc7f" stroke-width="1.7" marker-end="url(#c6fp-ae-gold)"/>
+  <line x1="404.00" y1="186.00" x2="478.00" y2="186.00" stroke="#dbbc7f" stroke-width="1.7" marker-end="url(#c6fp-ae-gold)"/>
+  <line x1="404.00" y1="216.00" x2="478.00" y2="216.00" stroke="#dbbc7f" stroke-width="1.7" marker-end="url(#c6fp-ae-gold)"/>
+  <line x1="428.00" y1="144.00" x2="428.00" y2="228.00" stroke="#dbbc7f" stroke-width="1.2" stroke-opacity="0.45"/>
+  <line x1="448.00" y1="144.00" x2="448.00" y2="228.00" stroke="#dbbc7f" stroke-width="1.2" stroke-opacity="0.45"/>
+  <rect x="492.0" y="160.0" width="174.0" height="52.0" fill="#151a1d" fill-opacity="0.72"/>
+  <rect x="487.0" y="160.0" width="10" height="52.0" rx="3" fill="#e67e80" fill-opacity="0.85" stroke="#e5dcc5" stroke-width="1.2"/>
+  <text x="492.0" y="144.0" font-size="14" fill="#e67e80" text-anchor="middle" font-weight="700">Đĩa chắn</text>
+  <line x1="492.00" y1="156.00" x2="666.00" y2="156.00" stroke="#7fbbb3" stroke-width="1.3" stroke-opacity="0.50"/>
+  <line x1="492.00" y1="216.00" x2="666.00" y2="216.00" stroke="#7fbbb3" stroke-width="1.3" stroke-opacity="0.50"/>
+  <line x1="492.00" y1="160.00" x2="666.00" y2="186.00" stroke="#83c092" stroke-width="2.0" stroke-dasharray="5 3"/>
+  <line x1="492.00" y1="212.00" x2="666.00" y2="186.00" stroke="#83c092" stroke-width="2.0" stroke-dasharray="5 3"/>
+  <line x1="666.00" y1="130.00" x2="666.00" y2="242.00" stroke="#d3c6aa" stroke-width="2.0"/>
+  <circle cx="666.0" cy="186.0" r="9" fill="url(#c6fp-poisson)"/>
+  <circle cx="666.0" cy="186.0" r="3.5" fill="#fff8e0"/>
+  <text x="656.0" y="174.0" font-size="15" fill="#dbbc7f" text-anchor="end" font-weight="700">M</text>
+  <circle cx="702" cy="186" r="22" fill="#dbbc7f" fill-opacity="0.30" stroke="#495156" stroke-width="1.2"/>
+  <circle cx="702" cy="186" r="14" fill="#151a1d"/>
+  <circle cx="702" cy="186" r="6" fill="url(#c6fp-poisson)"/>
+  <circle cx="702" cy="186" r="2.2" fill="#fff8e0"/>
+  <text x="702.0" y="224.0" font-size="14" fill="#dbbc7f" text-anchor="middle" font-weight="700">Poisson</text>
+  <line x1="494.00" y1="260.00" x2="664.00" y2="260.00" stroke="#d3c6aa" stroke-width="1.5" marker-start="url(#c6fp-as-text2)" marker-end="url(#c6fp-ae-text2)"/>
+  <text x="579.0" y="254.0" font-size="15" fill="#e5dcc5" text-anchor="middle" font-weight="700" font-style="italic">b</text>
+  <rect x="402.0" y="276.0" width="320.0" height="48.0" rx="8" fill="#dbbc7f" fill-opacity="0.14" stroke="#dbbc7f" stroke-width="1.3" stroke-opacity="0.85"/>
+  <text x="562.0" y="297.0" font-size="14" fill="#dbbc7f" text-anchor="middle" font-weight="700">Điểm sáng Poisson — Tâm M LUÔN SÁNG!</text>
+  <text x="562.0" y="317.0" font-size="14" fill="#d3c6aa" text-anchor="middle">Sóng vòng qua mép đĩa gặp nhau cùng pha</text>
+  <rect x="402.0" y="334.0" width="320.0" height="48.0" rx="8" fill="#83c092" fill-opacity="0.13" stroke="#83c092" stroke-width="1.3" stroke-opacity="0.85"/>
+  <text x="562.0" y="355.0" font-size="14" fill="#e5dcc5" text-anchor="middle" font-weight="600">Còn các đới (m+1), (m+2)… → ∞:</text>
+  <text x="562.0" y="375.0" font-size="14" fill="#83c092" text-anchor="middle" font-weight="700"><tspan font-style="italic">A</tspan><tspan dy="4" font-size="14" font-style="normal">M</tspan><tspan dy="-4">&#8203;</tspan> ≈ <tspan font-style="italic">A</tspan><tspan dy="4" font-size="14" font-style="normal">m+1</tspan><tspan dy="-4">&#8203;</tspan>/2 ≈ A₀   ⇒   <tspan font-style="italic">I</tspan><tspan dy="4" font-size="14" font-style="normal">M</tspan><tspan dy="-4">&#8203;</tspan> ≈ I₀</text>
+</svg>

@@ -14,8 +14,16 @@ export interface ExamInfo {
   note?: string;
 }
 
+export interface FigureAsset {
+  src: string;        // e.g. '/figures/phy00002/c3-biot-savart-straight.svg'
+  alt: string;        // accessible description
+  title?: string;     // header title (supports inline MathText)
+  caption?: string;   // footer explanation (supports MathText)
+  maxWidth?: number;  // optional max-width in px (default 720)
+}
+
 export interface ContentBlock {
-  type: 'text' | 'bullets' | 'formula' | 'code' | 'diagram' | 'table' | 'callout';
+  type: 'text' | 'bullets' | 'formula' | 'code' | 'diagram' | 'figure' | 'table' | 'callout';
   title?: string;
   content?: string;
   items?: string[];
@@ -24,6 +32,10 @@ export interface ContentBlock {
   language?: string;
   code?: string;
   mermaid?: string;
+  src?: string;
+  alt?: string;
+  caption?: string;
+  maxWidth?: number;
   headers?: string[];
   rows?: string[][];
   variant?: 'info' | 'tip' | 'warning' | 'intuition';
@@ -47,6 +59,7 @@ export interface WorkedExample {
   difficulty?: 'basic' | 'medium' | 'hard';
   problem: string;
   problemCode?: { language: string; code: string };
+  problemFigure?: FigureAsset;
   mcqOptions?: McqOption[];
   thinkingSteps: string[];
   solutionSteps: ContentBlock[];
@@ -113,6 +126,7 @@ export interface MockExamQuestion {
   prompt: string;
   promptCode?: { language: string; code: string };
   promptDiagram?: string;
+  promptFigure?: FigureAsset;
   promptTable?: { headers: string[]; rows: string[][] };
   options?: McqOption[];
   acceptedAnswers?: string[];   // Normalized accepted short answers, e.g. ['120', '5!']

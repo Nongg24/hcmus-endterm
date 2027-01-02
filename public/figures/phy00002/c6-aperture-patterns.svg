@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="100%" role="img" aria-label="Phác thảo 3 ảnh nhiễu xạ 2D Fraunhofer của lỗ tròn, lỗ vuông và khe hẹp dọc">
+  <defs>
+    <marker id="c6ap-ae-blue" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#7fbbb3"/></marker>
+    <marker id="c6ap-as-blue" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#7fbbb3"/></marker>
+    <marker id="c6ap-ae-aqua" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#83c092"/></marker>
+    <marker id="c6ap-as-aqua" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#83c092"/></marker>
+    <marker id="c6ap-ae-orange" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#e69875"/></marker>
+    <marker id="c6ap-as-orange" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#e69875"/></marker>
+    <marker id="c6ap-ae-gold" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#dbbc7f"/></marker>
+    <marker id="c6ap-as-gold" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#dbbc7f"/></marker>
+    <marker id="c6ap-ae-green" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#a7c080"/></marker>
+    <marker id="c6ap-as-green" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#a7c080"/></marker>
+    <marker id="c6ap-ae-red" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#e67e80"/></marker>
+    <marker id="c6ap-as-red" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#e67e80"/></marker>
+    <marker id="c6ap-ae-glass" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#d699b6"/></marker>
+    <marker id="c6ap-as-glass" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#d699b6"/></marker>
+    <marker id="c6ap-ae-text" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#e5dcc5"/></marker>
+    <marker id="c6ap-as-text" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#e5dcc5"/></marker>
+    <marker id="c6ap-ae-text2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#d3c6aa"/></marker>
+    <marker id="c6ap-as-text2" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#d3c6aa"/></marker>
+    <marker id="c6ap-ae-muted" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#9da9a0"/></marker>
+    <marker id="c6ap-as-muted" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#9da9a0"/></marker>
+    <radialGradient id="c6ap-airy-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffdf2" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#dbbc7f" stop-opacity="0.92"/>
+      <stop offset="85%" stop-color="#7fbbb3" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#151a1d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    text { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .halo-bg { paint-order: stroke; stroke: #1e2326; stroke-width: 5px; stroke-linejoin: round; }
+    .halo-panel { paint-order: stroke; stroke: #272e33; stroke-width: 5px; stroke-linejoin: round; }
+    .halo-screen { paint-order: stroke; stroke: #151a1d; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="1" y="1" width="758" height="398" rx="14" fill="#1e2326" stroke="#3c474d" stroke-width="1.5"/>
+
+  <text x="380.0" y="38.0" font-size="18" fill="#e5dcc5" text-anchor="middle" font-weight="700">Ảnh nhiễu xạ 2D Fraunhofer theo hình dạng khẩu độ</text>
+  <rect x="24.0" y="56.0" width="224.0" height="320.0" rx="10" fill="#272e33" stroke="#495156" stroke-width="1.2"/>
+  <text x="136.0" y="80.0" font-size="15" fill="#7fbbb3" text-anchor="middle" font-weight="700">(a) Lỗ tròn</text>
+  <rect x="107.0" y="92" width="58" height="52" rx="6" fill="#151a1d" stroke="#495156" stroke-width="1.3"/>
+  <line x1="136.00" y1="148.00" x2="136.00" y2="168.00" stroke="#9da9a0" stroke-width="1.8" marker-end="url(#c6ap-ae-muted)"/>
+  <rect x="48.0" y="174" width="176" height="134" rx="8" fill="#151a1d" stroke="#495156" stroke-width="1.4"/>
+  <rect x="268.0" y="56.0" width="224.0" height="320.0" rx="10" fill="#272e33" stroke="#495156" stroke-width="1.2"/>
+  <text x="380.0" y="80.0" font-size="15" fill="#e69875" text-anchor="middle" font-weight="700">(b) Lỗ vuông</text>
+  <rect x="351.0" y="92" width="58" height="52" rx="6" fill="#151a1d" stroke="#495156" stroke-width="1.3"/>
+  <line x1="380.00" y1="148.00" x2="380.00" y2="168.00" stroke="#9da9a0" stroke-width="1.8" marker-end="url(#c6ap-ae-muted)"/>
+  <rect x="292.0" y="174" width="176" height="134" rx="8" fill="#151a1d" stroke="#495156" stroke-width="1.4"/>
+  <rect x="512.0" y="56.0" width="224.0" height="320.0" rx="10" fill="#272e33" stroke="#495156" stroke-width="1.2"/>
+  <text x="624.0" y="80.0" font-size="15" fill="#a7c080" text-anchor="middle" font-weight="700">(c) Khe hẹp dọc</text>
+  <rect x="595.0" y="92" width="58" height="52" rx="6" fill="#151a1d" stroke="#495156" stroke-width="1.3"/>
+  <line x1="624.00" y1="148.00" x2="624.00" y2="168.00" stroke="#9da9a0" stroke-width="1.8" marker-end="url(#c6ap-ae-muted)"/>
+  <rect x="536.0" y="174" width="176" height="134" rx="8" fill="#151a1d" stroke="#495156" stroke-width="1.4"/>
+  <circle cx="136.0" cy="118" r="13" fill="#e5dcc5"/>
+  <circle cx="136.0" cy="241.0" r="28.1" fill="none" stroke="#dbbc7f" stroke-width="5.2" stroke-opacity="0.56"/>
+  <circle cx="136.0" cy="241.0" r="46.1" fill="none" stroke="#dbbc7f" stroke-width="4.0" stroke-opacity="0.3"/>
+  <circle cx="136.0" cy="241.0" r="63.7" fill="none" stroke="#dbbc7f" stroke-width="3.0" stroke-opacity="0.16"/>
+  <circle cx="136.0" cy="241.0" r="21.0" fill="url(#c6ap-airy-core)"/>
+  <text x="136.0" y="334.0" font-size="14" fill="#e5dcc5" text-anchor="middle" font-weight="600">Đĩa sáng trung tâm Airy</text>
+  <text x="136.0" y="356.0" font-size="14" fill="#9da9a0" text-anchor="middle">+ vòng đồng tâm mờ dần</text>
+  <rect x="368.0" y="106" width="24" height="24" fill="#e5dcc5"/>
+  <line x1="300.00" y1="241.00" x2="460.00" y2="241.00" stroke="#374145" stroke-width="1.0" stroke-dasharray="3 3"/>
+  <line x1="380.00" y1="181.00" x2="380.00" y2="301.00" stroke="#374145" stroke-width="1.0" stroke-dasharray="3 3"/>
+  <text x="456.0" y="233.0" font-size="14" fill="#9da9a0" text-anchor="end" font-style="italic">x</text>
+  <text x="392.0" y="193.0" font-size="14" fill="#9da9a0" text-anchor="start" font-style="italic">y</text>
+  <rect x="367.0" y="228.0" width="26" height="26" rx="5" fill="#dbbc7f" fill-opacity="0.92"/>
+  <rect x="372.0" y="233.0" width="16" height="16" rx="3" fill="#fffdf2"/>
+  <rect x="349.5" y="234.0" width="13" height="14" rx="3" fill="#e69875" fill-opacity="0.65"/>
+  <rect x="373.0" y="210.5" width="14" height="13" rx="3" fill="#e69875" fill-opacity="0.65"/>
+  <rect x="397.5" y="234.0" width="13" height="14" rx="3" fill="#e69875" fill-opacity="0.65"/>
+  <rect x="373.0" y="258.5" width="14" height="13" rx="3" fill="#e69875" fill-opacity="0.65"/>
+  <rect x="333.5" y="234.0" width="11" height="14" rx="3" fill="#e69875" fill-opacity="0.38"/>
+  <rect x="373.0" y="194.5" width="14" height="11" rx="3" fill="#e69875" fill-opacity="0.38"/>
+  <rect x="415.5" y="234.0" width="11" height="14" rx="3" fill="#e69875" fill-opacity="0.38"/>
+  <rect x="373.0" y="276.5" width="14" height="11" rx="3" fill="#e69875" fill-opacity="0.38"/>
+  <rect x="318.0" y="234.0" width="10" height="14" rx="3" fill="#e69875" fill-opacity="0.20"/>
+  <rect x="373.0" y="179.0" width="14" height="10" rx="3" fill="#e69875" fill-opacity="0.20"/>
+  <rect x="432.0" y="234.0" width="10" height="14" rx="3" fill="#e69875" fill-opacity="0.20"/>
+  <rect x="373.0" y="293.0" width="14" height="10" rx="3" fill="#e69875" fill-opacity="0.20"/>
+  <rect x="351.5" y="212.5" width="9" height="9" rx="2" fill="#e69875" fill-opacity="0.16"/>
+  <rect x="351.5" y="260.5" width="9" height="9" rx="2" fill="#e69875" fill-opacity="0.16"/>
+  <rect x="399.5" y="212.5" width="9" height="9" rx="2" fill="#e69875" fill-opacity="0.16"/>
+  <rect x="399.5" y="260.5" width="9" height="9" rx="2" fill="#e69875" fill-opacity="0.16"/>
+  <text x="380.0" y="334.0" font-size="14" fill="#e5dcc5" text-anchor="middle" font-weight="600">Chữ thập vuông góc Ox, Oy</text>
+  <text x="380.0" y="356.0" font-size="14" fill="#9da9a0" text-anchor="middle">sinc²(α) · sinc²(β)</text>
+  <rect x="620.5" y="100" width="7" height="36" fill="#e5dcc5"/>
+  <rect x="606.0" y="226.0" width="36" height="30" rx="5" fill="#a7c080" fill-opacity="0.88"/>
+  <rect x="612.0" y="231.0" width="24" height="20" rx="3" fill="#fffdf2" fill-opacity="0.92"/>
+  <rect x="586.5" y="229.0" width="15" height="24" rx="3" fill="#a7c080" fill-opacity="0.62"/>
+  <rect x="646.5" y="229.0" width="15" height="24" rx="3" fill="#a7c080" fill-opacity="0.62"/>
+  <rect x="567.0" y="229.0" width="14" height="24" rx="3" fill="#a7c080" fill-opacity="0.36"/>
+  <rect x="667.0" y="229.0" width="14" height="24" rx="3" fill="#a7c080" fill-opacity="0.36"/>
+  <rect x="548.5" y="229.0" width="13" height="24" rx="3" fill="#a7c080" fill-opacity="0.19"/>
+  <rect x="686.5" y="229.0" width="13" height="24" rx="3" fill="#a7c080" fill-opacity="0.19"/>
+  <line x1="606.00" y1="269.00" x2="642.00" y2="269.00" stroke="#dbbc7f" stroke-width="1.5" marker-start="url(#c6ap-as-gold)" marker-end="url(#c6ap-ae-gold)"/>
+  <text x="624.0" y="289.0" font-size="14" fill="#dbbc7f" text-anchor="middle" font-weight="700">Rộng gấp đôi (2×)</text>
+  <text x="624.0" y="334.0" font-size="14" fill="#e5dcc5" text-anchor="middle" font-weight="600">Dải vân nằm NGANG</text>
+  <text x="624.0" y="356.0" font-size="14" fill="#9da9a0" text-anchor="middle">Vuông góc với khe dọc</text>
+</svg>

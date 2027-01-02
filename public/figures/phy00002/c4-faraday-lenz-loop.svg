@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="100%">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#7fbbb3"/></marker>
+    <marker id="arr-sm-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#7fbbb3"/></marker>
+    <marker id="arr-mint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#83c092"/></marker>
+    <marker id="arr-sm-mint" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#83c092"/></marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#e69875"/></marker>
+    <marker id="arr-sm-orange" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#e69875"/></marker>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#dbbc7f"/></marker>
+    <marker id="arr-sm-gold" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#dbbc7f"/></marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#a7c080"/></marker>
+    <marker id="arr-sm-green" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#a7c080"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#e67e80"/></marker>
+    <marker id="arr-sm-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#e67e80"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#d699b6"/></marker>
+    <marker id="arr-sm-purple" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#d699b6"/></marker>
+    <marker id="arr-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#e5dcc5"/></marker>
+    <marker id="arr-sm-text" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#e5dcc5"/></marker>
+    <marker id="arr-sec" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#d3c6aa"/></marker>
+    <marker id="arr-sm-sec" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#d3c6aa"/></marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#9da9a0"/></marker>
+    <marker id="arr-sm-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#9da9a0"/></marker>
+  </defs>
+  <rect x="1.0" y="1.0" width="758.0" height="398.0" rx="14" fill="#1e2326" stroke="#3c474d" stroke-width="1.5"/>
+  <text x="380.0" y="34.0" font-size="18" font-weight="700" fill="#e5dcc5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">Định luật Faraday–Lenz: Chiều dòng cảm ứng i_c ("Tăng chống — Giảm bù")</text>
+  <rect x="24.0" y="52.0" width="348.0" height="324.0" rx="10" fill="#272e33" stroke="#495156" stroke-width="1.2"/>
+  <text x="38.0" y="76.0" font-size="15" font-weight="700" fill="#a7c080" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">(a) Từ trường B(t) (⊗) đang TĂNG</text>
+  <line x1="36.0" y1="86.0" x2="360.0" y2="86.0" stroke="#3c474d" stroke-width="1" stroke-linecap="round"/>
+  <circle cx="62.0" cy="122.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="57.0" y1="117.0" x2="67.0" y2="127.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="57.0" y1="127.0" x2="67.0" y2="117.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="62.0" cy="200.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="57.0" y1="195.0" x2="67.0" y2="205.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="57.0" y1="205.0" x2="67.0" y2="195.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="62.0" cy="274.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="57.0" y1="269.0" x2="67.0" y2="279.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="57.0" y1="279.0" x2="67.0" y2="269.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="118.0" cy="122.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="113.0" y1="117.0" x2="123.0" y2="127.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="113.0" y1="127.0" x2="123.0" y2="117.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="118.0" cy="200.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="113.0" y1="195.0" x2="123.0" y2="205.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="113.0" y1="205.0" x2="123.0" y2="195.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="118.0" cy="274.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="113.0" y1="269.0" x2="123.0" y2="279.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="113.0" y1="279.0" x2="123.0" y2="269.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="278.0" cy="122.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="273.0" y1="117.0" x2="283.0" y2="127.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="273.0" y1="127.0" x2="283.0" y2="117.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="278.0" cy="200.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="273.0" y1="195.0" x2="283.0" y2="205.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="273.0" y1="205.0" x2="283.0" y2="195.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="278.0" cy="274.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="273.0" y1="269.0" x2="283.0" y2="279.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="273.0" y1="279.0" x2="283.0" y2="269.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="334.0" cy="122.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="329.0" y1="117.0" x2="339.0" y2="127.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="329.0" y1="127.0" x2="339.0" y2="117.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="334.0" cy="200.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="329.0" y1="195.0" x2="339.0" y2="205.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="329.0" y1="205.0" x2="339.0" y2="195.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="334.0" cy="274.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="329.0" y1="269.0" x2="339.0" y2="279.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="329.0" y1="279.0" x2="339.0" y2="269.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="172.0" cy="116.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="167.0" y1="111.0" x2="177.0" y2="121.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="167.0" y1="121.0" x2="177.0" y2="111.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="172.0" cy="282.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="167.0" y1="277.0" x2="177.0" y2="287.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="167.0" y1="287.0" x2="177.0" y2="277.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="224.0" cy="116.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="219.0" y1="111.0" x2="229.0" y2="121.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="219.0" y1="121.0" x2="229.0" y2="111.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="224.0" cy="282.0" r="8.0" fill="#272e33" fill-opacity="0.5525" stroke="#7fbbb3" stroke-width="1.7" stroke-opacity="0.65"/>
+  <line x1="219.0" y1="277.0" x2="229.0" y2="287.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <line x1="219.0" y1="287.0" x2="229.0" y2="277.0" stroke="#7fbbb3" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+  <rect x="52.0" y="96.0" width="152.0" height="28.0" rx="6" fill="#232a2e" fill-opacity="0.92" stroke="#a7c080" stroke-width="1.2"/>
+  <text x="128.0" y="114.9" font-size="14" font-weight="600" fill="#a7c080" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">dB/dt &gt; 0 (Φ tăng)</text>
+  <circle cx="198.0" cy="204.0" r="68.0" fill="#e67e80" fill-opacity="0.08" stroke="#e69875" stroke-width="4.0"/>
+  <polygon points="241.7,151.6 255.5,156.8 247.0,165.4" fill="#e69875"/>
+  <polygon points="145.6,160.3 150.8,146.5 159.4,155.0" fill="#e69875"/>
+  <polygon points="154.3,256.4 140.5,251.2 149.0,242.6" fill="#e69875"/>
+  <polygon points="250.4,247.7 245.2,261.5 236.6,253.0" fill="#e69875"/>
+  <circle cx="198.0" cy="196.0" r="14.0" fill="#272e33" fill-opacity="0.85" stroke="#e67e80" stroke-width="2.5" stroke-opacity="1.0"/>
+  <circle cx="198.0" cy="196.0" r="4.5" fill="#e67e80" fill-opacity="1.0"/>
+  <text x="198.0" y="228.0" font-size="15" font-weight="700" fill="#e67e80" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">B_c (⊙)</text>
+  <text x="198.0" y="246.0" font-size="14" font-weight="600" fill="#e67e80" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">chống lại</text>
+  <text x="278.0" y="160.0" font-size="16" font-weight="700" fill="#e69875" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">i_c</text>
+  <rect x="42.0" y="322.0" width="312.0" height="38.0" rx="6" fill="#232a2e" fill-opacity="0.92" stroke="#e67e80" stroke-width="1.2"/>
+  <text x="198.0" y="345.9" font-size="14" font-weight="600" fill="#e5dcc5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">B_c ↑↓ B (⊙)  ⇒  i_c ngược chiều KĐH</text>
+  <rect x="388.0" y="52.0" width="348.0" height="324.0" rx="10" fill="#272e33" stroke="#495156" stroke-width="1.2"/>
+  <text x="402.0" y="76.0" font-size="15" font-weight="700" fill="#e67e80" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">(b) Từ trường B(t) (⊗) đang GIẢM</text>
+  <line x1="400.0" y1="86.0" x2="724.0" y2="86.0" stroke="#3c474d" stroke-width="1" stroke-linecap="round"/>
+  <circle cx="426.0" cy="122.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="421.4" y1="117.3" x2="430.6" y2="126.7" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="421.4" y1="126.7" x2="430.6" y2="117.3" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="426.0" cy="200.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="421.4" y1="195.3" x2="430.6" y2="204.7" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="421.4" y1="204.7" x2="430.6" y2="195.3" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="426.0" cy="274.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="421.4" y1="269.4" x2="430.6" y2="278.6" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="421.4" y1="278.6" x2="430.6" y2="269.4" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="482.0" cy="122.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="477.4" y1="117.3" x2="486.6" y2="126.7" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="477.4" y1="126.7" x2="486.6" y2="117.3" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="482.0" cy="200.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="477.4" y1="195.3" x2="486.6" y2="204.7" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="477.4" y1="204.7" x2="486.6" y2="195.3" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="482.0" cy="274.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="477.4" y1="269.4" x2="486.6" y2="278.6" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="477.4" y1="278.6" x2="486.6" y2="269.4" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="642.0" cy="122.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="637.4" y1="117.3" x2="646.6" y2="126.7" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="637.4" y1="126.7" x2="646.6" y2="117.3" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="642.0" cy="200.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="637.4" y1="195.3" x2="646.6" y2="204.7" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="637.4" y1="204.7" x2="646.6" y2="195.3" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="642.0" cy="274.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="637.4" y1="269.4" x2="646.6" y2="278.6" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="637.4" y1="278.6" x2="646.6" y2="269.4" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="698.0" cy="122.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="693.4" y1="117.3" x2="702.6" y2="126.7" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="693.4" y1="126.7" x2="702.6" y2="117.3" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="698.0" cy="200.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="693.4" y1="195.3" x2="702.6" y2="204.7" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="693.4" y1="204.7" x2="702.6" y2="195.3" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="698.0" cy="274.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="693.4" y1="269.4" x2="702.6" y2="278.6" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="693.4" y1="278.6" x2="702.6" y2="269.4" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="536.0" cy="116.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="531.4" y1="111.3" x2="540.6" y2="120.7" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="531.4" y1="120.7" x2="540.6" y2="111.3" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="536.0" cy="282.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="531.4" y1="277.4" x2="540.6" y2="286.6" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="531.4" y1="286.6" x2="540.6" y2="277.4" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="588.0" cy="116.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="583.4" y1="111.3" x2="592.6" y2="120.7" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="583.4" y1="120.7" x2="592.6" y2="111.3" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <circle cx="588.0" cy="282.0" r="7.5" fill="#272e33" fill-opacity="0.357" stroke="#7fbbb3" stroke-width="1.5" stroke-opacity="0.42"/>
+  <line x1="583.4" y1="277.4" x2="592.6" y2="286.6" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <line x1="583.4" y1="286.6" x2="592.6" y2="277.4" stroke="#7fbbb3" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.42"/>
+  <rect x="416.0" y="96.0" width="156.0" height="28.0" rx="6" fill="#232a2e" fill-opacity="0.92" stroke="#e67e80" stroke-width="1.2"/>
+  <text x="494.0" y="114.9" font-size="14" font-weight="600" fill="#e67e80" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">dB/dt &lt; 0 (Φ giảm)</text>
+  <circle cx="562.0" cy="204.0" r="68.0" fill="#a7c080" fill-opacity="0.08" stroke="#e69875" stroke-width="4.0"/>
+  <polygon points="614.4,160.3 600.6,155.0 609.2,146.5" fill="#e69875"/>
+  <polygon points="518.3,151.6 513.0,165.4 504.5,156.8" fill="#e69875"/>
+  <polygon points="509.6,247.7 523.4,253.0 514.8,261.5" fill="#e69875"/>
+  <polygon points="605.7,256.4 611.0,242.6 619.5,251.2" fill="#e69875"/>
+  <circle cx="562.0" cy="196.0" r="14.0" fill="#272e33" fill-opacity="0.85" stroke="#a7c080" stroke-width="2.5" stroke-opacity="1.0"/>
+  <line x1="553.3" y1="187.3" x2="570.7" y2="204.7" stroke="#a7c080" stroke-width="2.5" stroke-linecap="round" stroke-opacity="1.0"/>
+  <line x1="553.3" y1="204.7" x2="570.7" y2="187.3" stroke="#a7c080" stroke-width="2.5" stroke-linecap="round" stroke-opacity="1.0"/>
+  <text x="562.0" y="228.0" font-size="15" font-weight="700" fill="#a7c080" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">B_c (⊗)</text>
+  <text x="562.0" y="246.0" font-size="14" font-weight="600" fill="#a7c080" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">bù lại</text>
+  <text x="642.0" y="160.0" font-size="16" font-weight="700" fill="#e69875" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">i_c</text>
+  <rect x="406.0" y="322.0" width="312.0" height="38.0" rx="6" fill="#232a2e" fill-opacity="0.92" stroke="#a7c080" stroke-width="1.2"/>
+  <text x="562.0" y="345.9" font-size="14" font-weight="600" fill="#e5dcc5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">B_c ↑↑ B (⊗)  ⇒  i_c cùng chiều KĐH</text>
+</svg>

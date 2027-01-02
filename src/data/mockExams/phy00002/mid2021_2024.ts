@@ -37,6 +37,12 @@ export const phy00002Mid20212024Exams: MockExam[] = [
 a) Từ **hình 1a**, hãy xác định chiều và độ lớn của vec-tơ cảm ứng từ do dòng điện $I_1$ sinh ra tại điểm $A$?
 b) Người ta nối dài đoạn dây số 1 với đoạn dây số 2 (có hình dạng là một cung tròn $\pi/4$, tâm tại $A$), như **hình 1b**. Xác định chiều và độ lớn của vec-tơ cảm ứng từ tổng cộng tại điểm $A$ do cả hai đoạn dây sinh ra?
 c) Trong trường hợp một đoạn dây số 3, đi qua điểm $A$, có cùng kích thước với đoạn dây số 1, chạy song song với đoạn số 1, nhưng mang dòng điện $I_2 = 2I_1$, như **hình 1c**. Xác định lực từ tương tác giữa hai dòng điện này (đẩy hay hút)? Tính độ lớn lực tương tác từ này?`,
+        promptFigure: {
+          src: '/figures/phy00002/c3-biot-savart-straight.svg',
+          alt: 'Sơ đồ định luật Biot-Savart tính cảm ứng từ do đoạn dây thẳng hữu hạn gây ra tại điểm A',
+          title: String.raw`Câu (a) — Cảm ứng từ của đoạn dây thẳng hữu hạn theo định luật Biot–Savart`,
+          caption: String.raw`Sơ đồ tham khảo khoảng cách vuông góc và các góc nhìn hai đầu đoạn dây thẳng khi tính cảm ứng từ tại $A$.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -101,6 +107,13 @@ F &= \frac{\mu_0 I_1 I_2 l}{2\pi a} = \frac{4\pi \times 10^{-7} \cdot 1 \cdot 2 
 \end{aligned}`,
             condition: String.raw`Hai dòng điện chạy **cùng chiều** nên lực tương tác là **lực hút**. *(Ghi chú vật lý cho hai đoạn hữu hạn: nếu lấy xấp xỉ đều $F \approx I_2 l B_1 = 4\sqrt{2}\times 10^{-7} \approx 5.657 \times 10^{-7}\ \text{N}$; tích phân Biot–Savart chính xác cho hai đoạn dài $l$ đối diện là $F = \frac{\mu_0 I_1 I_2}{2\pi a}\left(\sqrt{a^2 + l^2} - a\right) = 4(\sqrt{5}-1)\times 10^{-7} \approx 4.944 \times 10^{-7}\ \text{N}$.)*`,
           },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c3-ampere-force-parallel.svg',
+            alt: 'Sơ đồ lực tương tác từ giữa hai dòng điện thẳng song song',
+            title: String.raw`Minh họa Câu (c) — Lực hút giữa hai dòng điện song song cùng chiều`,
+            caption: String.raw`Hai dòng điện song song cùng chiều hút nhau với lực Ampère tỉ lệ thuận $I_1 I_2 l / a$.`,
+          },
         ],
         pitfalls: [
           String.raw`Quên tính bán kính cung tròn $R = \sqrt{a^2 + (l/2)^2} = 1\ \text{m}$ mà lấy nhầm $R = a = \frac{\sqrt{2}}{2}\ \text{m}$.`,
@@ -121,6 +134,12 @@ F &= \frac{\mu_0 I_1 I_2 l}{2\pi a} = \frac{4\pi \times 10^{-7} \cdot 1 \cdot 2 
 b) Một màng mỏng trong không khí có bề dày $t = 500\ \text{nm}$. Khi nhìn thẳng góc, màng mỏng phản xạ mạnh với ánh sáng đỏ có bước sóng $640\ \text{nm}$ và không phản xạ với ánh sáng xanh có bước sóng $400\ \text{nm}$.
   a. Xác định chiết suất của màng mỏng?
   b. Màng mỏng trên được phủ lên một lớp thuỷ tinh có chiết suất $1,75$. Hãy xác định các bước sóng trong vùng khả kiến được phản xạ mạnh nhất.`,
+        promptFigure: {
+          src: '/figures/phy00002/c5-young-double-slit.svg',
+          alt: 'Sơ đồ thí nghiệm giao thoa ánh sáng hai khe Young và vị trí vân trên màn',
+          title: String.raw`Câu (a) — Thí nghiệm giao thoa ánh sáng qua hai khe Young`,
+          caption: String.raw`Sơ đồ hai khe cách nhau $a$, màn cách $D$ và hệ vân sáng – tối đối xứng quanh vân trung tâm.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -169,6 +188,13 @@ k &= \frac{y}{i} = \frac{20\ \text{mm}}{5\ \text{mm}} = 4 \in \mathbb{Z}
             condition: String.raw`Với $k_1, k_2 \in \mathbb{Z}^+$ và chiết suất màng quang học thông thường ($1 < n < 3$), chọn cặp tối giản $2k_1 + 1 = 5,\; k_2 = 4$ (tức $k_1 = 2,\; k_2 = 4$; nếu nhân $3$ thì $k_2 = 12 \implies n = 4.8$ quá lớn).`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c5-thin-film-1shift.svg',
+            alt: 'Sơ đồ giao thoa màng mỏng trong không khí chỉ đảo pha một lần',
+            title: String.raw`Minh họa Câu (b.a) — Màng mỏng đặt trong không khí ($1 < n > 1$)`,
+            caption: String.raw`Chỉ mặt trên (không khí sang màng) đổi pha $\pi$, nên cực đại phản xạ thỏa $2nt = (k_1 + \frac{1}{2})\lambda_1$ và cực tiểu thỏa $2nt = k_2\lambda_2$.`,
+          },
+          {
             type: 'formula',
             title: String.raw`3. Tính chiết suất $n$ và Câu (b.b) — Màng phủ trên thủy tinh $n_g = 1.75$`,
             formula: String.raw`\begin{aligned}
@@ -179,6 +205,13 @@ m = 3 &\implies \lambda = \frac{1600}{3} \approx 533.33\ \text{nm} \\
 m = 4 &\implies \lambda = \frac{1600}{4} = 400\ \text{nm}
 \end{aligned}`,
             condition: String.raw`Trong vùng khả kiến ($380\ \text{nm} \le \lambda \le 760\ \text{nm}$), hai bước sóng phản xạ mạnh nhất là $533.33\ \text{nm}$ (lục) và $400\ \text{nm}$ (tím).`,
+          },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c5-thin-film-2shifts.svg',
+            alt: 'Sơ đồ giao thoa màng mỏng phủ trên đế thủy tinh chiết suất lớn hơn có hai lần đảo pha',
+            title: String.raw`Minh họa Câu (b.b) — Màng phủ trên thủy tinh $n_g = 1.75$ ($1 < 1.6 < 1.75$)`,
+            caption: String.raw`Cả hai mặt phản xạ đều đổi pha $\pi$ nên triệt tiêu bước nhảy pha tương đối: cực đại phản xạ đổi thành $2nt = m\lambda$.`,
           },
         ],
         pitfalls: [
@@ -199,6 +232,12 @@ m = 4 &\implies \lambda = \frac{1600}{4} = 400\ \text{nm}
 b) Theo **hình 2**, biết suất điện động của nguồn là $\varepsilon = 100\ \text{V}$, $r = 10\ \Omega$, độ tự cảm $L = 0,1\ \text{H}$. Lúc đầu khóa $S$ đóng, sau đó khóa $S$ mở (mạch hở). Tính suất điện động tự cảm tại thời điểm $0,01\ \text{s}$ kể từ khi khóa $S$ mở? Xác định chiều dòng điện tự cảm khi đó?
 
 *(Mô tả Hình 2 gốc: mạch một vòng gồm nguồn một chiều $\varepsilon$ bên trái với cực dương $(+)$ hướng lên trên và cực âm hướng xuống dưới; khóa $S$ nằm ở nhánh ngang phía trên; cuộn cảm $L$ mắc nối tiếp với điện trở $r$ ở nhánh thẳng đứng bên phải.)*`,
+        promptFigure: {
+          src: '/figures/phy00002/c4-rl-circuit-transient.svg',
+          alt: 'Sơ đồ mạch RL và hai đường đặc trưng quá độ dòng điện khi đóng và ngắt mạch',
+          title: String.raw`Quá trình quá độ trong mạch $RL$ khi đóng mạch và mở khóa $S$`,
+          caption: String.raw`Sơ đồ mạch $RL$ và quy luật tăng – giảm cường độ dòng điện trong quá trình đóng và ngắt khóa $S$.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -271,6 +310,12 @@ I(t) &= \frac{\varepsilon}{r}e^{-t/\tau} \implies \varepsilon_{tc}(t) = -L\frac{
         prompt: String.raw`a) Chiếu chùm ánh sáng đơn sắc có bước sóng $\lambda = 580\ \text{nm}$ tới một khe hẹp có bề rộng $d = 0,3\ \text{mm}$. Màn quan sát đặt cách khe một khoảng $D = 2\ \text{m}$. Xác định vị trí vân tối bậc nhất và bề rộng của vân sáng trung tâm.
 
 b) Một cách tử nhiễu xạ có $1,26 \times 10^4$ vạch cách đều nhau nằm trên một bề mặt có độ rộng $L = 25,4\ \text{mm}$. Cách tử được chiếu vuông góc bằng hai ánh sáng đơn sắc có bước sóng $\lambda_1 = 450\ \text{nm}$ (màu xanh da trời) và $\lambda_2 = 625\ \text{nm}$ (màu đỏ). Hỏi cực đại bậc hai đối với các bước sóng trên nằm dưới những góc $\theta$ nào?`,
+        promptFigure: {
+          src: '/figures/phy00002/c6-fraunhofer-single-slit.svg',
+          alt: 'Sơ đồ nhiễu xạ Fraunhofer qua một khe hẹp bề rộng d',
+          title: String.raw`Câu (a) — Nhiễu xạ Fraunhofer qua một khe hẹp`,
+          caption: String.raw`Sơ đồ chùm sáng đơn sắc qua một khe hẹp và phân bố cực đại trung tâm, cực tiểu bậc nhất trên màn.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -320,6 +365,13 @@ d\sin\theta &= k\lambda \qquad (k = 2) \\
 \end{aligned}`,
             condition: String.raw`Cực đại bậc 2 của ánh sáng xanh da trời ($450\ \text{nm}$) nằm ở góc $\theta_1 \approx 26.52^\circ$, còn ánh sáng đỏ ($625\ \text{nm}$) nằm ở góc $\theta_2 \approx 38.32^\circ$.`,
           },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c6-diffraction-grating.svg',
+            alt: 'Sơ đồ cách tử nhiễu xạ chu kỳ d và các cực đại chính bậc k',
+            title: String.raw`Minh họa Câu (b) — Cách tử nhiễu xạ và các góc cực đại chính bậc $2$`,
+            caption: String.raw`Ánh sáng có bước sóng dài hơn ($\lambda_2 = 625\ \text{nm}$) bị lệch góc lớn hơn ($\theta_2 > \theta_1$) theo $d\sin\theta = k\lambda$.`,
+          },
         ],
         pitfalls: [
           String.raw`Nhầm lẫn công thức cực tiểu 1 khe ($d\sin\theta = k\lambda$) với công thức cực đại cách tử (cũng có dạng $d\sin\theta = k\lambda$ nhưng ở cách tử $d$ là chu kỳ cách tử và đó là điều kiện **cực đại**!).`,
@@ -364,6 +416,12 @@ d\sin\theta &= k\lambda \qquad (k = 2) \\
 
 a. Tính độ lớn vectơ cảm ứng từ $B_1$ tại điểm nằm trên trục của vòng tròn và cách tâm $O$ một đoạn $y_1 = 4\pi\ (\text{cm})$.
 b. Xác định vị trí $x_2$ trên trục của vòng tròn có độ lớn vectơ cảm ứng từ $B_2 = 2B_1$.`,
+        promptFigure: {
+          src: '/figures/phy00002/c3-circular-loop-axis.svg',
+          alt: 'Sơ đồ vòng dây tròn bán kính R mang dòng điện I và cảm ứng từ trên trục đối xứng',
+          title: String.raw`Cảm ứng từ trên trục của vòng dây tròn tâm $O$, bán kính $R = 4\pi\ \text{cm}$`,
+          caption: String.raw`Mô hình vòng dây tròn mang dòng điện $I$ và sự thay đổi độ lớn cảm ứng từ dọc theo trục đối xứng.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -428,6 +486,12 @@ B_2 &= 2B_1 = \frac{2B_0}{2\sqrt{2}} = \frac{B_0}{\sqrt{2}} \\
 
 a) Tính suất điện động tự cảm $\varepsilon_{tc}$ của cuộn dây tại thời điểm $10\ (\text{ms})$ kể từ khi $K$ mở.
 b) Tính năng lượng từ trường $W_m$ giải phóng sau thời gian $t = 2\tau_L$.`,
+        promptFigure: {
+          src: '/figures/phy00002/c4-rl-circuit-transient.svg',
+          alt: 'Sơ đồ mạch RL và đồ thị suy giảm dòng điện khi mở khóa S',
+          title: String.raw`Mạch $RL$ trong quá trình ngắt khóa $S$`,
+          caption: String.raw`Sơ đồ mạch $RL$ và đồ thị suy giảm cường độ dòng điện theo hằng số thời gian tự cảm $\tau_L$.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -493,6 +557,12 @@ W_m(2\tau_L) &= 1.152 \cdot e^{-4} \approx 0.0211\ \text{J} \\
 
 a. Tính bán kính quỹ đạo của hai hạt.
 b. Tính lực Lorentz do từ trường tác dụng lên hai hạt.`,
+        promptFigure: {
+          src: '/figures/phy00002/c3-lorentz-motion.svg',
+          alt: 'Sơ đồ quỹ đạo tròn của hạt alpha và proton bay vuông góc vào từ trường đều',
+          title: String.raw`Chuyển động tròn của hạt alpha và proton trong từ trường đều $\vec{B}$`,
+          caption: String.raw`Hạt mang điện bay thẳng góc vào từ trường đều chịu lực Lorentz hướng tâm chuyển động theo quỹ đạo tròn.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -548,6 +618,12 @@ F_{L,p} &= q_p v_p B = \frac{2K}{R_p} = (1.6 \times 10^{-19})(2.7685 \times 10^7
 
 a) Tính chiết suất $n$ của vật liệu $X$.
 b) Đặt lớp vật liệu này nằm lên bản nhôm có chiết suất $n_1 = 2,75$. Lặp lại thí nghiệm tương tự. Hỏi, sinh viên quan sát thấy các bước sóng nào trong phổ ánh sáng nhìn thấy? Biết phổ ánh sáng nhìn thấy có bước sóng $380\ (\text{nm}) \le \lambda \le 760\ (\text{nm})$.`,
+        promptFigure: {
+          src: '/figures/phy00002/c5-thin-film-1shift.svg',
+          alt: 'Sơ đồ giao thoa ánh sáng trên bản mỏng vật liệu X đặt trong không khí',
+          title: String.raw`Câu (a) — Lớp vật liệu $X$ đặt trong không khí ($n_0 < n > n_0$)`,
+          caption: String.raw`Sơ đồ phản xạ hai tia trên lớp mỏng đặt trong không khí ở câu (a); ở câu (b) cần xét lại sự đảo pha khi đặt lên bản nhôm $n_1 = 2.75$.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -596,6 +672,13 @@ k = 5 &\implies \lambda = \frac{2000}{5} = 400\ \text{nm}
 \end{aligned}`,
             condition: String.raw`Sinh viên quan sát thấy 3 bước sóng trong vùng khả kiến: $666.67\ \text{nm}$ (đỏ), $500\ \text{nm}$ (lam-lục) và $400\ \text{nm}$ (tím).`,
           },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c5-thin-film-2shifts.svg',
+            alt: 'Sơ đồ lớp vật liệu X phủ trên bản nhôm với hai lần đảo pha',
+            title: String.raw`Minh họa Câu (b) — Lớp vật liệu $X$ trên bản nhôm ($1 < 2.0 < 2.75$)`,
+            caption: String.raw`Cả hai mặt phản xạ đều đổi pha $\pi$ nên $\Delta L = 2nt$ và cực đại phản xạ thỏa $2nt = k\lambda$.`,
+          },
         ],
         pitfalls: [
           String.raw`Dùng nhầm điều kiện $2nt = (k + \frac{1}{2})\lambda$ cho tia **bị thiếu** trong không khí (trong không khí, $(k + \frac{1}{2})\lambda$ là cực đại sáng, còn $k\lambda$ mới là cực tiểu bị thiếu!).`,
@@ -611,6 +694,12 @@ k = 5 &\implies \lambda = \frac{2000}{5} = 400\ \text{nm}
         kind: 'written',
         points: 1.0,
         prompt: String.raw`Trong thực nghiệm nhiễu xạ qua một khe hẹp, bề rộng của khe là $2 \cdot 10^{-5}\ (\text{m})$, màn quan sát đặt cách khe $0,5\ (\text{m})$. Chiếu ánh sáng có bước sóng $480\ (\text{nm})$ xuyên qua khe và thấy có nền nhiễu xạ trên màn quan sát. Tính bề rộng vân sáng liền kề với vân sáng trung tâm.`,
+        promptFigure: {
+          src: '/figures/phy00002/c6-fraunhofer-single-slit.svg',
+          alt: 'Sơ đồ nhiễu xạ Fraunhofer qua một khe hẹp và vân sáng phụ liền kề vân trung tâm',
+          title: String.raw`Nhiễu xạ qua một khe hẹp và bề rộng vân sáng phụ bậc $1$`,
+          caption: String.raw`Phân bố cường độ nhiễu xạ một khe với cực đại chính giữa và các vân sáng phụ liền kề.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -680,6 +769,12 @@ a &= 2 \times 10^{-5}\ \text{m}, \qquad D = 0.5\ \text{m}, \qquad \lambda = 480\
         prompt: String.raw`Một dây dẫn thẳng dài vô hạn có dòng điện cường độ $I = 2\ \text{A}$, được uốn cong như hình vẽ (góc ở tâm $\alpha = 120^\circ$). Đoạn $AB$ là một cung tròn tâm $O$, bán kính $R = 20\ \text{cm}$, $A$ nằm trên phương nối dài của $By$. Xác định phương, chiều và độ lớn của vectơ cảm ứng từ do dòng điện gây ra tại tâm $O$.
 
 *(Mô tả hình vẽ gốc: tia thẳng $xA$ kéo dài từ $-\infty$ bên trái nằm ngang sang phải đến điểm $A$ trên đường tròn tâm $O$ bán kính $R$; tiếp theo là cung tròn $AB$ chắn góc ở tâm $\alpha = 120^\circ$ đi theo chiều kim đồng hồ qua phía bên phải tới $B$; từ $B$ là tia thẳng $By$ hướng thẳng đứng xuống dưới tới $\infty$. Vì $A$ nằm trên đường kéo dài của $By$ nên $AB$ là dây cung thẳng đứng vuông góc với tia $xA$ tại $A$.)*`,
+        promptFigure: {
+          src: '/figures/phy00002/c3-bent-wire-arc.svg',
+          alt: 'Sơ đồ tham khảo nguyên lý chồng chất từ trường cho dây uốn gồm hai tia thẳng và cung tròn',
+          title: String.raw`Dây dẫn uốn gồm hai tia thẳng $xA, By$ và cung tròn $AB$ ($\alpha = 120^\circ$)`,
+          caption: String.raw`Sơ đồ tham khảo tách dây dẫn uốn thành các tia thẳng nửa vô hạn và cung tròn tâm $O$; đối chiếu hình học dây cung $AB$ thẳng đứng của đề bài.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -774,6 +869,13 @@ S_{ABFE} &= a \cdot c = (3 \times 10^{-2})(5 \times 10^{-2}) = 1.5 \times 10^{-3
 \end{aligned}`,
             condition: String.raw`Lưu ý dấu: đề không chỉ rõ chiều $+Ox$ hay $-Ox$ của $\vec{B}$; nếu xét theo quy ước pháp tuyến hướng ra ngoài hình hộp kín (dọc $-Ox$ ở mặt $ABFE$) và $\vec{B}$ cùng chiều $+Ox$ thì $\Phi_{ABFE} = -9.0 \times 10^{-10}\ \text{Wb}$, còn về độ lớn là $9.0 \times 10^{-10}\ \text{Wb}$.`,
           },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c3-flux-prism-box.svg',
+            alt: 'Sơ đồ hình hộp chữ nhật kích thước a x b x c đặt trong từ trường đều B dọc trục Ox',
+            title: String.raw`Minh họa từ thông qua các mặt $(ABFE)$ và $(ABCD)$ của hình hộp chữ nhật`,
+            caption: String.raw`Đường sức $\vec{B} \parallel Ox$ xuyên vuông góc mặt $(ABFE)$ ($S = a c$) và song song với $4$ mặt bên còn lại (gồm $(ABCD)$ có $\Phi = 0$).`,
+          },
         ],
         pitfalls: [
           String.raw`Gán nhầm kích thước mặt $(ABFE)$ thành $a \cdot b$ thay vì $a \cdot c$ do không đọc kỹ nhãn cạnh $a, b, c$ trên hình vẽ.`,
@@ -791,6 +893,12 @@ S_{ABFE} &= a \cdot c = (3 \times 10^{-2})(5 \times 10^{-2}) = 1.5 \times 10^{-3
         prompt: String.raw`Cho vòng dây dẫn có dạng một hình thang vuông $ABCD$ với $AB = 30\ \text{cm}$, $CD = 50\ \text{cm}$ và góc $\alpha = \pi/3$, được đặt trong một từ trường vuông góc với mặt phẳng khung dây có độ lớn thay đổi theo thời gian theo quy luật $B = 7 + 9t\ (\text{T})$ với $t$ là thời gian. Điện trở của khung dây là $R = 5\ \Omega$. Xác định độ lớn và chiều của dòng điện cảm ứng trong khung dây.
 
 *(Mô tả hình vẽ gốc: hình thang vuông $ABCD$ vuông tại $B$ và $C$ với đáy nhỏ $AB$ ở trên, đáy lớn $CD$ ở dưới, cạnh bên $BC$ thẳng đứng bên phải, góc nhọn $\widehat{ADC} = \alpha = \pi/3$ ở góc dưới bên trái. Cảm ứng từ $\vec{B}$ ký hiệu $\odot$ hướng vuông góc ra ngoài mặt phẳng hình vẽ.)*`,
+        promptFigure: {
+          src: '/figures/phy00002/c4-faraday-lenz-loop.svg',
+          alt: 'Sơ đồ tham khảo định luật Faraday-Lenz cho khung dây kín trong từ trường biến thiên',
+          title: String.raw`Định luật Faraday–Lenz cho khung dây kín trong từ trường $B(t)$`,
+          caption: String.raw`Sơ đồ tham khảo chiều dòng điện cảm ứng chống lại sự biến thiên từ thông; chú ý đối chiếu đúng chiều $\vec{B}$ ($\odot$) đang tăng trong khung hình thang vuông $ABCD$ của đề bài.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -839,6 +947,12 @@ I_c &= \frac{\left|\varepsilon_c\right|}{R} = \frac{0.72\sqrt{3}}{5} \approx 0.2
         kind: 'written',
         points: 1.0,
         prompt: String.raw`Phủ lớp vật liệu mỏng chiết suất $1,42$, bề dày $500\ \text{nm}$ lên bản thủy tinh chiết suất $1,50$. Chiếu ánh sáng trắng thẳng góc xuống lớp vật liệu. Hỏi khi quan sát thấy và không thấy được những bước sóng nào. Biết ánh sáng trắng có bước sóng $380\ \text{nm} \le \lambda \le 760\ \text{nm}$.`,
+        promptFigure: {
+          src: '/figures/phy00002/c5-thin-film-2shifts.svg',
+          alt: 'Sơ đồ giao thoa ánh sáng trên màng mỏng chiết suất 1.42 phủ trên thủy tinh chiết suất 1.50',
+          title: String.raw`Giao thoa màng mỏng phủ trên thủy tinh ($n_0 < 1.42 < 1.50$)`,
+          caption: String.raw`Sơ đồ phản xạ hai tia trên lớp phủ có chiết suất tăng dần từ không khí ($1.00$) sang màng ($1.42$) đến đế thủy tinh ($1.50$).`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1000,6 +1114,13 @@ b) Em hãy cho biết em đã (hoặc sẽ) vận dụng kiến thức ở câu 
   Vòng đồng tâm        2 trục ngang-dọc     Vuông góc khe!       Dải ngang mịn +
   mờ nhanh ra ngoài    + đốm mờ 4 góc       Vân giữa rộng 2x     dải dọc điều biến`,
           },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c6-aperture-patterns.svg',
+            alt: 'Ảnh nhiễu xạ Fraunhofer 2D của lỗ tròn, lỗ vuông và khe hẹp',
+            title: String.raw`3. Hình minh họa ảnh nhiễu xạ Fraunhofer qua lỗ tròn, lỗ vuông và khe hẹp`,
+            caption: String.raw`Minh họa trực quan đĩa Airy (lỗ tròn), dấu cộng $+$ (lỗ vuông) và dải vân vuông góc phương khe (hình vẽ mẫu dùng khe dọc nên dải vân nằm ngang; với khe ngang của câu c thì xoay $90^\circ$ thành dải vân thẳng đứng).`,
+          },
         ],
         pitfalls: [
           String.raw`Lỗi phổ biến nhất ở hình (c): vẽ các vạch nhiễu xạ trải theo phương **nằm ngang** cùng chiều với khe ngang (sai $90^\circ$!).`,
@@ -1043,6 +1164,12 @@ b) Em hãy cho biết em đã (hoặc sẽ) vận dụng kiến thức ở câu 
         prompt: String.raw`Một dây dẫn thẳng dài vô hạn có dòng điện cường độ $I = 2\ \text{A}$, được uốn cong như hình vẽ (góc ở tâm $\alpha = 120^\circ$). Đoạn $AB$ là một cung tròn tâm $O$, bán kính $R = 20\ \text{cm}$, $A$ nằm trên phương nối dài của $By$. Xác định phương, chiều và độ lớn của vectơ cảm ứng từ do dòng điện gây ra tại tâm $O$.
 
 *(Mô tả hình vẽ gốc: giống hệt đề HK3 2022–2023 Câu 1 — tia thẳng $xA$ từ $-\infty$ bên trái nằm ngang sang phải tới $A$, cung tròn $AB$ chắn góc $\alpha = 120^\circ$ đi theo chiều kim đồng hồ tới $B$, và tia thẳng $By$ hướng thẳng đứng xuống dưới tới $\infty$ sao cho đường thẳng $AB$ đi dọc theo phương $By$.)*`,
+        promptFigure: {
+          src: '/figures/phy00002/c3-bent-wire-arc.svg',
+          alt: 'Sơ đồ tham khảo nguyên lý chồng chất từ trường cho dây dẫn uốn gồm hai tia thẳng và cung tròn',
+          title: String.raw`Dây dẫn uốn gồm hai tia thẳng $xA, By$ và cung tròn $AB$ ($\alpha = 120^\circ$)`,
+          caption: String.raw`Sơ đồ tham khảo tách dây dẫn uốn thành các đoạn tia thẳng nửa vô hạn và cung tròn tâm $O$; đối chiếu đúng dây cung $AB$ thẳng đứng của đề bài.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1102,6 +1229,12 @@ B_O &= B_{xA} + B_{By} + B_{AB} = \frac{\mu_0 I}{2R}\left(\frac{1}{\pi} + \frac{
 
 a) So sánh bán kính quỹ đạo của hai hạt
 b) Tính lực Lorentz tác dụng lên chúng trong từ trường.`,
+        promptFigure: {
+          src: '/figures/phy00002/c3-lorentz-motion.svg',
+          alt: 'Sơ đồ quỹ đạo tròn của proton và hạt alpha bay thẳng góc vào từ trường đều',
+          title: String.raw`Chuyển động tròn của proton và hạt alpha trong từ trường đều $\vec{B}$`,
+          caption: String.raw`Hai hạt tích điện dương bay vuông góc vào từ trường đều chịu lực Lorentz hướng tâm tạo quỹ đạo tròn.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1157,6 +1290,12 @@ F_{L,\alpha} &= q_\alpha v_\alpha B = 2(1.6 \times 10^{-19})(1.2060 \times 10^7)
 
 a. Từ thông đi qua khung kim loại hình chữ nhật.
 b. Độ lớn sức điện động cảm ứng trong khung dây hình chữ nhật tại thời điểm $2,0\ \text{s}$.`,
+        promptFigure: {
+          src: '/figures/phy00002/c3-solenoid-toroid.svg',
+          alt: 'Sơ đồ mặt cắt ống dây solenoid dài với đường sức từ đều dọc theo trục lõi',
+          title: String.raw`Từ trường đều bên trong lõi ống dây solenoid dài`,
+          caption: String.raw`Sơ đồ tham khảo đường sức từ đều song song với trục bên trong lõi solenoid dài (bảng bên trái).`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1208,6 +1347,12 @@ B(t) &= \mu_0 n I(t) = (4\pi \times 10^{-7})(133.0)\cdot 3.0\left(1 - e^{-0.5t}\
         kind: 'written',
         points: 2.0,
         prompt: String.raw`Một lớp váng dầu mỏng có chiết suất $n = 1,50$ nổi trên mặt nước (chiết suất của nước là $1,33$). Bề dày lớp dầu là $0,4\ \mu\text{m}$. Chiếu ánh sáng nhìn thấy (bước sóng từ $0,38\ \mu\text{m}$ đến $0,76\ \mu\text{m}$) thẳng góc lên lớp váng dầu. Hỏi khi quan sát thấy và không thấy được những bước sóng nào?`,
+        promptFigure: {
+          src: '/figures/phy00002/c5-thin-film-1shift.svg',
+          alt: 'Sơ đồ giao thoa ánh sáng trên váng dầu mỏng nổi trên mặt nước',
+          title: String.raw`Giao thoa trên váng dầu nổi trên mặt nước ($n_0 < 1.50 > 1.33$)`,
+          caption: String.raw`Sơ đồ hai tia phản xạ khi lớp dầu ($n = 1.50$) có chiết suất lớn hơn cả không khí ($n_0 = 1$) lẫn nước ($n_w = 1.33$).`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1256,6 +1401,12 @@ B(t) &= \mu_0 n I(t) = (4\pi \times 10^{-7})(133.0)\cdot 3.0\left(1 - e^{-0.5t}\
         kind: 'written',
         points: 2.0,
         prompt: String.raw`Trong thí nghiệm nhiễu xạ qua một khe hẹp, khi khe hẹp có bề rộng bằng $3,2 \cdot 10^{-5}\ \text{m}$ thì quan sát được vân sáng trung tâm có bề rộng $1,2\ \text{cm}$. Giữ nguyên các điều kiện thí nghiệm, chỉ thay khe này bằng khe khác thì vân sáng trung tâm có bề rộng $1,9\ \text{cm}$. Tính bề rộng khe thứ hai này, nếu góc xác định vị trí vân tối trên màn là nhỏ?`,
+        promptFigure: {
+          src: '/figures/phy00002/c6-fraunhofer-single-slit.svg',
+          alt: 'Sơ đồ nhiễu xạ Fraunhofer qua một khe hẹp và bề rộng vân sáng trung tâm',
+          title: String.raw`Nhiễu xạ qua một khe hẹp và bề rộng vân sáng trung tâm`,
+          caption: String.raw`Sơ đồ phân bố cường độ nhiễu xạ một khe minh họa mối liên hệ giữa bề rộng khe $a$ và bề rộng cực đại trung tâm.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1402,6 +1553,13 @@ B_0 &= \frac{\mu_0 I}{2R}, \qquad B_x = \frac{\mu_0 I R^2}{2\left(R^2 + x^2\righ
     0       1        2        3        4`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c3-circular-loop-axis.svg',
+            alt: 'Đồ thị chuẩn hóa tỷ số cảm ứng từ Bx/B0 theo x/R trên trục vòng dây tròn',
+            title: String.raw`Đồ thị chuẩn hóa $B_x/B_0 = \left(1 + (x/R)^2\right)^{-3/2}$ trên trục vòng dây tròn`,
+            caption: String.raw`Đồ thị đối xứng quanh $x = 0$ đạt cực đại $1$ với tiếp tuyến ngang, điểm uốn tại $|x/R| = 0.5$ và giảm nhanh về $0$ khi $x/R$ tăng.`,
+          },
+          {
             type: 'formula',
             title: String.raw`2. Câu (1b) — Hợp lực từ tác dụng lên dây 1 và dây 2`,
             formula: String.raw`\begin{aligned}
@@ -1414,6 +1572,13 @@ F_{32} &= \frac{2 \times 10^{-7} \cdot 15 \cdot 20 \cdot 0.50}{0.02} = 1.5 \time
 F_2 &= F_{32} - F_{12} = 7.5 \times 10^{-4}\ \text{N} \quad (\uparrow)
 \end{aligned}`,
             condition: String.raw`Kết luận: lực tổng hợp lên dây 1 có độ lớn $F_1 = 2.5 \times 10^{-4}\ \text{N}$ hướng **lên trên**; lực tổng hợp lên dây 2 có độ lớn $F_2 = 7.5 \times 10^{-4}\ \text{N}$ hướng **lên trên**.`,
+          },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c3-ampere-force-parallel.svg',
+            alt: 'Sơ đồ quy tắc lực hút và lực đẩy giữa các dòng điện thẳng song song',
+            title: String.raw`Minh họa Câu (1b) — Quy tắc lực tương tác giữa các dòng song song`,
+            caption: String.raw`Hai dòng cùng chiều hút nhau ($F_{31}$), hai dòng ngược chiều đẩy nhau ($F_{21}, F_{12}, F_{32}$).`,
           },
         ],
         pitfalls: [
@@ -1434,6 +1599,12 @@ F_2 &= F_{32} - F_{12} = 7.5 \times 10^{-4}\ \text{N} \quad (\uparrow)
 
 a) Tính suất điện động tự cảm $\varepsilon_{tc}$ của cuộn dây tại thời điểm $15\ (\text{ms})$ kể từ khi $K$ mở.
 b) Tính năng lượng từ trường $W_m$ giải phóng sau thời gian $t = 2\tau_L$.`,
+        promptFigure: {
+          src: '/figures/phy00002/c4-rl-circuit-transient.svg',
+          alt: 'Sơ đồ mạch RL và đồ thị quá độ dòng điện khi mở khóa K',
+          title: String.raw`Mạch $RL$ trong quá trình ngắt khóa $K$`,
+          caption: String.raw`Sơ đồ mạch $RL$ và đặc trưng suy giảm dòng điện theo hằng số thời gian tự cảm $\tau_L$.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1488,6 +1659,12 @@ W_m(2\tau_L) &= \frac{1}{2}L i(2\tau_L)^2 = W_0 e^{-4} = 6.25 e^{-4} \approx 0.1
 
 a) Tính chiết suất $n$ của vật liệu $X$.
 b) Đặt lớp vật liệu này nằm lên bản nhôm có chiết suất $n_1 = 2,75$. Lặp lại thí nghiệm tương tự. Hỏi, sinh viên quan sát thấy các bước sóng nào trong phổ ánh sáng nhìn thấy? Biết phổ ánh sáng nhìn thấy có bước sóng $380\ (\text{nm}) \le \lambda \le 760\ (\text{nm})$.`,
+        promptFigure: {
+          src: '/figures/phy00002/c5-thin-film-1shift.svg',
+          alt: 'Sơ đồ giao thoa ánh sáng trên bản mỏng vật liệu X đặt trong không khí',
+          title: String.raw`Câu (a) — Lớp vật liệu $X$ đặt trong không khí ($n_0 < n > n_0$)`,
+          caption: String.raw`Sơ đồ phản xạ hai tia trên lớp mỏng trong không khí ở câu (a); ở câu (b) xét tiếp trường hợp đặt trên bản nhôm $n_1 = 2.75$.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1533,6 +1710,13 @@ k = 3 &\implies \lambda \approx 666.67\ \text{nm}, \qquad k = 4 \implies \lambda
 \end{aligned}`,
             condition: String.raw`Ba bước sóng quan sát thấy trong vùng khả kiến là $666.67\ \text{nm}$, $500\ \text{nm}$ và $400\ \text{nm}$.`,
           },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c5-thin-film-2shifts.svg',
+            alt: 'Sơ đồ lớp vật liệu mỏng đặt trên bản nhôm chiết suất cao hơn với hai lần đảo pha',
+            title: String.raw`Minh họa Câu (b) — Lớp vật liệu $X$ trên bản nhôm ($1 < 5/3 < 2.75$)`,
+            caption: String.raw`Cả hai mặt phân cách đều đảo pha $\pi$ nên $\Delta L = 2nt$ và cực đại phản xạ thỏa $2nt = k\lambda$.`,
+          },
         ],
         pitfalls: [
           String.raw`Làm tròn sớm $n \approx 1.67$ ở câu (a) rồi nhân lại $2nt = 2(1.67)(600) = 2004\ \text{nm}$ gây lệch nhẹ bước sóng ở câu (b) — nên giữ nguyên giá trị chính xác $2nt = 2000\ \text{nm}$!`,
@@ -1550,6 +1734,12 @@ k = 3 &\implies \lambda \approx 666.67\ \text{nm}, \qquad k = 4 \implies \lambda
 
 a) Xác định góc nhiễu xạ ứng với vân tối bậc ba.
 b) Tính tổng số vân sáng trên màn?`,
+        promptFigure: {
+          src: '/figures/phy00002/c6-fraunhofer-single-slit.svg',
+          alt: 'Sơ đồ nhiễu xạ Fraunhofer qua một khe hẹp và phân bố cực đại cực tiểu theo góc lệch',
+          title: String.raw`Nhiễu xạ Fraunhofer qua một khe hẹp ($a = 1.1 \times 10^{-5}\ \text{m}$)`,
+          caption: String.raw`Sơ đồ góc lệch nhiễu xạ $\theta$ của các cực tiểu và hệ vân sáng trên toàn màn quan sát.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1627,6 +1817,12 @@ N &= 1 + 2 k_{\max} = 1 + 2(15) = 31
         prompt: String.raw`Hai dòng điện tròn bán kính $R_1 = 10\ \text{cm}$, $R_2 = 20\ \text{cm}$ có cường độ dòng điện NGƯỢC chiều chạy qua là $I_1 = 10\ \text{A}$ và $I_2 = 5\ \text{A}$. Hai dòng điện này được đặt song song và đồng trục có tâm $O_1$ và $O_2$ cách nhau $d = O_1 O_2 = 20\ \text{cm}$ (Xem hình vẽ). Tính độ lớn vectơ cảm ứng từ $B$ do hai dòng điện tạo ra tại điểm $M$ nằm trên trục và cách tâm $O_2$ đoạn $x = 50\ \text{cm}$.
 
 *(Mô tả hình vẽ gốc: trục $Ox$ nằm ngang hướng từ trái sang phải; vòng tròn $1$ tâm $O_1$ bán kính $R_1$ ở bên trái, vòng tròn $2$ tâm $O_2$ bán kính $R_2$ nằm bên phải $O_1$ một đoạn $d = 20\ \text{cm}$; điểm $M$ nằm trên trục $Ox$ về phía bên phải của $O_2$, cách $O_2$ một đoạn $x = 50\ \text{cm}$. Dòng $I_1$ hướng lên ở mặt trước, dòng $I_2$ hướng xuống ở mặt trước — ngược chiều nhau.)*`,
+        promptFigure: {
+          src: '/figures/phy00002/c3-circular-loop-axis.svg',
+          alt: 'Sơ đồ vòng dây tròn mang dòng điện và cảm ứng từ tại điểm M trên trục đối xứng',
+          title: String.raw`Cảm ứng từ trên trục đối xứng của vòng dây tròn`,
+          caption: String.raw`Sơ đồ tham khảo cảm ứng từ trên trục một vòng dây tròn; áp dụng nguyên lý chồng chất cho hai vòng đồng trục ngược chiều cách nhau $d = 20\ \text{cm}$.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1675,6 +1871,12 @@ B &= \left|B_2 - B_1\right| \approx \left(8.0466 - 1.7772\right) \times 10^{-7} 
         kind: 'written',
         points: 2.5,
         prompt: String.raw`Một sợi dây dẫn dài có dòng điện $I_1 = 10\ \text{A}$ chạy qua. Đặt một đoạn dây dài $AB = l = 10\ \text{cm}$ có dòng điện $I_2 = 5\ \text{A}$ chạy qua sao cho dòng điện $I_2$ có phương VUÔNG góc với dòng điện $I_1$ (cùng nằm trên một mặt phẳng) và đầu gần của $I_2$ cách $I_1$ một đoạn $d\ (\text{cm})$. Tại khoảng cách này thì lực từ do $I_1$ tác dụng lên $I_2$ là $F = 10^{-5}\ \text{N}$. Tính khoảng cách $d$.`,
+        promptFigure: {
+          src: '/figures/phy00002/c3-ampere-force-parallel.svg',
+          alt: 'Sơ đồ tham khảo tương tác lực từ do dây dẫn thẳng dài I1 tác dụng lên dòng điện I2 đồng phẳng',
+          title: String.raw`Lực từ của dây thẳng dài $I_1$ tác dụng lên đoạn dây đồng phẳng $AB$`,
+          caption: String.raw`Sơ đồ tham khảo lực từ Ampère; chú ý trong đề bài đoạn $AB$ đặt vuông góc đồng phẳng với $I_1$ nên từ trường $B_1(r)$ biến thiên dọc theo $AB$.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1733,6 +1935,12 @@ F &= 10^{-5}\ \text{N} \implies \ln\!\left(1 + \frac{l}{d}\right) = 1 \implies 1
 
 a) Tính bước sóng của ánh sáng.
 b) Khi dùng ánh sáng này chiếu thẳng góc lên một bản mỏng chiết suất $n = 1,36$ (xung quanh bản là không khí). Tính bề dày bé nhất của bản mỏng để quan sát được các tia phản xạ (Giao thoa cực đại).`,
+        promptFigure: {
+          src: '/figures/phy00002/c5-young-double-slit.svg',
+          alt: 'Sơ đồ thí nghiệm giao thoa ánh sáng hai khe Young',
+          title: String.raw`Câu (a) — Đo bước sóng bằng thí nghiệm giao thoa khe Young`,
+          caption: String.raw`Sơ đồ hai khe Young cách nhau $a$, màn cách $D$ và vị trí vân sáng bậc $5$ trên màn quan sát.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1761,6 +1969,13 @@ k = 0 &\implies d_{\min} = \frac{\lambda}{4n} = \frac{500}{4 \cdot 1.36} \approx
 \end{aligned}`,
             condition: String.raw`Bước sóng ánh sáng là $\lambda = 500\ \text{nm}$ ($0.5\ \mu\text{m}$); bề dày bé nhất của bản mỏng là $d_{\min} \approx 91.91\ \text{nm}$.`,
           },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c5-thin-film-1shift.svg',
+            alt: 'Sơ đồ giao thoa bản mỏng đặt trong không khí chỉ đảo pha một lần',
+            title: String.raw`Minh họa Câu (b) — Bản mỏng trong không khí ($1 < 1.36 > 1$)`,
+            caption: String.raw`Chỉ tia phản xạ mặt trên đổi pha $\pi$, nên cực đại phản xạ thỏa $2nd = (k + \frac{1}{2})\lambda$.`,
+          },
         ],
         pitfalls: [
           String.raw`Dùng nhầm $2nd = k\lambda \implies d_{\min} = \frac{\lambda}{2n} \approx 183.8\ \text{nm}$ do quên bước nhảy pha $\pi$ ở mặt phản xạ trên (không khí $\to$ bản mỏng).`,
@@ -1778,6 +1993,12 @@ k = 0 &\implies d_{\min} = \frac{\lambda}{4n} = \frac{500}{4 \cdot 1.36} \approx
 
 a) Tính bước sóng $\lambda$ của ánh sáng. *(Ghi chú: đề gốc in nhầm chính tả "bề bước sóng $\lambda$".)*
 b) Trong vùng góc nhiễu xạ $-8^\circ < \theta < +8^\circ$ có bao nhiêu cực đại và cực tiểu nhiễu xạ quan sát được trên màn?`,
+        promptFigure: {
+          src: '/figures/phy00002/c6-fraunhofer-single-slit.svg',
+          alt: 'Sơ đồ nhiễu xạ Fraunhofer qua một khe hẹp bề rộng a',
+          title: String.raw`Nhiễu xạ Fraunhofer qua một khe hẹp ($a = 0.5\ \text{mm}$)`,
+          caption: String.raw`Phân bố cường độ nhiễu xạ một khe với cực đại chính giữa và các cực tiểu, cực đại phụ trong miền góc lệch $\theta$.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1854,6 +2075,12 @@ k + \frac{1}{2} &< M \implies k \le 166.5077 \implies k_{\max} = 166 \implies N_
         prompt: String.raw`Hai dòng điện tròn bán kính $R_1 = 10\ \text{cm}$, $R_2 = 20\ \text{cm}$ có cường độ dòng điện CÙNG chiều chạy qua là $I_1 = 10\ \text{A}$ và $I_2 = 5\ \text{A}$. Hai dòng điện này được đặt song song và đồng trục có tâm $O_1$ và $O_2$ cách nhau $d = O_1 O_2 = 20\ \text{cm}$ (Xem hình vẽ). Tính độ lớn vectơ cảm ứng từ $B$ do hai dòng điện tạo ra tại điểm $M$ nằm trên trục và cách tâm $O_2$ đoạn $x = 50\ \text{cm}$.
 
 *(Mô tả hình vẽ gốc: cấu hình hình học giống Ca 2 — vòng tròn $1$ tâm $O_1$ ở bên trái, vòng tròn $2$ tâm $O_2$ ở bên phải cách $O_1$ đoạn $d = 20\ \text{cm}$, điểm $M$ nằm trên trục $Ox$ phía bên phải $O_2$ cách $O_2$ đoạn $x = 50\ \text{cm}$. Cả hai dòng $I_1$ và $I_2$ đều chạy hướng lên ở mặt trước — cùng chiều nhau.)*`,
+        promptFigure: {
+          src: '/figures/phy00002/c3-circular-loop-axis.svg',
+          alt: 'Sơ đồ vòng dây tròn mang dòng điện và cảm ứng từ trên trục đối xứng',
+          title: String.raw`Cảm ứng từ trên trục đối xứng của hai vòng dây tròn đồng trục cùng chiều`,
+          caption: String.raw`Sơ đồ tham khảo cảm ứng từ trên trục một vòng dây tròn; áp dụng chồng chất cho hai vòng đồng trục cùng chiều cách nhau $d = 20\ \text{cm}$.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1901,6 +2128,12 @@ B &= B_1 + B_2 \approx \left(1.7772 + 8.0466\right) \times 10^{-7} \approx 9.824
         kind: 'written',
         points: 2.5,
         prompt: String.raw`Một sợi dây dẫn dài có dòng điện $I_1 = 10\ \text{A}$ chạy qua. Đặt một đoạn dây dài $AB = l = 10\ \text{cm}$ có dòng điện $I_2$ chạy qua và cùng chiều và song song với dòng điện $I_1$ (cùng nằm trên một mặt phẳng). Khi hai dòng điện cách nhau một khoảng $d\ (\text{cm})$ thì lực từ do $I_1$ tác dụng lên $I_2$ là $F = 10^{-5}\ \text{N}$. Khi hai dòng điện cách nhau một đoạn $d + 10\ (\text{cm})$ thì lực từ do $I_1$ tác dụng lên $I_2$ là $F' = 2 \cdot 10^{-6}\ \text{N}$. Tính cường độ dòng điện $I_2$ và khoảng cách $d$.`,
+        promptFigure: {
+          src: '/figures/phy00002/c3-ampere-force-parallel.svg',
+          alt: 'Sơ đồ lực tương tác từ giữa hai dòng điện thẳng song song cùng chiều',
+          title: String.raw`Lực tương tác từ giữa hai dòng điện thẳng song song $I_1, I_2$`,
+          caption: String.raw`Sơ đồ tương tác lực từ giữa dây thẳng dài $I_1$ và đoạn dây song song $AB$ đặt cách nhau khoảng $d$.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1950,6 +2183,12 @@ I_2 &= \frac{2\pi d F}{\mu_0 I_1 l} = \frac{0.025 \cdot 10^{-5}}{\left(2 \times 
 
 a) Tính bước sóng của ánh sáng.
 b) Khi dùng ánh sáng này chiếu thẳng góc lên một bản mỏng chiết suất $n = 1,4$ (xung quanh bản là không khí). Tính bề dày bé nhất của bản mỏng để quan sát được các tia phản xạ (Giao thoa cực đại).`,
+        promptFigure: {
+          src: '/figures/phy00002/c5-young-double-slit.svg',
+          alt: 'Sơ đồ thí nghiệm giao thoa ánh sáng hai khe Young khi dịch chuyển màn quan sát',
+          title: String.raw`Câu (a) — Giao thoa ánh sáng qua hai khe Young`,
+          caption: String.raw`Sơ đồ hai khe Young cách nhau $a$ và màn quan sát dịch chuyển từ khoảng cách $D$ sang $D + \Delta D$.`,
+        },
         rubricSteps: [
           {
             id: 'r1',
@@ -1978,6 +2217,13 @@ y_5 &= \frac{5\lambda D}{a} = 2\ \text{mm}, \qquad y'_5 = \frac{5\lambda(D + \De
 \end{aligned}`,
             condition: String.raw`Bước sóng ánh sáng là $\lambda = 600\ \text{nm}$ ($D = 1.0\ \text{m}$); bề dày bé nhất của bản mỏng là $d_{\min} \approx 107.14\ \text{nm}$.`,
           },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c5-thin-film-1shift.svg',
+            alt: 'Sơ đồ giao thoa bản mỏng đặt trong không khí chỉ đảo pha một lần',
+            title: String.raw`Minh họa Câu (b) — Bản mỏng trong không khí ($1 < 1.4 > 1$)`,
+            caption: String.raw`Chỉ tia phản xạ mặt trên đổi pha $\pi$, nên cực đại phản xạ thỏa $2nd = (k + \frac{1}{2})\lambda$.`,
+          },
         ],
         pitfalls: [
           String.raw`Quên hệ số bậc vân $k = 5$ trong $y_5 = 5\frac{\lambda D}{a}$.`,
@@ -1996,6 +2242,12 @@ y_5 &= \frac{5\lambda D}{a} = 2\ \text{mm}, \qquad y'_5 = \frac{5\lambda(D + \De
 
 a) Tính bề rộng cực đại chính giữa và bề rộng cực đại nhiễu xạ bậc 1.
 b) Trong vùng góc nhiễu xạ $-10^\circ < \theta < +10^\circ$ có bao nhiêu cực đại và cực tiểu nhiễu xạ quan sát được trên màn?`,
+        promptFigure: {
+          src: '/figures/phy00002/c6-fraunhofer-single-slit.svg',
+          alt: 'Sơ đồ nhiễu xạ Fraunhofer qua một khe hẹp bề rộng a',
+          title: String.raw`Nhiễu xạ Fraunhofer qua một khe hẹp ($a = 0.5\ \text{mm}$)`,
+          caption: String.raw`Sơ đồ chùm sáng song song qua khe hẹp và phân bố cực đại chính giữa, cực đại phụ trong miền góc lệch $\theta$.`,
+        },
         rubricSteps: [
           {
             id: 'r1',

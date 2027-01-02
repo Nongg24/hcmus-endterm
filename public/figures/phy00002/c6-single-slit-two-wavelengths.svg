@@ -1,0 +1,458 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" role="img" aria-label="Nhiễu xạ một khe hẹp với hai bước sóng đồng thời λ1 và λ2">
+  <defs>
+    <marker id="c6tw-ae-blue" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#7fbbb3"/></marker>
+    <marker id="c6tw-as-blue" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#7fbbb3"/></marker>
+    <marker id="c6tw-ae-aqua" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#83c092"/></marker>
+    <marker id="c6tw-as-aqua" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#83c092"/></marker>
+    <marker id="c6tw-ae-orange" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#e69875"/></marker>
+    <marker id="c6tw-as-orange" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#e69875"/></marker>
+    <marker id="c6tw-ae-gold" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#dbbc7f"/></marker>
+    <marker id="c6tw-as-gold" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#dbbc7f"/></marker>
+    <marker id="c6tw-ae-green" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#a7c080"/></marker>
+    <marker id="c6tw-as-green" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#a7c080"/></marker>
+    <marker id="c6tw-ae-red" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#e67e80"/></marker>
+    <marker id="c6tw-as-red" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#e67e80"/></marker>
+    <marker id="c6tw-ae-glass" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#d699b6"/></marker>
+    <marker id="c6tw-as-glass" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#d699b6"/></marker>
+    <marker id="c6tw-ae-text" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#e5dcc5"/></marker>
+    <marker id="c6tw-as-text" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#e5dcc5"/></marker>
+    <marker id="c6tw-ae-text2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#d3c6aa"/></marker>
+    <marker id="c6tw-as-text2" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#d3c6aa"/></marker>
+    <marker id="c6tw-ae-muted" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,3.5 L0,6.5 L2,3.5 Z" fill="#9da9a0"/></marker>
+    <marker id="c6tw-as-muted" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0.5 L0.5,3.5 L9,6.5 L7,3.5 Z" fill="#9da9a0"/></marker>
+    <linearGradient id="c6tw-s1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.00%" stop-color="rgb(127,187,179)" stop-opacity="0.063"/>
+      <stop offset="0.56%" stop-color="rgb(127,187,179)" stop-opacity="0.076"/>
+      <stop offset="1.11%" stop-color="rgb(127,187,179)" stop-opacity="0.087"/>
+      <stop offset="1.67%" stop-color="rgb(127,187,179)" stop-opacity="0.096"/>
+      <stop offset="2.22%" stop-color="rgb(127,187,179)" stop-opacity="0.105"/>
+      <stop offset="2.78%" stop-color="rgb(127,187,179)" stop-opacity="0.111"/>
+      <stop offset="3.33%" stop-color="rgb(127,187,179)" stop-opacity="0.117"/>
+      <stop offset="3.89%" stop-color="rgb(127,187,179)" stop-opacity="0.120"/>
+      <stop offset="4.44%" stop-color="rgb(127,187,179)" stop-opacity="0.122"/>
+      <stop offset="5.00%" stop-color="rgb(127,187,179)" stop-opacity="0.121"/>
+      <stop offset="5.56%" stop-color="rgb(127,187,179)" stop-opacity="0.119"/>
+      <stop offset="6.11%" stop-color="rgb(127,187,179)" stop-opacity="0.115"/>
+      <stop offset="6.67%" stop-color="rgb(127,187,179)" stop-opacity="0.109"/>
+      <stop offset="7.22%" stop-color="rgb(127,187,179)" stop-opacity="0.100"/>
+      <stop offset="7.78%" stop-color="rgb(127,187,179)" stop-opacity="0.090"/>
+      <stop offset="8.33%" stop-color="rgb(127,187,179)" stop-opacity="0.078"/>
+      <stop offset="8.89%" stop-color="rgb(127,187,179)" stop-opacity="0.065"/>
+      <stop offset="9.44%" stop-color="rgb(127,187,179)" stop-opacity="0.049"/>
+      <stop offset="10.00%" stop-color="rgb(127,187,179)" stop-opacity="0.031"/>
+      <stop offset="10.56%" stop-color="rgb(127,187,179)" stop-opacity="0.011"/>
+      <stop offset="11.11%" stop-color="rgb(127,187,179)" stop-opacity="0.015"/>
+      <stop offset="11.67%" stop-color="rgb(127,187,179)" stop-opacity="0.036"/>
+      <stop offset="12.22%" stop-color="rgb(127,187,179)" stop-opacity="0.055"/>
+      <stop offset="12.78%" stop-color="rgb(127,187,179)" stop-opacity="0.074"/>
+      <stop offset="13.33%" stop-color="rgb(127,187,179)" stop-opacity="0.091"/>
+      <stop offset="13.89%" stop-color="rgb(127,187,179)" stop-opacity="0.106"/>
+      <stop offset="14.44%" stop-color="rgb(127,187,179)" stop-opacity="0.120"/>
+      <stop offset="15.00%" stop-color="rgb(127,187,179)" stop-opacity="0.133"/>
+      <stop offset="15.56%" stop-color="rgb(127,187,179)" stop-opacity="0.143"/>
+      <stop offset="16.11%" stop-color="rgb(127,187,179)" stop-opacity="0.152"/>
+      <stop offset="16.67%" stop-color="rgb(127,187,179)" stop-opacity="0.158"/>
+      <stop offset="17.22%" stop-color="rgb(127,187,179)" stop-opacity="0.163"/>
+      <stop offset="17.78%" stop-color="rgb(127,187,179)" stop-opacity="0.164"/>
+      <stop offset="18.33%" stop-color="rgb(127,187,179)" stop-opacity="0.163"/>
+      <stop offset="18.89%" stop-color="rgb(127,187,179)" stop-opacity="0.160"/>
+      <stop offset="19.44%" stop-color="rgb(127,187,179)" stop-opacity="0.153"/>
+      <stop offset="20.00%" stop-color="rgb(127,187,179)" stop-opacity="0.144"/>
+      <stop offset="20.56%" stop-color="rgb(127,187,179)" stop-opacity="0.133"/>
+      <stop offset="21.11%" stop-color="rgb(127,187,179)" stop-opacity="0.118"/>
+      <stop offset="21.67%" stop-color="rgb(127,187,179)" stop-opacity="0.101"/>
+      <stop offset="22.22%" stop-color="rgb(127,187,179)" stop-opacity="0.081"/>
+      <stop offset="22.78%" stop-color="rgb(127,187,179)" stop-opacity="0.058"/>
+      <stop offset="23.33%" stop-color="rgb(127,187,179)" stop-opacity="0.031"/>
+      <stop offset="23.89%" stop-color="rgb(127,187,179)" stop-opacity="0.003"/>
+      <stop offset="24.44%" stop-color="rgb(127,187,179)" stop-opacity="0.036"/>
+      <stop offset="25.00%" stop-color="rgb(127,187,179)" stop-opacity="0.066"/>
+      <stop offset="25.56%" stop-color="rgb(127,187,179)" stop-opacity="0.093"/>
+      <stop offset="26.11%" stop-color="rgb(127,187,179)" stop-opacity="0.120"/>
+      <stop offset="26.67%" stop-color="rgb(127,187,179)" stop-opacity="0.145"/>
+      <stop offset="27.22%" stop-color="rgb(127,187,179)" stop-opacity="0.169"/>
+      <stop offset="27.78%" stop-color="rgb(127,187,179)" stop-opacity="0.190"/>
+      <stop offset="28.33%" stop-color="rgb(127,187,179)" stop-opacity="0.209"/>
+      <stop offset="28.89%" stop-color="rgb(127,187,179)" stop-opacity="0.226"/>
+      <stop offset="29.44%" stop-color="rgb(127,187,179)" stop-opacity="0.240"/>
+      <stop offset="30.00%" stop-color="rgb(127,187,179)" stop-opacity="0.250"/>
+      <stop offset="30.56%" stop-color="rgb(127,187,179)" stop-opacity="0.257"/>
+      <stop offset="31.11%" stop-color="rgb(127,187,179)" stop-opacity="0.261"/>
+      <stop offset="31.67%" stop-color="rgb(127,187,179)" stop-opacity="0.260"/>
+      <stop offset="32.22%" stop-color="rgb(127,187,179)" stop-opacity="0.255"/>
+      <stop offset="32.78%" stop-color="rgb(127,187,179)" stop-opacity="0.246"/>
+      <stop offset="33.33%" stop-color="rgb(127,187,179)" stop-opacity="0.232"/>
+      <stop offset="33.89%" stop-color="rgb(127,187,179)" stop-opacity="0.213"/>
+      <stop offset="34.44%" stop-color="rgb(127,187,179)" stop-opacity="0.189"/>
+      <stop offset="35.00%" stop-color="rgb(127,187,179)" stop-opacity="0.159"/>
+      <stop offset="35.56%" stop-color="rgb(127,187,179)" stop-opacity="0.124"/>
+      <stop offset="36.11%" stop-color="rgb(127,187,179)" stop-opacity="0.082"/>
+      <stop offset="36.67%" stop-color="rgb(127,187,179)" stop-opacity="0.031"/>
+      <stop offset="37.22%" stop-color="rgb(127,187,179)" stop-opacity="0.036"/>
+      <stop offset="37.78%" stop-color="rgb(127,187,179)" stop-opacity="0.095"/>
+      <stop offset="38.33%" stop-color="rgb(127,187,179)" stop-opacity="0.153"/>
+      <stop offset="38.89%" stop-color="rgb(127,187,179)" stop-opacity="0.210"/>
+      <stop offset="39.44%" stop-color="rgb(127,187,179)" stop-opacity="0.268"/>
+      <stop offset="40.00%" stop-color="rgb(127,187,179)" stop-opacity="0.326"/>
+      <stop offset="40.56%" stop-color="rgb(127,187,179)" stop-opacity="0.384"/>
+      <stop offset="41.11%" stop-color="rgb(127,187,179)" stop-opacity="0.442"/>
+      <stop offset="41.67%" stop-color="rgb(127,187,179)" stop-opacity="0.499"/>
+      <stop offset="42.22%" stop-color="rgb(127,187,179)" stop-opacity="0.554"/>
+      <stop offset="42.78%" stop-color="rgb(127,187,179)" stop-opacity="0.608"/>
+      <stop offset="43.33%" stop-color="rgb(127,187,179)" stop-opacity="0.660"/>
+      <stop offset="43.89%" stop-color="rgb(127,187,179)" stop-opacity="0.710"/>
+      <stop offset="44.44%" stop-color="rgb(127,187,179)" stop-opacity="0.757"/>
+      <stop offset="45.00%" stop-color="rgb(127,187,179)" stop-opacity="0.800"/>
+      <stop offset="45.56%" stop-color="rgb(127,187,179)" stop-opacity="0.840"/>
+      <stop offset="46.11%" stop-color="rgb(127,187,179)" stop-opacity="0.876"/>
+      <stop offset="46.67%" stop-color="rgb(127,187,179)" stop-opacity="0.908"/>
+      <stop offset="47.22%" stop-color="rgb(127,187,179)" stop-opacity="0.936"/>
+      <stop offset="47.78%" stop-color="rgb(127,187,179)" stop-opacity="0.959"/>
+      <stop offset="48.33%" stop-color="rgb(127,187,179)" stop-opacity="0.977"/>
+      <stop offset="48.89%" stop-color="rgb(127,187,179)" stop-opacity="0.990"/>
+      <stop offset="49.44%" stop-color="rgb(127,187,179)" stop-opacity="0.997"/>
+      <stop offset="50.00%" stop-color="rgb(127,187,179)" stop-opacity="1.000"/>
+      <stop offset="50.56%" stop-color="rgb(127,187,179)" stop-opacity="0.997"/>
+      <stop offset="51.11%" stop-color="rgb(127,187,179)" stop-opacity="0.990"/>
+      <stop offset="51.67%" stop-color="rgb(127,187,179)" stop-opacity="0.977"/>
+      <stop offset="52.22%" stop-color="rgb(127,187,179)" stop-opacity="0.959"/>
+      <stop offset="52.78%" stop-color="rgb(127,187,179)" stop-opacity="0.936"/>
+      <stop offset="53.33%" stop-color="rgb(127,187,179)" stop-opacity="0.908"/>
+      <stop offset="53.89%" stop-color="rgb(127,187,179)" stop-opacity="0.876"/>
+      <stop offset="54.44%" stop-color="rgb(127,187,179)" stop-opacity="0.840"/>
+      <stop offset="55.00%" stop-color="rgb(127,187,179)" stop-opacity="0.800"/>
+      <stop offset="55.56%" stop-color="rgb(127,187,179)" stop-opacity="0.757"/>
+      <stop offset="56.11%" stop-color="rgb(127,187,179)" stop-opacity="0.710"/>
+      <stop offset="56.67%" stop-color="rgb(127,187,179)" stop-opacity="0.660"/>
+      <stop offset="57.22%" stop-color="rgb(127,187,179)" stop-opacity="0.608"/>
+      <stop offset="57.78%" stop-color="rgb(127,187,179)" stop-opacity="0.554"/>
+      <stop offset="58.33%" stop-color="rgb(127,187,179)" stop-opacity="0.499"/>
+      <stop offset="58.89%" stop-color="rgb(127,187,179)" stop-opacity="0.442"/>
+      <stop offset="59.44%" stop-color="rgb(127,187,179)" stop-opacity="0.384"/>
+      <stop offset="60.00%" stop-color="rgb(127,187,179)" stop-opacity="0.326"/>
+      <stop offset="60.56%" stop-color="rgb(127,187,179)" stop-opacity="0.268"/>
+      <stop offset="61.11%" stop-color="rgb(127,187,179)" stop-opacity="0.210"/>
+      <stop offset="61.67%" stop-color="rgb(127,187,179)" stop-opacity="0.153"/>
+      <stop offset="62.22%" stop-color="rgb(127,187,179)" stop-opacity="0.095"/>
+      <stop offset="62.78%" stop-color="rgb(127,187,179)" stop-opacity="0.036"/>
+      <stop offset="63.33%" stop-color="rgb(127,187,179)" stop-opacity="0.031"/>
+      <stop offset="63.89%" stop-color="rgb(127,187,179)" stop-opacity="0.082"/>
+      <stop offset="64.44%" stop-color="rgb(127,187,179)" stop-opacity="0.124"/>
+      <stop offset="65.00%" stop-color="rgb(127,187,179)" stop-opacity="0.159"/>
+      <stop offset="65.56%" stop-color="rgb(127,187,179)" stop-opacity="0.189"/>
+      <stop offset="66.11%" stop-color="rgb(127,187,179)" stop-opacity="0.213"/>
+      <stop offset="66.67%" stop-color="rgb(127,187,179)" stop-opacity="0.232"/>
+      <stop offset="67.22%" stop-color="rgb(127,187,179)" stop-opacity="0.246"/>
+      <stop offset="67.78%" stop-color="rgb(127,187,179)" stop-opacity="0.255"/>
+      <stop offset="68.33%" stop-color="rgb(127,187,179)" stop-opacity="0.260"/>
+      <stop offset="68.89%" stop-color="rgb(127,187,179)" stop-opacity="0.261"/>
+      <stop offset="69.44%" stop-color="rgb(127,187,179)" stop-opacity="0.257"/>
+      <stop offset="70.00%" stop-color="rgb(127,187,179)" stop-opacity="0.250"/>
+      <stop offset="70.56%" stop-color="rgb(127,187,179)" stop-opacity="0.240"/>
+      <stop offset="71.11%" stop-color="rgb(127,187,179)" stop-opacity="0.226"/>
+      <stop offset="71.67%" stop-color="rgb(127,187,179)" stop-opacity="0.209"/>
+      <stop offset="72.22%" stop-color="rgb(127,187,179)" stop-opacity="0.190"/>
+      <stop offset="72.78%" stop-color="rgb(127,187,179)" stop-opacity="0.169"/>
+      <stop offset="73.33%" stop-color="rgb(127,187,179)" stop-opacity="0.145"/>
+      <stop offset="73.89%" stop-color="rgb(127,187,179)" stop-opacity="0.120"/>
+      <stop offset="74.44%" stop-color="rgb(127,187,179)" stop-opacity="0.093"/>
+      <stop offset="75.00%" stop-color="rgb(127,187,179)" stop-opacity="0.066"/>
+      <stop offset="75.56%" stop-color="rgb(127,187,179)" stop-opacity="0.036"/>
+      <stop offset="76.11%" stop-color="rgb(127,187,179)" stop-opacity="0.003"/>
+      <stop offset="76.67%" stop-color="rgb(127,187,179)" stop-opacity="0.031"/>
+      <stop offset="77.22%" stop-color="rgb(127,187,179)" stop-opacity="0.058"/>
+      <stop offset="77.78%" stop-color="rgb(127,187,179)" stop-opacity="0.081"/>
+      <stop offset="78.33%" stop-color="rgb(127,187,179)" stop-opacity="0.101"/>
+      <stop offset="78.89%" stop-color="rgb(127,187,179)" stop-opacity="0.118"/>
+      <stop offset="79.44%" stop-color="rgb(127,187,179)" stop-opacity="0.133"/>
+      <stop offset="80.00%" stop-color="rgb(127,187,179)" stop-opacity="0.144"/>
+      <stop offset="80.56%" stop-color="rgb(127,187,179)" stop-opacity="0.153"/>
+      <stop offset="81.11%" stop-color="rgb(127,187,179)" stop-opacity="0.160"/>
+      <stop offset="81.67%" stop-color="rgb(127,187,179)" stop-opacity="0.163"/>
+      <stop offset="82.22%" stop-color="rgb(127,187,179)" stop-opacity="0.164"/>
+      <stop offset="82.78%" stop-color="rgb(127,187,179)" stop-opacity="0.163"/>
+      <stop offset="83.33%" stop-color="rgb(127,187,179)" stop-opacity="0.158"/>
+      <stop offset="83.89%" stop-color="rgb(127,187,179)" stop-opacity="0.152"/>
+      <stop offset="84.44%" stop-color="rgb(127,187,179)" stop-opacity="0.143"/>
+      <stop offset="85.00%" stop-color="rgb(127,187,179)" stop-opacity="0.133"/>
+      <stop offset="85.56%" stop-color="rgb(127,187,179)" stop-opacity="0.120"/>
+      <stop offset="86.11%" stop-color="rgb(127,187,179)" stop-opacity="0.106"/>
+      <stop offset="86.67%" stop-color="rgb(127,187,179)" stop-opacity="0.091"/>
+      <stop offset="87.22%" stop-color="rgb(127,187,179)" stop-opacity="0.074"/>
+      <stop offset="87.78%" stop-color="rgb(127,187,179)" stop-opacity="0.055"/>
+      <stop offset="88.33%" stop-color="rgb(127,187,179)" stop-opacity="0.036"/>
+      <stop offset="88.89%" stop-color="rgb(127,187,179)" stop-opacity="0.015"/>
+      <stop offset="89.44%" stop-color="rgb(127,187,179)" stop-opacity="0.011"/>
+      <stop offset="90.00%" stop-color="rgb(127,187,179)" stop-opacity="0.031"/>
+      <stop offset="90.56%" stop-color="rgb(127,187,179)" stop-opacity="0.049"/>
+      <stop offset="91.11%" stop-color="rgb(127,187,179)" stop-opacity="0.065"/>
+      <stop offset="91.67%" stop-color="rgb(127,187,179)" stop-opacity="0.078"/>
+      <stop offset="92.22%" stop-color="rgb(127,187,179)" stop-opacity="0.090"/>
+      <stop offset="92.78%" stop-color="rgb(127,187,179)" stop-opacity="0.100"/>
+      <stop offset="93.33%" stop-color="rgb(127,187,179)" stop-opacity="0.109"/>
+      <stop offset="93.89%" stop-color="rgb(127,187,179)" stop-opacity="0.115"/>
+      <stop offset="94.44%" stop-color="rgb(127,187,179)" stop-opacity="0.119"/>
+      <stop offset="95.00%" stop-color="rgb(127,187,179)" stop-opacity="0.121"/>
+      <stop offset="95.56%" stop-color="rgb(127,187,179)" stop-opacity="0.122"/>
+      <stop offset="96.11%" stop-color="rgb(127,187,179)" stop-opacity="0.120"/>
+      <stop offset="96.67%" stop-color="rgb(127,187,179)" stop-opacity="0.117"/>
+      <stop offset="97.22%" stop-color="rgb(127,187,179)" stop-opacity="0.111"/>
+      <stop offset="97.78%" stop-color="rgb(127,187,179)" stop-opacity="0.105"/>
+      <stop offset="98.33%" stop-color="rgb(127,187,179)" stop-opacity="0.096"/>
+      <stop offset="98.89%" stop-color="rgb(127,187,179)" stop-opacity="0.087"/>
+      <stop offset="99.44%" stop-color="rgb(127,187,179)" stop-opacity="0.076"/>
+      <stop offset="100.00%" stop-color="rgb(127,187,179)" stop-opacity="0.063"/>
+    </linearGradient>
+    <linearGradient id="c6tw-s2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.00%" stop-color="rgb(230,152,117)" stop-opacity="0.158"/>
+      <stop offset="0.56%" stop-color="rgb(230,152,117)" stop-opacity="0.161"/>
+      <stop offset="1.11%" stop-color="rgb(230,152,117)" stop-opacity="0.163"/>
+      <stop offset="1.67%" stop-color="rgb(230,152,117)" stop-opacity="0.164"/>
+      <stop offset="2.22%" stop-color="rgb(230,152,117)" stop-opacity="0.164"/>
+      <stop offset="2.78%" stop-color="rgb(230,152,117)" stop-opacity="0.162"/>
+      <stop offset="3.33%" stop-color="rgb(230,152,117)" stop-opacity="0.160"/>
+      <stop offset="3.89%" stop-color="rgb(230,152,117)" stop-opacity="0.156"/>
+      <stop offset="4.44%" stop-color="rgb(230,152,117)" stop-opacity="0.151"/>
+      <stop offset="5.00%" stop-color="rgb(230,152,117)" stop-opacity="0.144"/>
+      <stop offset="5.56%" stop-color="rgb(230,152,117)" stop-opacity="0.137"/>
+      <stop offset="6.11%" stop-color="rgb(230,152,117)" stop-opacity="0.128"/>
+      <stop offset="6.67%" stop-color="rgb(230,152,117)" stop-opacity="0.118"/>
+      <stop offset="7.22%" stop-color="rgb(230,152,117)" stop-opacity="0.107"/>
+      <stop offset="7.78%" stop-color="rgb(230,152,117)" stop-opacity="0.094"/>
+      <stop offset="8.33%" stop-color="rgb(230,152,117)" stop-opacity="0.081"/>
+      <stop offset="8.89%" stop-color="rgb(230,152,117)" stop-opacity="0.066"/>
+      <stop offset="9.44%" stop-color="rgb(230,152,117)" stop-opacity="0.049"/>
+      <stop offset="10.00%" stop-color="rgb(230,152,117)" stop-opacity="0.031"/>
+      <stop offset="10.56%" stop-color="rgb(230,152,117)" stop-opacity="0.011"/>
+      <stop offset="11.11%" stop-color="rgb(230,152,117)" stop-opacity="0.015"/>
+      <stop offset="11.67%" stop-color="rgb(230,152,117)" stop-opacity="0.036"/>
+      <stop offset="12.22%" stop-color="rgb(230,152,117)" stop-opacity="0.056"/>
+      <stop offset="12.78%" stop-color="rgb(230,152,117)" stop-opacity="0.075"/>
+      <stop offset="13.33%" stop-color="rgb(230,152,117)" stop-opacity="0.093"/>
+      <stop offset="13.89%" stop-color="rgb(230,152,117)" stop-opacity="0.111"/>
+      <stop offset="14.44%" stop-color="rgb(230,152,117)" stop-opacity="0.129"/>
+      <stop offset="15.00%" stop-color="rgb(230,152,117)" stop-opacity="0.145"/>
+      <stop offset="15.56%" stop-color="rgb(230,152,117)" stop-opacity="0.161"/>
+      <stop offset="16.11%" stop-color="rgb(230,152,117)" stop-opacity="0.176"/>
+      <stop offset="16.67%" stop-color="rgb(230,152,117)" stop-opacity="0.190"/>
+      <stop offset="17.22%" stop-color="rgb(230,152,117)" stop-opacity="0.203"/>
+      <stop offset="17.78%" stop-color="rgb(230,152,117)" stop-opacity="0.215"/>
+      <stop offset="18.33%" stop-color="rgb(230,152,117)" stop-opacity="0.226"/>
+      <stop offset="18.89%" stop-color="rgb(230,152,117)" stop-opacity="0.235"/>
+      <stop offset="19.44%" stop-color="rgb(230,152,117)" stop-opacity="0.244"/>
+      <stop offset="20.00%" stop-color="rgb(230,152,117)" stop-opacity="0.250"/>
+      <stop offset="20.56%" stop-color="rgb(230,152,117)" stop-opacity="0.255"/>
+      <stop offset="21.11%" stop-color="rgb(230,152,117)" stop-opacity="0.259"/>
+      <stop offset="21.67%" stop-color="rgb(230,152,117)" stop-opacity="0.261"/>
+      <stop offset="22.22%" stop-color="rgb(230,152,117)" stop-opacity="0.261"/>
+      <stop offset="22.78%" stop-color="rgb(230,152,117)" stop-opacity="0.259"/>
+      <stop offset="23.33%" stop-color="rgb(230,152,117)" stop-opacity="0.255"/>
+      <stop offset="23.89%" stop-color="rgb(230,152,117)" stop-opacity="0.249"/>
+      <stop offset="24.44%" stop-color="rgb(230,152,117)" stop-opacity="0.242"/>
+      <stop offset="25.00%" stop-color="rgb(230,152,117)" stop-opacity="0.232"/>
+      <stop offset="25.56%" stop-color="rgb(230,152,117)" stop-opacity="0.220"/>
+      <stop offset="26.11%" stop-color="rgb(230,152,117)" stop-opacity="0.205"/>
+      <stop offset="26.67%" stop-color="rgb(230,152,117)" stop-opacity="0.189"/>
+      <stop offset="27.22%" stop-color="rgb(230,152,117)" stop-opacity="0.170"/>
+      <stop offset="27.78%" stop-color="rgb(230,152,117)" stop-opacity="0.148"/>
+      <stop offset="28.33%" stop-color="rgb(230,152,117)" stop-opacity="0.124"/>
+      <stop offset="28.89%" stop-color="rgb(230,152,117)" stop-opacity="0.097"/>
+      <stop offset="29.44%" stop-color="rgb(230,152,117)" stop-opacity="0.066"/>
+      <stop offset="30.00%" stop-color="rgb(230,152,117)" stop-opacity="0.031"/>
+      <stop offset="30.56%" stop-color="rgb(230,152,117)" stop-opacity="0.015"/>
+      <stop offset="31.11%" stop-color="rgb(230,152,117)" stop-opacity="0.056"/>
+      <stop offset="31.67%" stop-color="rgb(230,152,117)" stop-opacity="0.095"/>
+      <stop offset="32.22%" stop-color="rgb(230,152,117)" stop-opacity="0.134"/>
+      <stop offset="32.78%" stop-color="rgb(230,152,117)" stop-opacity="0.172"/>
+      <stop offset="33.33%" stop-color="rgb(230,152,117)" stop-opacity="0.210"/>
+      <stop offset="33.89%" stop-color="rgb(230,152,117)" stop-opacity="0.249"/>
+      <stop offset="34.44%" stop-color="rgb(230,152,117)" stop-opacity="0.288"/>
+      <stop offset="35.00%" stop-color="rgb(230,152,117)" stop-opacity="0.326"/>
+      <stop offset="35.56%" stop-color="rgb(230,152,117)" stop-opacity="0.365"/>
+      <stop offset="36.11%" stop-color="rgb(230,152,117)" stop-opacity="0.403"/>
+      <stop offset="36.67%" stop-color="rgb(230,152,117)" stop-opacity="0.442"/>
+      <stop offset="37.22%" stop-color="rgb(230,152,117)" stop-opacity="0.480"/>
+      <stop offset="37.78%" stop-color="rgb(230,152,117)" stop-opacity="0.517"/>
+      <stop offset="38.33%" stop-color="rgb(230,152,117)" stop-opacity="0.554"/>
+      <stop offset="38.89%" stop-color="rgb(230,152,117)" stop-opacity="0.590"/>
+      <stop offset="39.44%" stop-color="rgb(230,152,117)" stop-opacity="0.626"/>
+      <stop offset="40.00%" stop-color="rgb(230,152,117)" stop-opacity="0.660"/>
+      <stop offset="40.56%" stop-color="rgb(230,152,117)" stop-opacity="0.694"/>
+      <stop offset="41.11%" stop-color="rgb(230,152,117)" stop-opacity="0.726"/>
+      <stop offset="41.67%" stop-color="rgb(230,152,117)" stop-opacity="0.757"/>
+      <stop offset="42.22%" stop-color="rgb(230,152,117)" stop-opacity="0.786"/>
+      <stop offset="42.78%" stop-color="rgb(230,152,117)" stop-opacity="0.814"/>
+      <stop offset="43.33%" stop-color="rgb(230,152,117)" stop-opacity="0.840"/>
+      <stop offset="43.89%" stop-color="rgb(230,152,117)" stop-opacity="0.865"/>
+      <stop offset="44.44%" stop-color="rgb(230,152,117)" stop-opacity="0.887"/>
+      <stop offset="45.00%" stop-color="rgb(230,152,117)" stop-opacity="0.908"/>
+      <stop offset="45.56%" stop-color="rgb(230,152,117)" stop-opacity="0.927"/>
+      <stop offset="46.11%" stop-color="rgb(230,152,117)" stop-opacity="0.944"/>
+      <stop offset="46.67%" stop-color="rgb(230,152,117)" stop-opacity="0.959"/>
+      <stop offset="47.22%" stop-color="rgb(230,152,117)" stop-opacity="0.971"/>
+      <stop offset="47.78%" stop-color="rgb(230,152,117)" stop-opacity="0.982"/>
+      <stop offset="48.33%" stop-color="rgb(230,152,117)" stop-opacity="0.990"/>
+      <stop offset="48.89%" stop-color="rgb(230,152,117)" stop-opacity="0.995"/>
+      <stop offset="49.44%" stop-color="rgb(230,152,117)" stop-opacity="0.999"/>
+      <stop offset="50.00%" stop-color="rgb(230,152,117)" stop-opacity="1.000"/>
+      <stop offset="50.56%" stop-color="rgb(230,152,117)" stop-opacity="0.999"/>
+      <stop offset="51.11%" stop-color="rgb(230,152,117)" stop-opacity="0.995"/>
+      <stop offset="51.67%" stop-color="rgb(230,152,117)" stop-opacity="0.990"/>
+      <stop offset="52.22%" stop-color="rgb(230,152,117)" stop-opacity="0.982"/>
+      <stop offset="52.78%" stop-color="rgb(230,152,117)" stop-opacity="0.971"/>
+      <stop offset="53.33%" stop-color="rgb(230,152,117)" stop-opacity="0.959"/>
+      <stop offset="53.89%" stop-color="rgb(230,152,117)" stop-opacity="0.944"/>
+      <stop offset="54.44%" stop-color="rgb(230,152,117)" stop-opacity="0.927"/>
+      <stop offset="55.00%" stop-color="rgb(230,152,117)" stop-opacity="0.908"/>
+      <stop offset="55.56%" stop-color="rgb(230,152,117)" stop-opacity="0.887"/>
+      <stop offset="56.11%" stop-color="rgb(230,152,117)" stop-opacity="0.865"/>
+      <stop offset="56.67%" stop-color="rgb(230,152,117)" stop-opacity="0.840"/>
+      <stop offset="57.22%" stop-color="rgb(230,152,117)" stop-opacity="0.814"/>
+      <stop offset="57.78%" stop-color="rgb(230,152,117)" stop-opacity="0.786"/>
+      <stop offset="58.33%" stop-color="rgb(230,152,117)" stop-opacity="0.757"/>
+      <stop offset="58.89%" stop-color="rgb(230,152,117)" stop-opacity="0.726"/>
+      <stop offset="59.44%" stop-color="rgb(230,152,117)" stop-opacity="0.694"/>
+      <stop offset="60.00%" stop-color="rgb(230,152,117)" stop-opacity="0.660"/>
+      <stop offset="60.56%" stop-color="rgb(230,152,117)" stop-opacity="0.626"/>
+      <stop offset="61.11%" stop-color="rgb(230,152,117)" stop-opacity="0.590"/>
+      <stop offset="61.67%" stop-color="rgb(230,152,117)" stop-opacity="0.554"/>
+      <stop offset="62.22%" stop-color="rgb(230,152,117)" stop-opacity="0.517"/>
+      <stop offset="62.78%" stop-color="rgb(230,152,117)" stop-opacity="0.480"/>
+      <stop offset="63.33%" stop-color="rgb(230,152,117)" stop-opacity="0.442"/>
+      <stop offset="63.89%" stop-color="rgb(230,152,117)" stop-opacity="0.403"/>
+      <stop offset="64.44%" stop-color="rgb(230,152,117)" stop-opacity="0.365"/>
+      <stop offset="65.00%" stop-color="rgb(230,152,117)" stop-opacity="0.326"/>
+      <stop offset="65.56%" stop-color="rgb(230,152,117)" stop-opacity="0.288"/>
+      <stop offset="66.11%" stop-color="rgb(230,152,117)" stop-opacity="0.249"/>
+      <stop offset="66.67%" stop-color="rgb(230,152,117)" stop-opacity="0.210"/>
+      <stop offset="67.22%" stop-color="rgb(230,152,117)" stop-opacity="0.172"/>
+      <stop offset="67.78%" stop-color="rgb(230,152,117)" stop-opacity="0.134"/>
+      <stop offset="68.33%" stop-color="rgb(230,152,117)" stop-opacity="0.095"/>
+      <stop offset="68.89%" stop-color="rgb(230,152,117)" stop-opacity="0.056"/>
+      <stop offset="69.44%" stop-color="rgb(230,152,117)" stop-opacity="0.015"/>
+      <stop offset="70.00%" stop-color="rgb(230,152,117)" stop-opacity="0.031"/>
+      <stop offset="70.56%" stop-color="rgb(230,152,117)" stop-opacity="0.066"/>
+      <stop offset="71.11%" stop-color="rgb(230,152,117)" stop-opacity="0.097"/>
+      <stop offset="71.67%" stop-color="rgb(230,152,117)" stop-opacity="0.124"/>
+      <stop offset="72.22%" stop-color="rgb(230,152,117)" stop-opacity="0.148"/>
+      <stop offset="72.78%" stop-color="rgb(230,152,117)" stop-opacity="0.170"/>
+      <stop offset="73.33%" stop-color="rgb(230,152,117)" stop-opacity="0.189"/>
+      <stop offset="73.89%" stop-color="rgb(230,152,117)" stop-opacity="0.205"/>
+      <stop offset="74.44%" stop-color="rgb(230,152,117)" stop-opacity="0.220"/>
+      <stop offset="75.00%" stop-color="rgb(230,152,117)" stop-opacity="0.232"/>
+      <stop offset="75.56%" stop-color="rgb(230,152,117)" stop-opacity="0.242"/>
+      <stop offset="76.11%" stop-color="rgb(230,152,117)" stop-opacity="0.249"/>
+      <stop offset="76.67%" stop-color="rgb(230,152,117)" stop-opacity="0.255"/>
+      <stop offset="77.22%" stop-color="rgb(230,152,117)" stop-opacity="0.259"/>
+      <stop offset="77.78%" stop-color="rgb(230,152,117)" stop-opacity="0.261"/>
+      <stop offset="78.33%" stop-color="rgb(230,152,117)" stop-opacity="0.261"/>
+      <stop offset="78.89%" stop-color="rgb(230,152,117)" stop-opacity="0.259"/>
+      <stop offset="79.44%" stop-color="rgb(230,152,117)" stop-opacity="0.255"/>
+      <stop offset="80.00%" stop-color="rgb(230,152,117)" stop-opacity="0.250"/>
+      <stop offset="80.56%" stop-color="rgb(230,152,117)" stop-opacity="0.244"/>
+      <stop offset="81.11%" stop-color="rgb(230,152,117)" stop-opacity="0.235"/>
+      <stop offset="81.67%" stop-color="rgb(230,152,117)" stop-opacity="0.226"/>
+      <stop offset="82.22%" stop-color="rgb(230,152,117)" stop-opacity="0.215"/>
+      <stop offset="82.78%" stop-color="rgb(230,152,117)" stop-opacity="0.203"/>
+      <stop offset="83.33%" stop-color="rgb(230,152,117)" stop-opacity="0.190"/>
+      <stop offset="83.89%" stop-color="rgb(230,152,117)" stop-opacity="0.176"/>
+      <stop offset="84.44%" stop-color="rgb(230,152,117)" stop-opacity="0.161"/>
+      <stop offset="85.00%" stop-color="rgb(230,152,117)" stop-opacity="0.145"/>
+      <stop offset="85.56%" stop-color="rgb(230,152,117)" stop-opacity="0.129"/>
+      <stop offset="86.11%" stop-color="rgb(230,152,117)" stop-opacity="0.111"/>
+      <stop offset="86.67%" stop-color="rgb(230,152,117)" stop-opacity="0.093"/>
+      <stop offset="87.22%" stop-color="rgb(230,152,117)" stop-opacity="0.075"/>
+      <stop offset="87.78%" stop-color="rgb(230,152,117)" stop-opacity="0.056"/>
+      <stop offset="88.33%" stop-color="rgb(230,152,117)" stop-opacity="0.036"/>
+      <stop offset="88.89%" stop-color="rgb(230,152,117)" stop-opacity="0.015"/>
+      <stop offset="89.44%" stop-color="rgb(230,152,117)" stop-opacity="0.011"/>
+      <stop offset="90.00%" stop-color="rgb(230,152,117)" stop-opacity="0.031"/>
+      <stop offset="90.56%" stop-color="rgb(230,152,117)" stop-opacity="0.049"/>
+      <stop offset="91.11%" stop-color="rgb(230,152,117)" stop-opacity="0.066"/>
+      <stop offset="91.67%" stop-color="rgb(230,152,117)" stop-opacity="0.081"/>
+      <stop offset="92.22%" stop-color="rgb(230,152,117)" stop-opacity="0.094"/>
+      <stop offset="92.78%" stop-color="rgb(230,152,117)" stop-opacity="0.107"/>
+      <stop offset="93.33%" stop-color="rgb(230,152,117)" stop-opacity="0.118"/>
+      <stop offset="93.89%" stop-color="rgb(230,152,117)" stop-opacity="0.128"/>
+      <stop offset="94.44%" stop-color="rgb(230,152,117)" stop-opacity="0.137"/>
+      <stop offset="95.00%" stop-color="rgb(230,152,117)" stop-opacity="0.144"/>
+      <stop offset="95.56%" stop-color="rgb(230,152,117)" stop-opacity="0.151"/>
+      <stop offset="96.11%" stop-color="rgb(230,152,117)" stop-opacity="0.156"/>
+      <stop offset="96.67%" stop-color="rgb(230,152,117)" stop-opacity="0.160"/>
+      <stop offset="97.22%" stop-color="rgb(230,152,117)" stop-opacity="0.162"/>
+      <stop offset="97.78%" stop-color="rgb(230,152,117)" stop-opacity="0.164"/>
+      <stop offset="98.33%" stop-color="rgb(230,152,117)" stop-opacity="0.164"/>
+      <stop offset="98.89%" stop-color="rgb(230,152,117)" stop-opacity="0.163"/>
+      <stop offset="99.44%" stop-color="rgb(230,152,117)" stop-opacity="0.161"/>
+      <stop offset="100.00%" stop-color="rgb(230,152,117)" stop-opacity="0.158"/>
+    </linearGradient>
+  </defs>
+  <style>
+    text { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .halo-bg { paint-order: stroke; stroke: #1e2326; stroke-width: 5px; stroke-linejoin: round; }
+    .halo-panel { paint-order: stroke; stroke: #272e33; stroke-width: 5px; stroke-linejoin: round; }
+    .halo-screen { paint-order: stroke; stroke: #151a1d; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="1" y="1" width="758" height="418" rx="14" fill="#1e2326" stroke="#3c474d" stroke-width="1.5"/>
+
+  <text x="380.0" y="38.0" font-size="18" fill="#e5dcc5" text-anchor="middle" font-weight="700">Nhiễu xạ một khe với hai bước sóng λ₁ &amp; λ₂ đồng thời</text>
+  <rect x="24.0" y="54.0" width="712.0" height="288.0" rx="10" fill="#272e33" stroke="#495156" stroke-width="1.2"/>
+  <rect x="617.8" y="136" width="20" height="130.0" rx="4" fill="#dbbc7f" fill-opacity="0.14"/>
+  <line x1="627.84" y1="134.00" x2="627.84" y2="258.00" stroke="#dbbc7f" stroke-width="1.7" marker-end="url(#c6tw-ae-gold)"/>
+  <line x1="627.84" y1="272.00" x2="627.84" y2="308.00" stroke="#dbbc7f" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="132.16" y1="198.00" x2="132.16" y2="308.00" stroke="#dbbc7f" stroke-width="1.2" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+  <line x1="256.08" y1="196.00" x2="256.08" y2="274.00" stroke="#83c092" stroke-width="1.3" stroke-dasharray="4 3" stroke-opacity="0.75"/>
+  <line x1="52.00" y1="266.00" x2="718.00" y2="266.00" stroke="#9da9a0" stroke-width="1.4" marker-end="url(#c6tw-ae-muted)"/>
+  <line x1="380.00" y1="270.00" x2="380.00" y2="66.00" stroke="#9da9a0" stroke-width="1.3" marker-end="url(#c6tw-ae-muted)"/>
+  <text x="390.0" y="80.0" font-size="14" fill="#e5dcc5" text-anchor="start" font-weight="700">I / I₀</text>
+  <text x="718.0" y="258.0" font-size="15" fill="#e5dcc5" text-anchor="end" font-weight="700" font-style="italic">sin φ</text>
+  <polygon points="64.00,266.00 64.00,263.17 65.32,263.12 66.63,263.08 67.95,263.04 69.27,263.00 70.58,262.98 71.90,262.96 73.22,262.94 74.53,262.94 75.85,262.94 77.17,262.94 78.48,262.96 79.80,262.98 81.12,263.00 82.43,263.04 83.75,263.08 85.07,263.12 86.38,263.18 87.70,263.24 89.02,263.30 90.33,263.37 91.65,263.45 92.97,263.53 94.28,263.62 95.60,263.71 96.92,263.81 98.23,263.91 99.55,264.01 100.87,264.11 102.18,264.22 103.50,264.33 104.82,264.44 106.13,264.55 107.45,264.66 108.77,264.77 110.08,264.88 111.40,264.99 112.72,265.09 114.03,265.20 115.35,265.29 116.67,265.39 117.98,265.48 119.30,265.56 120.62,265.64 121.93,265.71 123.25,265.78 124.57,265.84 125.88,265.89 127.20,265.93 128.52,265.96 129.83,265.98 131.15,266.00 132.47,266.00 133.78,265.99 135.10,265.97 136.42,265.94 137.73,265.90 139.05,265.85 140.37,265.78 141.68,265.71 143.00,265.62 144.32,265.52 145.63,265.41 146.95,265.29 148.27,265.15 149.58,265.00 150.90,264.85 152.22,264.68 153.53,264.50 154.85,264.31 156.17,264.11 157.48,263.90 158.80,263.69 160.12,263.46 161.43,263.23 162.75,262.99 164.07,262.75 165.38,262.50 166.70,262.25 168.02,261.99 169.33,261.73 170.65,261.47 171.97,261.21 173.28,260.95 174.60,260.69 175.92,260.43 177.23,260.17 178.55,259.92 179.87,259.68 181.18,259.44 182.50,259.21 183.82,258.98 185.13,258.77 186.45,258.56 187.77,258.37 189.08,258.19 190.40,258.02 191.72,257.87 193.03,257.73 194.35,257.60 195.67,257.50 196.98,257.41 198.30,257.33 199.62,257.28 200.93,257.24 202.25,257.22 203.57,257.23 204.88,257.25 206.20,257.29 207.52,257.35 208.83,257.43 210.15,257.54 211.47,257.66 212.78,257.80 214.10,257.96 215.42,258.14 216.73,258.34 218.05,258.55 219.37,258.79 220.68,259.03 222.00,259.30 223.32,259.57 224.63,259.86 225.95,260.17 227.27,260.48 228.58,260.80 229.90,261.13 231.22,261.46 232.53,261.80 233.85,262.13 235.17,262.47 236.48,262.81 237.80,263.14 239.12,263.47 240.43,263.78 241.75,264.09 243.07,264.38 244.38,264.66 245.70,264.91 247.02,265.15 248.33,265.36 249.65,265.55 250.97,265.71 252.28,265.84 253.60,265.93 254.92,265.98 256.23,266.00 257.55,265.97 258.87,265.90 260.18,265.78 261.50,265.61 262.82,265.39 264.13,265.11 265.45,264.78 266.77,264.38 268.08,263.93 269.40,263.40 270.72,262.81 272.03,262.15 273.35,261.43 274.67,260.62 275.98,259.75 277.30,258.80 278.62,257.77 279.93,256.66 281.25,255.47 282.57,254.20 283.88,252.85 285.20,251.41 286.52,249.90 287.83,248.30 289.15,246.61 290.47,244.85 291.78,242.99 293.10,241.06 294.42,239.04 295.73,236.95 297.05,234.77 298.37,232.51 299.68,230.17 301.00,227.76 302.32,225.27 303.63,222.70 304.95,220.07 306.27,217.37 307.58,214.60 308.90,211.77 310.22,208.88 311.53,205.93 312.85,202.92 314.17,199.87 315.48,196.76 316.80,193.62 318.12,190.43 319.43,187.21 320.75,183.95 322.07,180.67 323.38,177.36 324.70,174.04 326.02,170.70 327.33,167.35 328.65,164.00 329.97,160.64 331.28,157.30 332.60,153.96 333.92,150.64 335.23,147.33 336.55,144.06 337.87,140.81 339.18,137.60 340.50,134.43 341.82,131.30 343.13,128.23 344.45,125.21 345.77,122.25 347.08,119.36 348.40,116.54 349.72,113.79 351.03,111.12 352.35,108.54 353.67,106.04 354.98,103.64 356.30,101.33 357.62,99.13 358.93,97.03 360.25,95.03 361.57,93.15 362.88,91.39 364.20,89.74 365.52,88.21 366.83,86.81 368.15,85.53 369.47,84.38 370.78,83.36 372.10,82.47 373.42,81.72 374.73,81.10 376.05,80.62 377.37,80.28 378.68,80.07 380.00,80.00 381.32,80.07 382.63,80.28 383.95,80.62 385.27,81.10 386.58,81.72 387.90,82.47 389.22,83.36 390.53,84.38 391.85,85.53 393.17,86.81 394.48,88.21 395.80,89.74 397.12,91.39 398.43,93.15 399.75,95.03 401.07,97.03 402.38,99.13 403.70,101.33 405.02,103.64 406.33,106.04 407.65,108.54 408.97,111.12 410.28,113.79 411.60,116.54 412.92,119.36 414.23,122.25 415.55,125.21 416.87,128.23 418.18,131.30 419.50,134.43 420.82,137.60 422.13,140.81 423.45,144.06 424.77,147.33 426.08,150.64 427.40,153.96 428.72,157.30 430.03,160.64 431.35,164.00 432.67,167.35 433.98,170.70 435.30,174.04 436.62,177.36 437.93,180.67 439.25,183.95 440.57,187.21 441.88,190.43 443.20,193.62 444.52,196.76 445.83,199.87 447.15,202.92 448.47,205.93 449.78,208.88 451.10,211.77 452.42,214.60 453.73,217.37 455.05,220.07 456.37,222.70 457.68,225.27 459.00,227.76 460.32,230.17 461.63,232.51 462.95,234.77 464.27,236.95 465.58,239.04 466.90,241.06 468.22,242.99 469.53,244.85 470.85,246.61 472.17,248.30 473.48,249.90 474.80,251.41 476.12,252.85 477.43,254.20 478.75,255.47 480.07,256.66 481.38,257.77 482.70,258.80 484.02,259.75 485.33,260.62 486.65,261.43 487.97,262.15 489.28,262.81 490.60,263.40 491.92,263.93 493.23,264.38 494.55,264.78 495.87,265.11 497.18,265.39 498.50,265.61 499.82,265.78 501.13,265.90 502.45,265.97 503.77,266.00 505.08,265.98 506.40,265.93 507.72,265.84 509.03,265.71 510.35,265.55 511.67,265.36 512.98,265.15 514.30,264.91 515.62,264.66 516.93,264.38 518.25,264.09 519.57,263.78 520.88,263.47 522.20,263.14 523.52,262.81 524.83,262.47 526.15,262.13 527.47,261.80 528.78,261.46 530.10,261.13 531.42,260.80 532.73,260.48 534.05,260.17 535.37,259.86 536.68,259.57 538.00,259.30 539.32,259.03 540.63,258.79 541.95,258.55 543.27,258.34 544.58,258.14 545.90,257.96 547.22,257.80 548.53,257.66 549.85,257.54 551.17,257.43 552.48,257.35 553.80,257.29 555.12,257.25 556.43,257.23 557.75,257.22 559.07,257.24 560.38,257.28 561.70,257.33 563.02,257.41 564.33,257.50 565.65,257.60 566.97,257.73 568.28,257.87 569.60,258.02 570.92,258.19 572.23,258.37 573.55,258.56 574.87,258.77 576.18,258.98 577.50,259.21 578.82,259.44 580.13,259.68 581.45,259.92 582.77,260.17 584.08,260.43 585.40,260.69 586.72,260.95 588.03,261.21 589.35,261.47 590.67,261.73 591.98,261.99 593.30,262.25 594.62,262.50 595.93,262.75 597.25,262.99 598.57,263.23 599.88,263.46 601.20,263.69 602.52,263.90 603.83,264.11 605.15,264.31 606.47,264.50 607.78,264.68 609.10,264.85 610.42,265.00 611.73,265.15 613.05,265.29 614.37,265.41 615.68,265.52 617.00,265.62 618.32,265.71 619.63,265.78 620.95,265.85 622.27,265.90 623.58,265.94 624.90,265.97 626.22,265.99 627.53,266.00 628.85,266.00 630.17,265.98 631.48,265.96 632.80,265.93 634.12,265.89 635.43,265.84 636.75,265.78 638.07,265.71 639.38,265.64 640.70,265.56 642.02,265.48 643.33,265.39 644.65,265.29 645.97,265.20 647.28,265.09 648.60,264.99 649.92,264.88 651.23,264.77 652.55,264.66 653.87,264.55 655.18,264.44 656.50,264.33 657.82,264.22 659.13,264.11 660.45,264.01 661.77,263.91 663.08,263.81 664.40,263.71 665.72,263.62 667.03,263.53 668.35,263.45 669.67,263.37 670.98,263.30 672.30,263.24 673.62,263.18 674.93,263.12 676.25,263.08 677.57,263.04 678.88,263.00 680.20,262.98 681.52,262.96 682.83,262.94 684.15,262.94 685.47,262.94 686.78,262.94 688.10,262.96 689.42,262.98 690.73,263.00 692.05,263.04 693.37,263.08 694.68,263.12 696.00,263.17 696.00,266.00" fill="#e69875" fill-opacity="0.14"/>
+  <polygon points="64.00,266.00 64.00,265.65 65.32,265.59 66.63,265.52 67.95,265.45 69.27,265.38 70.58,265.31 71.90,265.23 73.22,265.16 74.53,265.09 75.85,265.01 77.17,264.94 78.48,264.88 79.80,264.81 81.12,264.75 82.43,264.69 83.75,264.64 85.07,264.59 86.38,264.55 87.70,264.52 89.02,264.49 90.33,264.47 91.65,264.45 92.97,264.45 94.28,264.45 95.60,264.46 96.92,264.48 98.23,264.50 99.55,264.54 100.87,264.58 102.18,264.62 103.50,264.68 104.82,264.74 106.13,264.80 107.45,264.87 108.77,264.95 110.08,265.02 111.40,265.10 112.72,265.18 114.03,265.26 115.35,265.35 116.67,265.43 117.98,265.51 119.30,265.58 120.62,265.65 121.93,265.72 123.25,265.78 124.57,265.84 125.88,265.89 127.20,265.93 128.52,265.96 129.83,265.98 131.15,266.00 132.47,266.00 133.78,265.99 135.10,265.97 136.42,265.94 137.73,265.90 139.05,265.85 140.37,265.79 141.68,265.72 143.00,265.63 144.32,265.54 145.63,265.44 146.95,265.33 148.27,265.21 149.58,265.08 150.90,264.95 152.22,264.82 153.53,264.68 154.85,264.54 156.17,264.39 157.48,264.25 158.80,264.11 160.12,263.97 161.43,263.83 162.75,263.70 164.07,263.58 165.38,263.46 166.70,263.36 168.02,263.26 169.33,263.17 170.65,263.10 171.97,263.04 173.28,262.99 174.60,262.96 175.92,262.94 177.23,262.94 178.55,262.95 179.87,262.98 181.18,263.02 182.50,263.08 183.82,263.15 185.13,263.24 186.45,263.34 187.77,263.45 189.08,263.58 190.40,263.71 191.72,263.86 193.03,264.01 194.35,264.17 195.67,264.33 196.98,264.50 198.30,264.66 199.62,264.83 200.93,264.99 202.25,265.14 203.57,265.29 204.88,265.43 206.20,265.56 207.52,265.68 208.83,265.78 210.15,265.86 211.47,265.93 212.78,265.97 214.10,266.00 215.42,266.00 216.73,265.97 218.05,265.92 219.37,265.85 220.68,265.75 222.00,265.62 223.32,265.47 224.63,265.29 225.95,265.08 227.27,264.85 228.58,264.59 229.90,264.31 231.22,264.01 232.53,263.69 233.85,263.35 235.17,262.99 236.48,262.63 237.80,262.25 239.12,261.86 240.43,261.47 241.75,261.08 243.07,260.69 244.38,260.30 245.70,259.92 247.02,259.56 248.33,259.21 249.65,258.87 250.97,258.56 252.28,258.28 253.60,258.02 254.92,257.80 256.23,257.60 257.55,257.45 258.87,257.33 260.18,257.26 261.50,257.22 262.82,257.23 264.13,257.29 265.45,257.39 266.77,257.54 268.08,257.73 269.40,257.96 270.72,258.24 272.03,258.55 273.35,258.91 274.67,259.30 275.98,259.72 277.30,260.17 278.62,260.64 279.93,261.13 281.25,261.63 282.57,262.13 283.88,262.64 285.20,263.14 286.52,263.63 287.83,264.09 289.15,264.52 290.47,264.91 291.78,265.26 293.10,265.55 294.42,265.78 295.73,265.93 297.05,266.00 298.37,265.97 299.68,265.85 301.00,265.61 302.32,265.26 303.63,264.78 304.95,264.16 306.27,263.40 307.58,262.49 308.90,261.43 310.22,260.20 311.53,258.80 312.85,257.22 314.17,255.47 315.48,253.53 316.80,251.41 318.12,249.11 319.43,246.61 320.75,243.93 322.07,241.06 323.38,238.00 324.70,234.77 326.02,231.35 327.33,227.76 328.65,224.00 329.97,220.07 331.28,215.99 332.60,211.77 333.92,207.41 335.23,202.92 336.55,198.32 337.87,193.62 339.18,188.82 340.50,183.95 341.82,179.02 343.13,174.04 344.45,169.02 345.77,164.00 347.08,158.97 348.40,153.96 349.72,148.98 351.03,144.06 352.35,139.20 353.67,134.43 354.98,129.76 356.30,125.21 357.62,120.80 358.93,116.54 360.25,112.44 361.57,108.54 362.88,104.83 364.20,101.33 365.52,98.06 366.83,95.03 368.15,92.25 369.47,89.74 370.78,87.49 372.10,85.53 373.42,83.85 374.73,82.47 376.05,81.39 377.37,80.62 378.68,80.16 380.00,80.00 381.32,80.16 382.63,80.62 383.95,81.39 385.27,82.47 386.58,83.85 387.90,85.53 389.22,87.49 390.53,89.74 391.85,92.25 393.17,95.03 394.48,98.06 395.80,101.33 397.12,104.83 398.43,108.54 399.75,112.44 401.07,116.54 402.38,120.80 403.70,125.21 405.02,129.76 406.33,134.43 407.65,139.20 408.97,144.06 410.28,148.98 411.60,153.96 412.92,158.97 414.23,164.00 415.55,169.02 416.87,174.04 418.18,179.02 419.50,183.95 420.82,188.82 422.13,193.62 423.45,198.32 424.77,202.92 426.08,207.41 427.40,211.77 428.72,215.99 430.03,220.07 431.35,224.00 432.67,227.76 433.98,231.35 435.30,234.77 436.62,238.00 437.93,241.06 439.25,243.93 440.57,246.61 441.88,249.11 443.20,251.41 444.52,253.53 445.83,255.47 447.15,257.22 448.47,258.80 449.78,260.20 451.10,261.43 452.42,262.49 453.73,263.40 455.05,264.16 456.37,264.78 457.68,265.26 459.00,265.61 460.32,265.85 461.63,265.97 462.95,266.00 464.27,265.93 465.58,265.78 466.90,265.55 468.22,265.26 469.53,264.91 470.85,264.52 472.17,264.09 473.48,263.63 474.80,263.14 476.12,262.64 477.43,262.13 478.75,261.63 480.07,261.13 481.38,260.64 482.70,260.17 484.02,259.72 485.33,259.30 486.65,258.91 487.97,258.55 489.28,258.24 490.60,257.96 491.92,257.73 493.23,257.54 494.55,257.39 495.87,257.29 497.18,257.23 498.50,257.22 499.82,257.26 501.13,257.33 502.45,257.45 503.77,257.60 505.08,257.80 506.40,258.02 507.72,258.28 509.03,258.56 510.35,258.87 511.67,259.21 512.98,259.56 514.30,259.92 515.62,260.30 516.93,260.69 518.25,261.08 519.57,261.47 520.88,261.86 522.20,262.25 523.52,262.63 524.83,262.99 526.15,263.35 527.47,263.69 528.78,264.01 530.10,264.31 531.42,264.59 532.73,264.85 534.05,265.08 535.37,265.29 536.68,265.47 538.00,265.62 539.32,265.75 540.63,265.85 541.95,265.92 543.27,265.97 544.58,266.00 545.90,266.00 547.22,265.97 548.53,265.93 549.85,265.86 551.17,265.78 552.48,265.68 553.80,265.56 555.12,265.43 556.43,265.29 557.75,265.14 559.07,264.99 560.38,264.83 561.70,264.66 563.02,264.50 564.33,264.33 565.65,264.17 566.97,264.01 568.28,263.86 569.60,263.71 570.92,263.58 572.23,263.45 573.55,263.34 574.87,263.24 576.18,263.15 577.50,263.08 578.82,263.02 580.13,262.98 581.45,262.95 582.77,262.94 584.08,262.94 585.40,262.96 586.72,262.99 588.03,263.04 589.35,263.10 590.67,263.17 591.98,263.26 593.30,263.36 594.62,263.46 595.93,263.58 597.25,263.70 598.57,263.83 599.88,263.97 601.20,264.11 602.52,264.25 603.83,264.39 605.15,264.54 606.47,264.68 607.78,264.82 609.10,264.95 610.42,265.08 611.73,265.21 613.05,265.33 614.37,265.44 615.68,265.54 617.00,265.63 618.32,265.72 619.63,265.79 620.95,265.85 622.27,265.90 623.58,265.94 624.90,265.97 626.22,265.99 627.53,266.00 628.85,266.00 630.17,265.98 631.48,265.96 632.80,265.93 634.12,265.89 635.43,265.84 636.75,265.78 638.07,265.72 639.38,265.65 640.70,265.58 642.02,265.51 643.33,265.43 644.65,265.35 645.97,265.26 647.28,265.18 648.60,265.10 649.92,265.02 651.23,264.95 652.55,264.87 653.87,264.80 655.18,264.74 656.50,264.68 657.82,264.62 659.13,264.58 660.45,264.54 661.77,264.50 663.08,264.48 664.40,264.46 665.72,264.45 667.03,264.45 668.35,264.45 669.67,264.47 670.98,264.49 672.30,264.52 673.62,264.55 674.93,264.59 676.25,264.64 677.57,264.69 678.88,264.75 680.20,264.81 681.52,264.88 682.83,264.94 684.15,265.01 685.47,265.09 686.78,265.16 688.10,265.23 689.42,265.31 690.73,265.38 692.05,265.45 693.37,265.52 694.68,265.59 696.00,265.65 696.00,266.00" fill="#7fbbb3" fill-opacity="0.16"/>
+  <polyline points="64.00,263.17 65.32,263.12 66.63,263.08 67.95,263.04 69.27,263.00 70.58,262.98 71.90,262.96 73.22,262.94 74.53,262.94 75.85,262.94 77.17,262.94 78.48,262.96 79.80,262.98 81.12,263.00 82.43,263.04 83.75,263.08 85.07,263.12 86.38,263.18 87.70,263.24 89.02,263.30 90.33,263.37 91.65,263.45 92.97,263.53 94.28,263.62 95.60,263.71 96.92,263.81 98.23,263.91 99.55,264.01 100.87,264.11 102.18,264.22 103.50,264.33 104.82,264.44 106.13,264.55 107.45,264.66 108.77,264.77 110.08,264.88 111.40,264.99 112.72,265.09 114.03,265.20 115.35,265.29 116.67,265.39 117.98,265.48 119.30,265.56 120.62,265.64 121.93,265.71 123.25,265.78 124.57,265.84 125.88,265.89 127.20,265.93 128.52,265.96 129.83,265.98 131.15,266.00 132.47,266.00 133.78,265.99 135.10,265.97 136.42,265.94 137.73,265.90 139.05,265.85 140.37,265.78 141.68,265.71 143.00,265.62 144.32,265.52 145.63,265.41 146.95,265.29 148.27,265.15 149.58,265.00 150.90,264.85 152.22,264.68 153.53,264.50 154.85,264.31 156.17,264.11 157.48,263.90 158.80,263.69 160.12,263.46 161.43,263.23 162.75,262.99 164.07,262.75 165.38,262.50 166.70,262.25 168.02,261.99 169.33,261.73 170.65,261.47 171.97,261.21 173.28,260.95 174.60,260.69 175.92,260.43 177.23,260.17 178.55,259.92 179.87,259.68 181.18,259.44 182.50,259.21 183.82,258.98 185.13,258.77 186.45,258.56 187.77,258.37 189.08,258.19 190.40,258.02 191.72,257.87 193.03,257.73 194.35,257.60 195.67,257.50 196.98,257.41 198.30,257.33 199.62,257.28 200.93,257.24 202.25,257.22 203.57,257.23 204.88,257.25 206.20,257.29 207.52,257.35 208.83,257.43 210.15,257.54 211.47,257.66 212.78,257.80 214.10,257.96 215.42,258.14 216.73,258.34 218.05,258.55 219.37,258.79 220.68,259.03 222.00,259.30 223.32,259.57 224.63,259.86 225.95,260.17 227.27,260.48 228.58,260.80 229.90,261.13 231.22,261.46 232.53,261.80 233.85,262.13 235.17,262.47 236.48,262.81 237.80,263.14 239.12,263.47 240.43,263.78 241.75,264.09 243.07,264.38 244.38,264.66 245.70,264.91 247.02,265.15 248.33,265.36 249.65,265.55 250.97,265.71 252.28,265.84 253.60,265.93 254.92,265.98 256.23,266.00 257.55,265.97 258.87,265.90 260.18,265.78 261.50,265.61 262.82,265.39 264.13,265.11 265.45,264.78 266.77,264.38 268.08,263.93 269.40,263.40 270.72,262.81 272.03,262.15 273.35,261.43 274.67,260.62 275.98,259.75 277.30,258.80 278.62,257.77 279.93,256.66 281.25,255.47 282.57,254.20 283.88,252.85 285.20,251.41 286.52,249.90 287.83,248.30 289.15,246.61 290.47,244.85 291.78,242.99 293.10,241.06 294.42,239.04 295.73,236.95 297.05,234.77 298.37,232.51 299.68,230.17 301.00,227.76 302.32,225.27 303.63,222.70 304.95,220.07 306.27,217.37 307.58,214.60 308.90,211.77 310.22,208.88 311.53,205.93 312.85,202.92 314.17,199.87 315.48,196.76 316.80,193.62 318.12,190.43 319.43,187.21 320.75,183.95 322.07,180.67 323.38,177.36 324.70,174.04 326.02,170.70 327.33,167.35 328.65,164.00 329.97,160.64 331.28,157.30 332.60,153.96 333.92,150.64 335.23,147.33 336.55,144.06 337.87,140.81 339.18,137.60 340.50,134.43 341.82,131.30 343.13,128.23 344.45,125.21 345.77,122.25 347.08,119.36 348.40,116.54 349.72,113.79 351.03,111.12 352.35,108.54 353.67,106.04 354.98,103.64 356.30,101.33 357.62,99.13 358.93,97.03 360.25,95.03 361.57,93.15 362.88,91.39 364.20,89.74 365.52,88.21 366.83,86.81 368.15,85.53 369.47,84.38 370.78,83.36 372.10,82.47 373.42,81.72 374.73,81.10 376.05,80.62 377.37,80.28 378.68,80.07 380.00,80.00 381.32,80.07 382.63,80.28 383.95,80.62 385.27,81.10 386.58,81.72 387.90,82.47 389.22,83.36 390.53,84.38 391.85,85.53 393.17,86.81 394.48,88.21 395.80,89.74 397.12,91.39 398.43,93.15 399.75,95.03 401.07,97.03 402.38,99.13 403.70,101.33 405.02,103.64 406.33,106.04 407.65,108.54 408.97,111.12 410.28,113.79 411.60,116.54 412.92,119.36 414.23,122.25 415.55,125.21 416.87,128.23 418.18,131.30 419.50,134.43 420.82,137.60 422.13,140.81 423.45,144.06 424.77,147.33 426.08,150.64 427.40,153.96 428.72,157.30 430.03,160.64 431.35,164.00 432.67,167.35 433.98,170.70 435.30,174.04 436.62,177.36 437.93,180.67 439.25,183.95 440.57,187.21 441.88,190.43 443.20,193.62 444.52,196.76 445.83,199.87 447.15,202.92 448.47,205.93 449.78,208.88 451.10,211.77 452.42,214.60 453.73,217.37 455.05,220.07 456.37,222.70 457.68,225.27 459.00,227.76 460.32,230.17 461.63,232.51 462.95,234.77 464.27,236.95 465.58,239.04 466.90,241.06 468.22,242.99 469.53,244.85 470.85,246.61 472.17,248.30 473.48,249.90 474.80,251.41 476.12,252.85 477.43,254.20 478.75,255.47 480.07,256.66 481.38,257.77 482.70,258.80 484.02,259.75 485.33,260.62 486.65,261.43 487.97,262.15 489.28,262.81 490.60,263.40 491.92,263.93 493.23,264.38 494.55,264.78 495.87,265.11 497.18,265.39 498.50,265.61 499.82,265.78 501.13,265.90 502.45,265.97 503.77,266.00 505.08,265.98 506.40,265.93 507.72,265.84 509.03,265.71 510.35,265.55 511.67,265.36 512.98,265.15 514.30,264.91 515.62,264.66 516.93,264.38 518.25,264.09 519.57,263.78 520.88,263.47 522.20,263.14 523.52,262.81 524.83,262.47 526.15,262.13 527.47,261.80 528.78,261.46 530.10,261.13 531.42,260.80 532.73,260.48 534.05,260.17 535.37,259.86 536.68,259.57 538.00,259.30 539.32,259.03 540.63,258.79 541.95,258.55 543.27,258.34 544.58,258.14 545.90,257.96 547.22,257.80 548.53,257.66 549.85,257.54 551.17,257.43 552.48,257.35 553.80,257.29 555.12,257.25 556.43,257.23 557.75,257.22 559.07,257.24 560.38,257.28 561.70,257.33 563.02,257.41 564.33,257.50 565.65,257.60 566.97,257.73 568.28,257.87 569.60,258.02 570.92,258.19 572.23,258.37 573.55,258.56 574.87,258.77 576.18,258.98 577.50,259.21 578.82,259.44 580.13,259.68 581.45,259.92 582.77,260.17 584.08,260.43 585.40,260.69 586.72,260.95 588.03,261.21 589.35,261.47 590.67,261.73 591.98,261.99 593.30,262.25 594.62,262.50 595.93,262.75 597.25,262.99 598.57,263.23 599.88,263.46 601.20,263.69 602.52,263.90 603.83,264.11 605.15,264.31 606.47,264.50 607.78,264.68 609.10,264.85 610.42,265.00 611.73,265.15 613.05,265.29 614.37,265.41 615.68,265.52 617.00,265.62 618.32,265.71 619.63,265.78 620.95,265.85 622.27,265.90 623.58,265.94 624.90,265.97 626.22,265.99 627.53,266.00 628.85,266.00 630.17,265.98 631.48,265.96 632.80,265.93 634.12,265.89 635.43,265.84 636.75,265.78 638.07,265.71 639.38,265.64 640.70,265.56 642.02,265.48 643.33,265.39 644.65,265.29 645.97,265.20 647.28,265.09 648.60,264.99 649.92,264.88 651.23,264.77 652.55,264.66 653.87,264.55 655.18,264.44 656.50,264.33 657.82,264.22 659.13,264.11 660.45,264.01 661.77,263.91 663.08,263.81 664.40,263.71 665.72,263.62 667.03,263.53 668.35,263.45 669.67,263.37 670.98,263.30 672.30,263.24 673.62,263.18 674.93,263.12 676.25,263.08 677.57,263.04 678.88,263.00 680.20,262.98 681.52,262.96 682.83,262.94 684.15,262.94 685.47,262.94 686.78,262.94 688.10,262.96 689.42,262.98 690.73,263.00 692.05,263.04 693.37,263.08 694.68,263.12 696.00,263.17" fill="none" stroke="#e69875" stroke-width="2.5"/>
+  <polyline points="64.00,265.65 65.32,265.59 66.63,265.52 67.95,265.45 69.27,265.38 70.58,265.31 71.90,265.23 73.22,265.16 74.53,265.09 75.85,265.01 77.17,264.94 78.48,264.88 79.80,264.81 81.12,264.75 82.43,264.69 83.75,264.64 85.07,264.59 86.38,264.55 87.70,264.52 89.02,264.49 90.33,264.47 91.65,264.45 92.97,264.45 94.28,264.45 95.60,264.46 96.92,264.48 98.23,264.50 99.55,264.54 100.87,264.58 102.18,264.62 103.50,264.68 104.82,264.74 106.13,264.80 107.45,264.87 108.77,264.95 110.08,265.02 111.40,265.10 112.72,265.18 114.03,265.26 115.35,265.35 116.67,265.43 117.98,265.51 119.30,265.58 120.62,265.65 121.93,265.72 123.25,265.78 124.57,265.84 125.88,265.89 127.20,265.93 128.52,265.96 129.83,265.98 131.15,266.00 132.47,266.00 133.78,265.99 135.10,265.97 136.42,265.94 137.73,265.90 139.05,265.85 140.37,265.79 141.68,265.72 143.00,265.63 144.32,265.54 145.63,265.44 146.95,265.33 148.27,265.21 149.58,265.08 150.90,264.95 152.22,264.82 153.53,264.68 154.85,264.54 156.17,264.39 157.48,264.25 158.80,264.11 160.12,263.97 161.43,263.83 162.75,263.70 164.07,263.58 165.38,263.46 166.70,263.36 168.02,263.26 169.33,263.17 170.65,263.10 171.97,263.04 173.28,262.99 174.60,262.96 175.92,262.94 177.23,262.94 178.55,262.95 179.87,262.98 181.18,263.02 182.50,263.08 183.82,263.15 185.13,263.24 186.45,263.34 187.77,263.45 189.08,263.58 190.40,263.71 191.72,263.86 193.03,264.01 194.35,264.17 195.67,264.33 196.98,264.50 198.30,264.66 199.62,264.83 200.93,264.99 202.25,265.14 203.57,265.29 204.88,265.43 206.20,265.56 207.52,265.68 208.83,265.78 210.15,265.86 211.47,265.93 212.78,265.97 214.10,266.00 215.42,266.00 216.73,265.97 218.05,265.92 219.37,265.85 220.68,265.75 222.00,265.62 223.32,265.47 224.63,265.29 225.95,265.08 227.27,264.85 228.58,264.59 229.90,264.31 231.22,264.01 232.53,263.69 233.85,263.35 235.17,262.99 236.48,262.63 237.80,262.25 239.12,261.86 240.43,261.47 241.75,261.08 243.07,260.69 244.38,260.30 245.70,259.92 247.02,259.56 248.33,259.21 249.65,258.87 250.97,258.56 252.28,258.28 253.60,258.02 254.92,257.80 256.23,257.60 257.55,257.45 258.87,257.33 260.18,257.26 261.50,257.22 262.82,257.23 264.13,257.29 265.45,257.39 266.77,257.54 268.08,257.73 269.40,257.96 270.72,258.24 272.03,258.55 273.35,258.91 274.67,259.30 275.98,259.72 277.30,260.17 278.62,260.64 279.93,261.13 281.25,261.63 282.57,262.13 283.88,262.64 285.20,263.14 286.52,263.63 287.83,264.09 289.15,264.52 290.47,264.91 291.78,265.26 293.10,265.55 294.42,265.78 295.73,265.93 297.05,266.00 298.37,265.97 299.68,265.85 301.00,265.61 302.32,265.26 303.63,264.78 304.95,264.16 306.27,263.40 307.58,262.49 308.90,261.43 310.22,260.20 311.53,258.80 312.85,257.22 314.17,255.47 315.48,253.53 316.80,251.41 318.12,249.11 319.43,246.61 320.75,243.93 322.07,241.06 323.38,238.00 324.70,234.77 326.02,231.35 327.33,227.76 328.65,224.00 329.97,220.07 331.28,215.99 332.60,211.77 333.92,207.41 335.23,202.92 336.55,198.32 337.87,193.62 339.18,188.82 340.50,183.95 341.82,179.02 343.13,174.04 344.45,169.02 345.77,164.00 347.08,158.97 348.40,153.96 349.72,148.98 351.03,144.06 352.35,139.20 353.67,134.43 354.98,129.76 356.30,125.21 357.62,120.80 358.93,116.54 360.25,112.44 361.57,108.54 362.88,104.83 364.20,101.33 365.52,98.06 366.83,95.03 368.15,92.25 369.47,89.74 370.78,87.49 372.10,85.53 373.42,83.85 374.73,82.47 376.05,81.39 377.37,80.62 378.68,80.16 380.00,80.00 381.32,80.16 382.63,80.62 383.95,81.39 385.27,82.47 386.58,83.85 387.90,85.53 389.22,87.49 390.53,89.74 391.85,92.25 393.17,95.03 394.48,98.06 395.80,101.33 397.12,104.83 398.43,108.54 399.75,112.44 401.07,116.54 402.38,120.80 403.70,125.21 405.02,129.76 406.33,134.43 407.65,139.20 408.97,144.06 410.28,148.98 411.60,153.96 412.92,158.97 414.23,164.00 415.55,169.02 416.87,174.04 418.18,179.02 419.50,183.95 420.82,188.82 422.13,193.62 423.45,198.32 424.77,202.92 426.08,207.41 427.40,211.77 428.72,215.99 430.03,220.07 431.35,224.00 432.67,227.76 433.98,231.35 435.30,234.77 436.62,238.00 437.93,241.06 439.25,243.93 440.57,246.61 441.88,249.11 443.20,251.41 444.52,253.53 445.83,255.47 447.15,257.22 448.47,258.80 449.78,260.20 451.10,261.43 452.42,262.49 453.73,263.40 455.05,264.16 456.37,264.78 457.68,265.26 459.00,265.61 460.32,265.85 461.63,265.97 462.95,266.00 464.27,265.93 465.58,265.78 466.90,265.55 468.22,265.26 469.53,264.91 470.85,264.52 472.17,264.09 473.48,263.63 474.80,263.14 476.12,262.64 477.43,262.13 478.75,261.63 480.07,261.13 481.38,260.64 482.70,260.17 484.02,259.72 485.33,259.30 486.65,258.91 487.97,258.55 489.28,258.24 490.60,257.96 491.92,257.73 493.23,257.54 494.55,257.39 495.87,257.29 497.18,257.23 498.50,257.22 499.82,257.26 501.13,257.33 502.45,257.45 503.77,257.60 505.08,257.80 506.40,258.02 507.72,258.28 509.03,258.56 510.35,258.87 511.67,259.21 512.98,259.56 514.30,259.92 515.62,260.30 516.93,260.69 518.25,261.08 519.57,261.47 520.88,261.86 522.20,262.25 523.52,262.63 524.83,262.99 526.15,263.35 527.47,263.69 528.78,264.01 530.10,264.31 531.42,264.59 532.73,264.85 534.05,265.08 535.37,265.29 536.68,265.47 538.00,265.62 539.32,265.75 540.63,265.85 541.95,265.92 543.27,265.97 544.58,266.00 545.90,266.00 547.22,265.97 548.53,265.93 549.85,265.86 551.17,265.78 552.48,265.68 553.80,265.56 555.12,265.43 556.43,265.29 557.75,265.14 559.07,264.99 560.38,264.83 561.70,264.66 563.02,264.50 564.33,264.33 565.65,264.17 566.97,264.01 568.28,263.86 569.60,263.71 570.92,263.58 572.23,263.45 573.55,263.34 574.87,263.24 576.18,263.15 577.50,263.08 578.82,263.02 580.13,262.98 581.45,262.95 582.77,262.94 584.08,262.94 585.40,262.96 586.72,262.99 588.03,263.04 589.35,263.10 590.67,263.17 591.98,263.26 593.30,263.36 594.62,263.46 595.93,263.58 597.25,263.70 598.57,263.83 599.88,263.97 601.20,264.11 602.52,264.25 603.83,264.39 605.15,264.54 606.47,264.68 607.78,264.82 609.10,264.95 610.42,265.08 611.73,265.21 613.05,265.33 614.37,265.44 615.68,265.54 617.00,265.63 618.32,265.72 619.63,265.79 620.95,265.85 622.27,265.90 623.58,265.94 624.90,265.97 626.22,265.99 627.53,266.00 628.85,266.00 630.17,265.98 631.48,265.96 632.80,265.93 634.12,265.89 635.43,265.84 636.75,265.78 638.07,265.72 639.38,265.65 640.70,265.58 642.02,265.51 643.33,265.43 644.65,265.35 645.97,265.26 647.28,265.18 648.60,265.10 649.92,265.02 651.23,264.95 652.55,264.87 653.87,264.80 655.18,264.74 656.50,264.68 657.82,264.62 659.13,264.58 660.45,264.54 661.77,264.50 663.08,264.48 664.40,264.46 665.72,264.45 667.03,264.45 668.35,264.45 669.67,264.47 670.98,264.49 672.30,264.52 673.62,264.55 674.93,264.59 676.25,264.64 677.57,264.69 678.88,264.75 680.20,264.81 681.52,264.88 682.83,264.94 684.15,265.01 685.47,265.09 686.78,265.16 688.10,265.23 689.42,265.31 690.73,265.38 692.05,265.45 693.37,265.52 694.68,265.59 696.00,265.65" fill="none" stroke="#7fbbb3" stroke-width="2.5"/>
+  <text x="54.0" y="288.0" font-size="14" fill="#7fbbb3" text-anchor="end" font-weight="700">λ₁</text>
+  <text x="54.0" y="308.0" font-size="14" fill="#e69875" text-anchor="end" font-weight="700">λ₂</text>
+  <rect x="64.0" y="276.0" width="632.0" height="13.0" rx="2" fill="#151a1d" stroke="#495156" stroke-width="1"/>
+  <rect x="64.6" y="276.6" width="630.8" height="11.8" rx="1" fill="url(#c6tw-s1)"/>
+  <rect x="64.0" y="295.0" width="632.0" height="13.0" rx="2" fill="#151a1d" stroke="#495156" stroke-width="1"/>
+  <rect x="64.6" y="295.6" width="630.8" height="11.8" rx="1" fill="url(#c6tw-s2)"/>
+  <circle cx="132.2" cy="266.0" r="3.6" fill="#7fbbb3" stroke="#1e2326" stroke-width="1"/>
+  <circle cx="214.8" cy="266.0" r="3.6" fill="#7fbbb3" stroke="#1e2326" stroke-width="1"/>
+  <circle cx="297.4" cy="266.0" r="3.6" fill="#7fbbb3" stroke="#1e2326" stroke-width="1"/>
+  <circle cx="462.6" cy="266.0" r="3.6" fill="#7fbbb3" stroke="#1e2326" stroke-width="1"/>
+  <circle cx="545.2" cy="266.0" r="3.6" fill="#7fbbb3" stroke="#1e2326" stroke-width="1"/>
+  <circle cx="627.8" cy="266.0" r="3.6" fill="#7fbbb3" stroke="#1e2326" stroke-width="1"/>
+  <circle cx="132.2" cy="266.0" r="3.6" fill="#e69875" stroke="#1e2326" stroke-width="1"/>
+  <circle cx="256.1" cy="266.0" r="3.6" fill="#e69875" stroke="#1e2326" stroke-width="1"/>
+  <circle cx="503.9" cy="266.0" r="3.6" fill="#e69875" stroke="#1e2326" stroke-width="1"/>
+  <circle cx="627.8" cy="266.0" r="3.6" fill="#e69875" stroke="#1e2326" stroke-width="1"/>
+  <circle cx="627.8" cy="266.0" r="5.5" fill="#dbbc7f" stroke="#1e2326" stroke-width="1.4"/>
+  <circle cx="132.2" cy="266.0" r="4.5" fill="#dbbc7f" stroke="#1e2326" stroke-width="1.2"/>
+  <line x1="256.10" y1="309.00" x2="246.00" y2="315.00" stroke="#e69875" stroke-width="1.2"/>
+  <line x1="297.40" y1="309.00" x2="308.00" y2="315.00" stroke="#7fbbb3" stroke-width="1.2"/>
+  <line x1="462.60" y1="309.00" x2="452.00" y2="315.00" stroke="#7fbbb3" stroke-width="1.2"/>
+  <line x1="503.90" y1="309.00" x2="514.00" y2="315.00" stroke="#e69875" stroke-width="1.2"/>
+  <text x="132.2" y="330.0" font-size="14" fill="#dbbc7f" text-anchor="middle" font-weight="700">−k₁λ₁/a = −k₂λ₂/a</text>
+  <text x="246.0" y="330.0" font-size="14" fill="#e69875" text-anchor="middle" font-weight="600">−λ₂/a</text>
+  <text x="308.0" y="330.0" font-size="14" fill="#7fbbb3" text-anchor="middle" font-weight="600">−λ₁/a</text>
+  <text x="380.0" y="330.0" font-size="14" fill="#e5dcc5" text-anchor="middle" font-weight="600">0</text>
+  <text x="452.0" y="330.0" font-size="14" fill="#7fbbb3" text-anchor="middle" font-weight="600">+λ₁/a</text>
+  <text x="514.0" y="330.0" font-size="14" fill="#e69875" text-anchor="middle" font-weight="600">+λ₂/a</text>
+  <text x="627.8" y="330.0" font-size="14" fill="#dbbc7f" text-anchor="middle" font-weight="700">+k₁λ₁/a = +k₂λ₂/a</text>
+  <rect x="42.0" y="70.0" width="234.0" height="62.0" rx="8" fill="#495156" fill-opacity="0.35" stroke="#495156" stroke-width="1.3" stroke-opacity="0.85"/>
+  <line x1="54.00" y1="92.00" x2="82.00" y2="92.00" stroke="#7fbbb3" stroke-width="2.8"/>
+  <text x="90.0" y="97.0" font-size="14" fill="#7fbbb3" text-anchor="start" font-weight="700">λ₁  (nhỏ hơn, vân hẹp hơn)</text>
+  <line x1="54.00" y1="116.00" x2="82.00" y2="116.00" stroke="#e69875" stroke-width="2.8"/>
+  <text x="90.0" y="121.0" font-size="14" fill="#e69875" text-anchor="start" font-weight="700">λ₂  (lớn hơn, vân rộng hơn)</text>
+  <rect x="496.0" y="70.0" width="224.0" height="62.0" rx="8" fill="#dbbc7f" fill-opacity="0.14" stroke="#dbbc7f" stroke-width="1.3" stroke-opacity="0.85"/>
+  <text x="608.0" y="94.0" font-size="14" fill="#dbbc7f" text-anchor="middle" font-weight="700">Vân trùng đầu tiên</text>
+  <text x="608.0" y="118.0" font-size="14" fill="#e5dcc5" text-anchor="middle" font-weight="700">k₁λ₁ = k₂λ₂   (λ₁ &lt; λ₂)</text>
+  <rect x="42.0" y="146.0" width="212.0" height="48.0" rx="8" fill="#83c092" fill-opacity="0.12" stroke="#83c092" stroke-width="1.3" stroke-opacity="0.85"/>
+  <text x="148.0" y="166.0" font-size="14" fill="#e69875" text-anchor="middle" font-weight="600">Cực tiểu λ₂ (bậc −1)</text>
+  <text x="148.0" y="185.0" font-size="14" fill="#83c092" text-anchor="middle" font-weight="700">≈ Cực đại phụ của λ₁</text>
+  <line x1="222.00" y1="194.00" x2="254.08" y2="252.00" stroke="#83c092" stroke-width="1.4" marker-end="url(#c6tw-ae-aqua)"/>
+  <rect x="24.0" y="354.0" width="712.0" height="44.0" rx="10" fill="#272e33" stroke="#495156" stroke-width="1.2"/>
+  <text x="206.0" y="381.0" font-size="15" fill="#dbbc7f" text-anchor="middle" font-weight="700">Trùng cực tiểu: k₁λ₁ = k₂λ₂</text>
+  <line x1="364.00" y1="364.00" x2="364.00" y2="388.00" stroke="#495156" stroke-width="1.2"/>
+  <text x="548.0" y="381.0" font-size="14" fill="#83c092" text-anchor="middle" font-weight="700">Cực tiểu λ₂ trùng cực đại λ₁: k₂λ₂ ≈ (k₁+½)λ₁</text>
+</svg>

@@ -61,6 +61,13 @@ d\vec{F} &= I_2\,d\vec{s}_2 \times d\vec{B} \\
             condition: String.raw`**Vectơ cảm ứng từ** $\vec{B}$ là đại lượng vật lý đặc trưng cho từ trường về phương diện lực tác dụng, đơn vị chuẩn SI là **Tesla ($\text{T}$)**. Tại điểm $P$, $d\vec{B}$ có: **gốc** tại $P$; **phương** vuông góc với mặt phẳng chứa $I d\vec{s}$ và $\vec{r}$; **chiều** xác định theo **Quy tắc bàn tay phải**; độ lớn tỉ lệ với $\sin\theta$ ($\theta = \angle(I d\vec{s}, \vec{r})$).`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c3-biot-savart-straight.svg',
+            alt: 'Sơ đồ minh họa Định luật Biot-Savart cho phần tử dòng điện và cảm ứng từ của đoạn dây thẳng hữu hạn và vô hạn cùng quy tắc bàn tay phải',
+            title: String.raw`Hình 3.1 — Định luật Biot–Savart & Cảm ứng từ của đoạn dây dẫn thẳng`,
+            caption: String.raw`Phần tử dòng điện $I\,d\vec{s}$ tạo vectơ cảm ứng từ $d\vec{B}$ vuông góc với mặt phẳng $(d\vec{s}, \vec{r})$ theo quy tắc bàn tay phải ($\odot$ hướng ra, $\otimes$ hướng vào); tích phân dọc đoạn dây thẳng cho độ lớn phụ thuộc khoảng cách vuông góc và hai góc nhìn đầu mút.`,
+          },
+          {
             type: 'callout',
             variant: 'warning',
             title: 'Lưu ý hai lỗi đánh máy nhỏ trên Slide 7 & Slide 12',
@@ -158,6 +165,20 @@ d\vec{F} &= I_2\,d\vec{s}_2 \times d\vec{B} \\
               ],
             ],
           },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c3-circular-loop-axis.svg',
+            alt: 'Vòng dây tròn bán kính R mang dòng điện I cùng điểm M trên trục cách tâm x và đồ thị tỉ số Bx trên B0 theo x trên R',
+            title: String.raw`Hình 3.2 — Cảm ứng từ trên trục vòng dây tròn và đồ thị $B_x/B_0$ theo $x/R$`,
+            caption: String.raw`Do đối xứng quay quanh trục, các thành phần vuông góc trục tự triệt tiêu và cảm ứng từ tổng hợp dọc trục giảm theo quy luật $B_x/B_0 = \left(1 + x^2/R^2\right)^{-3/2}$, đạt cực đại $B_0 = \frac{\mu_0 I}{2R}$ tại tâm $x = 0$.`,
+          },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c3-bent-wire-arc.svg',
+            alt: 'Dây dẫn uốn tổ hợp gồm tia thẳng nửa vô hạn và cung nửa vòng tròn bán kính R tâm O minh họa nguyên lý chồng chất từ trường',
+            title: String.raw`Hình 3.3 — Nguyên lý chồng chất cho dây uốn gồm tia thẳng & cung tròn tại tâm $O$`,
+            caption: String.raw`Tách mạch uốn thành từng đoạn thẳng và cung tròn riêng lẻ: tia thẳng có giá đi qua tâm $O$ cho $B = 0$, còn các tia tiếp tuyến hoặc cung tròn được xác định chiều $\odot / \otimes$ bằng quy tắc bàn tay phải rồi cộng/trừ đại số.`,
+          },
         ],
         intuitionAndThinking: {
           conceptIntuition: [
@@ -231,6 +252,12 @@ B = B_x &= \frac{\mu_0 I}{4\pi R^2}\sin^3\beta \int_0^{2\pi R} ds = \frac{\mu_0 
             title: 'Ví dụ 5.1 (Slides 15–17) — Cảm ứng từ của hai tia dòng điện nửa vô hạn song song tại M và N',
             difficulty: 'medium',
             problem: String.raw`Hai dòng điện nửa vô hạn $xA$ và $x'B$ có cường độ $I_1 = 5\ \text{A}$ và $I_2 = 10\ \text{A}$, đặt song song và cùng chiều hướng lên ($x \to A$, $x' \to B$), hai dây cách nhau khoảng $AB = 20\ \text{cm}$. Tính cảm ứng từ $B$ tại hai điểm $M$ (phía trên $AB$) và $N$ (phía dưới $AB$) nằm trên đường trung trực của $AB$ và cùng nhìn đoạn $AB$ dưới góc $90^\circ$ ($\angle AMB = \angle ANB = 90^\circ$).`,
+            problemFigure: {
+              src: '/figures/phy00002/c3-two-semi-infinite-parallel.svg',
+              alt: 'Sơ đồ hình học hai tia dòng điện nửa vô hạn song song cách nhau đoạn AB cùng vị trí hai điểm M và N trên đường trung trực',
+              title: String.raw`Sơ đồ hình học hai tia dòng điện nửa vô hạn song song (Ví dụ 5.1)`,
+              caption: String.raw`Mô hình vị trí tương đối giữa hai tia dòng điện nửa vô hạn song song và hai điểm xét $M$ (hình chiếu nằm ngoài tia) và $N$ (hình chiếu nằm trên tia).`,
+            },
             thinkingSteps: [
               String.raw`Nhận dạng hình học: $\triangle AMB$ và $\triangle ANB$ vuông cân tại $M$ và $N$. Hạ các đường vuông góc $MH \perp xA$, $MH' \perp x'B$ (phần kéo dài phía trên) và $NP \perp xA$, $NQ \perp x'B$ (nằm trên hai tia dây). Ta có khoảng cách đều bằng nửa $AB$: $MH = MH' = NP = NQ = \frac{AB}{2} = 10\ \text{cm} = 0.1\ \text{m}$, và góc $\alpha = \angle AMH = \angle BMH' = \angle ANP = \angle BNQ = 45^\circ$.`,
               String.raw`Xác định chiều $\vec{B}_1, \vec{B}_2$ tại cả $M$ và $N$ bằng quy tắc bàn tay phải: cả $M$ và $N$ đều nằm ở dải không gian giữa hai dây $\implies \vec{B}_1$ hướng vào ($\otimes$) và $\vec{B}_2$ hướng ra ($\odot$), nên cả hai điểm đều có $B = |B_1 - B_2|$.`,
@@ -273,6 +300,12 @@ B_N &= |B_1 - B_2| \approx 8.536 \times 10^{-6}\ \text{T} \approx 8.5 \times 10^
             title: 'Ví dụ 5.2a (Slide 21) — Dây uốn gồm tia nằm ngang, nửa vòng tròn và tia thẳng đứng',
             difficulty: 'basic',
             problem: String.raw`Một dây dẫn dài có dòng điện $I = 10\ \text{A}$ chạy qua được uốn thành $3$ phần liên tiếp: tia thẳng nằm ngang $xA$ (hướng sang phải, kéo dài đi qua tâm $O$), nửa vòng tròn $AB$ tâm $O$ bán kính $R = 10\ \text{cm}$ (dòng chạy theo chiều kim đồng hồ từ $A$ đến $B$), và tia thẳng đứng $Bx'$ vuông góc với đường kính $AB$ hướng lên trên. Tính cảm ứng từ $B$ tại tâm $O$.`,
+            problemFigure: {
+              src: '/figures/phy00002/c3-bent-wire-arc.svg',
+              alt: 'Sơ đồ dây dẫn uốn gồm tia thẳng đi qua tâm, nửa vòng tròn tâm O bán kính R và tia thẳng tiếp tuyến',
+              title: String.raw`Minh họa cấu hình dây uốn gồm tia thẳng và nửa vòng tròn (Ví dụ 5.2a)`,
+              caption: String.raw`Cấu hình nguyên lý chồng chất cho dây uốn gồm tia thẳng xuyên tâm, nửa vòng tròn tâm $O$ bán kính $R$ và tia thẳng vuông góc đường kính tại đầu mút.`,
+            },
             thinkingSteps: [
               String.raw`Đổi đơn vị: $R = 10\ \text{cm} = 0.1\ \text{m}$. Áp dụng nguyên lý chồng chất: $\vec{B}_O = \vec{B}_{xA} + \vec{B}_{AB} + \vec{B}_{Bx'}$.`,
               String.raw`Xét từng đoạn: (1) Tia $xA$ có đường kéo dài đi qua tâm $O \implies \vec{B}_{xA} = \vec{0}$; (2) Nửa vòng tròn $AB$ chạy cùng chiều kim đồng hồ $\implies \vec{B}_{AB}$ hướng vào ($\otimes$); (3) Tia $Bx'$ hướng lên trên và $O$ nằm bên trái tia, cách đầu mút $B$ đúng đoạn vuông góc $OB = R \implies \vec{B}_{Bx'}$ hướng ra ($\odot$).`,
@@ -301,6 +334,12 @@ B_O &= |B_{AB} - B_{Bx'}| = (\pi - 1)\times 10^{-5} \approx 2.142 \times 10^{-5}
             title: 'Ví dụ 5.2b (Slide 22) — Dây uốn gồm tia xuyên tâm, cung 3/4 vòng tròn và tia nằm ngang',
             difficulty: 'medium',
             problem: String.raw`Một dây dẫn có dòng điện $I = 10\ \text{A}$ chạy qua được uốn gồm $3$ phần liên tiếp: tia thẳng $x'A$ nằm trên phương bán kính $OA$ (kéo dài đi qua tâm $O$), cung tròn $AB$ bằng $\frac{3}{4}$ đường tròn tâm $O$ bán kính $R = 10\ \text{cm}$ (góc trống $\angle AOB = 90^\circ$ đối xứng hai bên trục thẳng đứng qua $O$, dòng chạy chiều kim đồng hồ), và tia nằm ngang $Bx$ hướng sang phải. Tính cảm ứng từ $B$ tại tâm $O$.`,
+            problemFigure: {
+              src: '/figures/phy00002/c3-bent-wire-arc.svg',
+              alt: 'Minh họa phân tách dây dẫn uốn thành các đoạn tia thẳng và cung tròn tâm O bán kính R',
+              title: String.raw`Sơ đồ phân tách thành phần cho dây uốn cung tròn & tia thẳng (Ví dụ 5.2b)`,
+              caption: String.raw`Nguyên tắc tách mạch uốn thành từng đoạn tia thẳng và cung tròn bán kính $R$ để áp dụng nguyên lý chồng chất vectơ cảm ứng từ tại tâm $O$.`,
+            },
             thinkingSteps: [
               String.raw`Xét chiều các thành phần tại $O$: tia $x'A$ hướng thẳng vào tâm $O \implies \vec{B}_{x'A} = \vec{0}$; cung $3/4$ vòng tròn $AB$ chạy chiều kim đồng hồ $\implies \vec{B}_{AB}$ hướng vào ($\otimes$); tia nằm ngang $Bx$ chạy sang phải và $O$ nằm **phía trên** đường thẳng $Bx \implies \vec{B}_{Bx}$ hướng ra ($\odot$). Suy ra $B_O = |B_{AB} - B_{Bx}|$.`,
               String.raw`Hạ $OH \perp Bx$ ($H$ nằm trên phần kéo dài về bên trái của tia $Bx$). Vì góc trống $\angle AOB = 90^\circ$ đối xứng qua trục thẳng đứng $OH$ nên $\angle BOH = 45^\circ$. Do đó khoảng cách vuông góc là $OH = R\cos 45^\circ = R\frac{\sqrt{2}}{2}$, và vì $H$ nằm **ngoài** tia $Bx$ nên dùng công thức $B_{Bx} = \frac{\mu_0 I}{4\pi\,OH}(1 - \sin 45^\circ)$.`,
@@ -331,6 +370,12 @@ B_O &= |B_{AB} - B_{Bx}| \approx (4.712 - 0.414)\times 10^{-5} \approx 4.298 \ti
             problem: String.raw`**Bài 1:** Một dây dẫn mảnh được uốn thành hình vuông cạnh $a = 10\ \text{cm}$ đặt trong chân không, có dòng điện $I = 10\ \text{A}$ chạy qua. Tính độ lớn cảm ứng từ $B$ tại tâm hình vuông.
 
 **Bài 2 (Hình 6.7):** Một dây dẫn rất dài đặt trong không khí, có dòng điện $I = 10\ \text{A}$ chạy qua, được uốn làm $3$ phần liên tiếp: tia thẳng đứng hướng xuống đi qua tâm $O$, cung $1/4$ vòng tròn tâm $O$ bán kính $R = 5\ \text{cm}$ (chiều kim đồng hồ), và tia nằm ngang hướng sang phải có đường kéo dài đi qua tâm $O$. Tính cảm ứng từ tại tâm $O$.`,
+            problemFigure: {
+              src: '/figures/phy00002/c3-square-loop-center.svg',
+              alt: 'Sơ đồ khung dây hình vuông cạnh a với 4 cạnh đối xứng cách tâm O đoạn a/2 và các góc nhìn 45 độ',
+              title: String.raw`Hình học khung dây hình vuông cạnh $a$ xét tại tâm $O$`,
+              caption: String.raw`Minh họa $4$ cạnh đối xứng của khung vuông cạnh $a$ cách tâm $O$ một khoảng $d = a/2$ và nhìn mỗi cạnh dưới các góc đối xứng $45^\circ$.`,
+            },
             thinkingSteps: [
               String.raw`**Bài 1:** Hình vuông gồm $4$ đoạn dây thẳng dài $a$, tâm $O$ cách mỗi cạnh đoạn vuông góc $d = a/2 = 0.05\ \text{m}$ và nhìn mỗi cạnh với hai góc nửa $\alpha_1 = \alpha_2 = 45^\circ$. Theo quy tắc bàn tay phải, cả $4$ cạnh tạo tại $O$ các vectơ cảm ứng từ cùng chiều và bằng nhau $\implies B = 4 B_1$.`,
               String.raw`**Bài 2:** Đọc Hình 6.7 thấy cả tia thẳng đứng lẫn tia nằm ngang đều có đường thẳng kéo dài đi đúng qua tâm $O$ $\implies$ cảm ứng từ do hai tia thẳng gây ra tại $O$ đều bằng $0$! Toàn bộ cảm ứng từ tại $O$ chỉ do cung $1/4$ vòng tròn tạo ra.`,
@@ -450,10 +495,24 @@ d\phi_m &= \vec{B}\cdot d\vec{S} = B\,dS\cos\alpha \qquad \left(d\vec{S} = \vec{
             condition: String.raw`Hai công thức ở dòng cuối áp dụng khi từ trường **đều** gửi qua mặt phẳng diện tích $S$ ($1$ vòng hoặc khung dây gồm $N$ vòng). Đơn vị chuẩn SI của từ thông là $\text{T}\cdot\text{m}^2$ hay **Weber ($\text{Wb}$)**, với $\alpha = \angle(\vec{B}, \vec{n})$ là góc hợp bởi vectơ cảm ứng từ $\vec{B}$ và **pháp vectơ đơn vị $\vec{n}$** của mặt $(S)$. Từ thông là đại lượng **đại số**: $\alpha < 90^\circ \implies \phi_m > 0$; $\alpha > 90^\circ \implies \phi_m < 0$; $\alpha = 90^\circ \implies \phi_m = 0$.`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c3-flux-uniform-nonuniform.svg',
+            alt: 'Hai bảng minh họa từ thông trong từ trường đều qua khung nghiêng với pháp tuyến n và từ thông không đều của dòng thẳng dài qua khung chữ nhật đồng phẳng',
+            title: String.raw`Hình 3.4 — Từ thông trong từ trường đều và từ trường không đều của dòng thẳng dài`,
+            caption: String.raw`(a) Khung phẳng trong từ trường đều: góc trong công thức $\cos$ luôn lấy giữa $\vec{B}$ và pháp tuyến $\vec{n}$. (b) Khung chữ nhật cạnh dây thẳng dài: chia dải vi phân song song dây để tích phân theo khoảng cách $r$.`,
+          },
+          {
             type: 'formula',
             title: 'Định lý Gauss cho từ trường — Dạng tích phân & Dạng vi phân (Slide 27)',
             formula: String.raw`\phi_m = \oint_{(S)} \vec{B}\cdot d\vec{S} = 0, \qquad \nabla \cdot \vec{B} = 0`,
             condition: String.raw`Từ thông toàn phần gửi qua **mọi mặt kín $(S)$ bất kỳ** trong từ trường luôn bằng $0$ (kể cả khi mặt kín bao quanh một cực Bắc hoặc Nam của thanh nam châm). *Ghi chú ký hiệu:* trên Slide 27 gốc viết gọn dạng vi phân là $\nabla\vec{B} = 0$ (ký hiệu chuẩn giải tích vectơ là toán tử divergence $\nabla\cdot\vec{B} = 0$).`,
+          },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c3-flux-prism-box.svg',
+            alt: 'Hình hộp chữ nhật đặt trong từ trường đều B với các vectơ pháp tuyến hướng ra ngoài ở từng mặt minh họa định lý Gauss cho từ trường',
+            title: String.raw`Hình 3.5 — Minh họa Định lý Gauss cho từ trường qua mặt kín hình hộp`,
+            caption: String.raw`Với mọi mặt kín (như hình hộp chữ nhật trong từ trường $\vec{B}$), số đường cảm ứng từ đi vào mặt kín luôn bằng số đường đi ra nên tổng từ thông $\sum \phi_i = \oint_{(S)} \vec{B}\cdot d\vec{S} = 0$.`,
           },
           {
             type: 'table',
@@ -542,6 +601,12 @@ d\phi_m &= B(x)\,dS = \frac{\mu_0 I}{2\pi x}\,b\,dx \\
             problem: String.raw`Một khung dây hình chữ nhật có chiều rộng $a = 10\ \text{cm}$, chiều dài $b = 20\ \text{cm}$, gồm $N = 200$ vòng dây, được đặt trong từ trường đều có cảm ứng từ $B = 0.2\ \text{T}$. Tính từ thông gửi qua khung dây trong các trường hợp:
 a) Cảm ứng từ $\vec{B}$ vuông góc với mặt phẳng khung dây.
 b) Cảm ứng từ $\vec{B}$ hợp với pháp vectơ mặt phẳng khung một góc $120^\circ$.`,
+            problemFigure: {
+              src: '/figures/phy00002/c3-flux-uniform-nonuniform.svg',
+              alt: 'Sơ đồ khung dây phẳng đặt trong từ trường đều B với vectơ pháp tuyến n tạo góc nghiêng so với B',
+              title: String.raw`Mô hình hình học từ thông qua khung phẳng trong từ trường đều (Ví dụ 5.3)`,
+              caption: String.raw`Xem bảng (a): góc trong biểu thức từ thông $\phi_m = N B S \cos\alpha$ là góc hợp bởi vectơ cảm ứng từ $\vec{B}$ và pháp vectơ đơn vị $\vec{n}$ của mặt phẳng khung.`,
+            },
             thinkingSteps: [
               String.raw`Đổi đơn vị kích thước về mét: $a = 0.1\ \text{m}$, $b = 0.2\ \text{m} \implies S = ab = 0.02\ \text{m}^2$.`,
               String.raw`Xác định đúng góc $\alpha = \angle(\vec{B}, \vec{n})$ cho từng câu: câu (a) $\vec{B} \perp$ mặt phẳng khung $\implies \vec{B} \parallel \vec{n} \implies \alpha = 0^\circ$ (chọn chiều dương $\vec{n}$ cùng chiều $\vec{B}$); câu (b) đề cho trực tiếp $\alpha = 120^\circ \implies \cos 120^\circ = -0.5 < 0$.`,
@@ -571,6 +636,12 @@ b) Cảm ứng từ $\vec{B}$ hợp với pháp vectơ mặt phẳng khung một
             problem: String.raw`**Ví dụ 5.4 (Slide 26):** Một khung dây hình chữ nhật có chiều rộng $a = 10\ \text{cm}$, chiều dài $b = 20\ \text{cm}$ đặt đồng phẳng với một dòng điện thẳng dài vô hạn cường độ $I = 10\ \text{A}$ (cạnh dài $b$ song song với dây dẫn). Cạnh gần của khung cách dòng điện đoạn $d = 10\ \text{cm}$. Tính từ thông gửi qua khung.
 
 **Mở rộng (Bài tập ôn 3 — Slide 48, Hình 7.7):** Viết biểu thức từ thông gửi qua khung theo khoảng cách $x$ bất kỳ từ dây dẫn đến cạnh gần của khung.`,
+            problemFigure: {
+              src: '/figures/phy00002/c3-flux-uniform-nonuniform.svg',
+              alt: 'Sơ đồ khung dây chữ nhật đặt đồng phẳng cạnh dây dẫn thẳng dài vô hạn mang dòng I cùng dải diện tích vi phân song song dây',
+              title: String.raw`Cấu hình khung chữ nhật đặt đồng phẳng gần dòng thẳng dài (Ví dụ 5.4)`,
+              caption: String.raw`Xem bảng (b): chia diện tích khung thành các dải hẹp song song với dây thẳng dài để xét từ trường biến thiên theo khoảng cách $r$ từ cạnh gần đến cạnh xa.`,
+            },
             thinkingSteps: [
               String.raw`Từ trường do dòng thẳng dài tạo ra là $B(x) = \frac{\mu_0 I}{2\pi x}$ vuông góc với mặt phẳng khung ($\otimes$ ở bên phải dây hay $\odot$ ở bên trái dây, tùy phía đặt khung; chọn pháp tuyến $\vec{n}$ cùng chiều $\vec{B}$ để $\phi_m > 0$).`,
               String.raw`Vì $B(x)$ giảm theo khoảng cách $x$ đến dây dẫn, chia khung thành các dải hình chữ nhật song song dây rộng $dx$, dài $b$, diện tích $dS = b\,dx$, rồi tích phân từ cận gần $d$ đến cận xa $d + a$.`,
@@ -681,6 +752,13 @@ L &= \oint_{(c)} \vec{B}\cdot d\vec{s} = \mu_0 \sum_{i=1}^{n} I_i
             ],
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c3-ampere-circulation.svg',
+            alt: 'Đường cong kín định hướng ngược chiều kim đồng hồ bao quanh các dòng điện đi ra và đi vào mặt phẳng cùng dòng nằm bên ngoài minh họa Định lý Ampère',
+            title: String.raw`Hình 3.6 — Minh họa Định lý Ampère về lưu số và quy tắc dấu dòng điện`,
+            caption: String.raw`Chỉ các dòng điện xuyên qua diện tích giới hạn bởi đường cong kín $(c)$ mới đóng góp vào lưu số $L = \mu_0 \sum I_i$; dấu $(+)$ hay $(-)$ xác định theo quy tắc bàn tay phải gắn với chiều duyệt trên $(c)$.`,
+          },
+          {
             type: 'formula',
             title: 'Cảm ứng từ trong ống hình xuyến (Toroid) & ống Solenoid dài vô hạn (Slides 32–33)',
             formula: String.raw`\begin{aligned}
@@ -688,6 +766,13 @@ B_{\text{tor}} &= \frac{\mu_0 N I}{2\pi r} = n \mu_0 I, \qquad n = \frac{N}{2\pi
 B_{\text{sol}} &= \mu_0 \frac{N}{\ell} I = \mu_0 n I, \qquad n = \frac{N}{\ell}
 \end{aligned}`,
             condition: String.raw`Dòng trên: **ống hình xuyến (Toroid)** tại bán kính $r$ nằm trong lòng ống; dòng dưới: **ống Solenoid dài vô hạn** chiều dài $\ell$. Trong đó $N$ là tổng số vòng dây, $n$ là **mật độ vòng dây trên một đơn vị chiều dài** ($\text{m}^{-1}$). Trong lòng ống solenoid dài vô hạn, từ trường là **đều** dọc theo trục ống (và gần như bằng $0$ ở bên ngoài); trong lòng ống hình xuyến, $B$ tỉ lệ nghịch với bán kính $r$ và bằng $0$ ở bên ngoài ống.`,
+          },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c3-solenoid-toroid.svg',
+            alt: 'Mặt cắt ống Solenoid dài với vòng Ampère chữ nhật và mặt cắt ống hình xuyến Toroid với vòng Ampère đồng tâm bán kính r',
+            title: String.raw`Hình 3.7 — Vòng Ampère và phân bố từ trường trong ống Solenoid & ống hình xuyến Toroid`,
+            caption: String.raw`(a) Vòng Ampère chữ nhật chứng minh từ trường đều $B = \mu_0 n I$ trong lòng solenoid dài. (b) Vòng Ampère tròn bán kính $r$ trong lòng toroid cho $B = \frac{\mu_0 N I}{2\pi r}$.`,
           },
           {
             type: 'table',
@@ -771,6 +856,12 @@ L &= N \mu_0 I \implies B\ell = N \mu_0 I \implies B = \mu_0 \frac{N}{\ell} I = 
             problem: String.raw`Tính lưu số $L$ của vectơ cảm ứng từ $\vec{B}$ trên đường cong kín $(c)$ có chiều đi **ngược chiều kim đồng hồ** như hình vẽ Slide 31. Biết cường độ các dòng điện là $I_1 = 2\ \text{A}$, $I_2 = 1\ \text{A}$, $I_3 = I_4 = 3\ \text{A}$, $I_5 = I_6 = 1.5\ \text{A}$, với vị trí và chiều như sau:
 - Bên trong $(c)$: $I_1$ ($\otimes$), $I_2$ ($\odot$), $I_3$ ($\odot$), $I_6$ ($\otimes$).
 - Bên ngoài $(c)$: $I_4$ ($\otimes$), $I_5$ ($\odot$).`,
+            problemFigure: {
+              src: '/figures/phy00002/c3-ampere-circulation.svg',
+              alt: 'Sơ đồ minh họa đường cong kín định hướng ngược chiều kim đồng hồ bao quanh các dòng điện xuyên qua và bỏ qua các dòng bên ngoài',
+              title: String.raw`Sơ đồ nguyên tắc xét dấu lưu số theo Định lý Ampère (Ví dụ 5.5)`,
+              caption: String.raw`Hình minh họa tổng quát cách phân loại dòng điện nằm trong vs nằm ngoài đường cong kín $(c)$ định hướng ngược chiều kim đồng hồ để áp dụng $L = \mu_0 \sum I_i$.`,
+            },
             thinkingSteps: [
               String.raw`Áp dụng quy tắc bàn tay phải cho chiều đi **ngược chiều kim đồng hồ** của đường cong $(c)$: ngón cái hướng ra ngoài trang giấy ($\odot$) $\implies$ dòng $\odot$ lấy dấu **$(+)$**, dòng $\otimes$ lấy dấu **$(-)$**.`,
               String.raw`Loại bỏ hoàn toàn $I_4$ và $I_5$ vì chúng nằm **bên ngoài** đường cong kín $(c)$ (đóng góp bằng $0$).`,
@@ -798,6 +889,12 @@ L &= \mu_0 \sum_i I_i = \mu_0(-I_1 + I_2 + I_3 + 0 + 0 - I_6) \\
             title: 'Ví dụ 5.6 (Slides 34–35) — Thiết kế ống Solenoid điều trị từ trường trong Y sinh',
             difficulty: 'basic',
             problem: String.raw`Một bệnh nhân cao $\ell = 1.6\ \text{m}$ được bác sĩ chỉ định điều trị bằng từ trường với cảm ứng từ $B = 5 \times 10^{-3}\ \text{T}$. Bệnh nhân được đặt vào trong ống solenoid sao cho chiều dài của ống đúng bằng chiều cao bệnh nhân ($\ell = 1.6\ \text{m}$). Ống solenoid có đường kính $d = 1.0\ \text{m}$. Để tạo cảm ứng từ $B$ như chỉ định, kỹ thuật viên cho dòng điện $I = 10\ \text{A}$ chạy qua ống dây. Tính tổng chiều dài $L$ của cuộn dây cần dùng để quấn thành ống solenoid này (biết dây quấn sát nhau và cách nhau bởi lớp cách điện mỏng).`,
+            problemFigure: {
+              src: '/figures/phy00002/c3-solenoid-toroid.svg',
+              alt: 'Mặt cắt ống dây solenoid dài minh họa các vòng dây quấn sát nhau và đường sức từ trường đều dọc trục',
+              title: String.raw`Mô hình ống dây Solenoid tạo từ trường đều dọc trục (Ví dụ 5.6)`,
+              caption: String.raw`Xem bảng (a): mặt cắt ống solenoid có chiều dài $\ell$ và đường kính $d$, với $N$ vòng dây quấn sát nhau tạo từ trường đều bên trong lòng ống.`,
+            },
             thinkingSteps: [
               String.raw`Xem ống solenoid tạo từ trường đều theo công thức chuẩn $B = \mu_0 n I = \mu_0 \frac{N}{\ell} I$, từ đó rút ra số vòng dây cần quấn $N = \frac{B\ell}{\mu_0 I}$.`,
               String.raw`Mỗi vòng dây là một đường tròn có đường kính $d = 1.0\ \text{m}$, nên chu vi $1$ vòng là $L_0 = \pi d$.`,
@@ -914,6 +1011,13 @@ I_1 \perp I_2:\qquad F &= \frac{\mu_0}{2\pi}\,I_1 I_2 \ln\left(\frac{d + \ell}{d
             condition: String.raw`Với hai dòng song song cách nhau đoạn $d$: **cùng chiều hút nhau**, **ngược chiều đẩy nhau** (với $\frac{\mu_0}{2\pi} = 2 \times 10^{-7}\ \text{N/A}^2$). Với hai dòng vuông góc đồng phẳng: đoạn dây $I_2$ dài $\ell$ có đầu gần cách $I_1$ đoạn $d$, đầu xa cách $d + \ell$; chiều lực $\vec{F}$ luôn **song song với dây $I_1$** (xác định bằng quy tắc bàn tay trái).`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c3-ampere-force-parallel.svg',
+            alt: 'Hai bảng minh họa lực Ampère giữa hai dây dẫn thẳng song song và bốn lực từ tác dụng lên các cạnh khung dây chữ nhật đặt đồng phẳng cạnh dây thẳng dài',
+            title: String.raw`Hình 3.8 — Lực từ Ampère giữa hai dòng song song & lên khung dây chữ nhật`,
+            caption: String.raw`(a) Hai dòng song song cùng chiều hút nhau, ngược chiều đẩy nhau. (b) Trên khung chữ nhật đồng phẳng cạnh dây $I_1$, cặp lực $\vec{F}_2, \vec{F}_4$ trên hai cạnh vuông góc triệt tiêu nhau, hợp lực chỉ còn hiệu $|F_1 - F_3|$.`,
+          },
+          {
             type: 'formula',
             title: String.raw`Lực Lorentz & Chuyển động tròn đều của hạt điện khi $\vec{v} \perp \vec{B}$ (Slides 43–44, 47)`,
             formula: String.raw`\begin{aligned}
@@ -922,6 +1026,13 @@ I\,d\vec{s} &= q\vec{v} \implies \vec{F}_L = q\vec{v} \times \vec{B}, \qquad F_L
 T &= \frac{2\pi R}{v} = \frac{2\pi m}{|q|B}, \qquad f = \frac{1}{T} = \frac{|q|B}{2\pi m}, \qquad \omega = 2\pi f = \frac{|q|B}{m}
 \end{aligned}`,
             condition: String.raw`Do $\vec{F}_L \perp \vec{v}$ mọi thời điểm nên lực Lorentz: (1) **không sinh công**; (2) **không làm thay đổi động năng $K$** (và tốc độ $v$) của hạt; (3) đóng vai trò **lực hướng tâm** giữ hạt chuyển động tròn đều. Chu kỳ $T$, tần số $f$ và tần số góc $\omega$ hoàn toàn **không phụ thuộc** vào tốc độ $v$ hay bán kính quỹ đạo $R$! (Lưu ý trên Slide 43 có lỗi đánh máy chữ *"LỰC LORENTS"*, tên đúng là **Lực Lorentz**).`,
+          },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c3-lorentz-motion.svg',
+            alt: 'Quỹ đạo tròn của hạt điện dương và âm khi bay vuông góc từ trường đều cùng quỹ đạo xoắn ốc khi vận tốc hợp góc nhọn với vectơ cảm ứng từ',
+            title: String.raw`Hình 3.9 — Chuyển động tròn đều và quỹ đạo xoắn ốc của hạt điện dưới tác dụng lực Lorentz`,
+            caption: String.raw`(a) Khi $\vec{v} \perp \vec{B}$, lực Lorentz đóng vai trò lực hướng tâm giữ hạt quay tròn với bán kính $R = \frac{mv}{|q|B}$ (hạt dương và hạt âm uốn cong theo hai chiều ngược nhau). (b) Khi $\vec{v}$ xiên góc so với $\vec{B}$, hạt vạch quỹ đạo xoắn ốc bước $h$.`,
           },
           {
             type: 'table',
@@ -1026,6 +1137,12 @@ T &= \frac{2\pi R}{v} = \frac{2\pi}{v}\cdot\frac{mv}{|q|B} = \frac{2\pi m}{|q|B}
             problem: String.raw`Cho hai dòng điện thẳng dài đặt song song có cường độ $I_1 = 5\ \text{A}$ và $I_2 = 10\ \text{A}$ cùng chiều chạy qua, cách nhau $AB = 30\ \text{cm}$. Một đoạn dây thứ ba có dòng điện $I_0 = 1\ \text{A}$ (cùng chiều $I_1, I_2$), dài $\ell = 10\ \text{cm}$, đặt song song với $I_1, I_2$ tại trung điểm $O$ của $AB$.
 a) Tính từ lực $F$ do hai dòng điện $I_1$ và $I_2$ tác dụng lên đoạn dây $I_0$ tại $O$.
 b) Xác định vị trí điểm $M$ trên đoạn $AB$ đặt $I_0$ để tổng từ lực tác dụng lên $I_0$ bằng không.`,
+            problemFigure: {
+              src: '/figures/phy00002/c3-ampere-force-parallel.svg',
+              alt: 'Sơ đồ tương tác lực từ giữa các dòng điện thẳng dài song song cách nhau một khoảng d',
+              title: String.raw`Mô hình tương tác lực từ giữa các dòng điện thẳng song song (Ví dụ 5.7)`,
+              caption: String.raw`Xem bảng (a): chiều hút/đẩy giữa hai dây dẫn thẳng song song mang dòng điện cùng chiều hoặc ngược chiều để tổng hợp lực lên đoạn dây $I_0$.`,
+            },
             thinkingSteps: [
               String.raw`Đổi đơn vị về SI: $AB = 0.30\ \text{m} \implies AO = BO = 0.15\ \text{m}$, $\ell = 0.10\ \text{m}$.`,
               String.raw`Câu (a): Vì $I_0$ cùng chiều với cả $I_1$ và $I_2$, lực $\vec{F}_1$ kéo $I_0$ về phía $I_1$ (sang trái) còn lực $\vec{F}_2$ kéo $I_0$ về phía $I_2$ (sang phải) $\implies \vec{F}_1 \uparrow\downarrow \vec{F}_2 \implies F = |F_1 - F_2|$. Hoàn tất các con số bỏ trống trên Slide 39.`,
@@ -1063,6 +1180,12 @@ F &= |F_1 - F_2| = \frac{2}{3}\times 10^{-6} \approx 6.67 \times 10^{-7}\ \text{
             title: 'Ví dụ 5.8 (Slide 42) — Tổng hợp từ lực do dòng dài tác dụng lên khung chữ nhật đồng phẳng',
             difficulty: 'medium',
             problem: String.raw`Cho dây dẫn thẳng dài vô hạn mang dòng điện $I_1$ hướng lên trên và khung dây hình chữ nhật đồng phẳng mang dòng điện $I_2$ chạy cùng chiều kim đồng hồ (cạnh gần dài $b$ có dòng $I_2$ hướng lên cùng chiều $I_1$, cạnh trên và dưới rộng $a$ vuông góc với $I_1$). Biết $I_1 = 2 I_2 = 10\ \text{A}$, $a = 0.5 b = 10\ \text{cm}$, khoảng cách từ $I_1$ đến cạnh gần là $d = 10\ \text{cm}$. Tính độ lớn và chiều của từ lực tổng hợp $\vec{F}$ do $I_1$ tác dụng lên khung dây.`,
+            problemFigure: {
+              src: '/figures/phy00002/c3-ampere-force-parallel.svg',
+              alt: 'Sơ đồ khung dây chữ nhật mang dòng điện đặt đồng phẳng cạnh dây dẫn thẳng dài vô hạn cùng bốn lực từ tác dụng lên bốn cạnh',
+              title: String.raw`Phân bố lực từ lên bốn cạnh khung chữ nhật đồng phẳng cạnh dây dài (Ví dụ 5.8)`,
+              caption: String.raw`Xem bảng (b): bốn cạnh của khung chữ nhật kích thước $a \times b$ cách dây thẳng dài $I_1$ khoảng $d$ chịu các thành phần từ lực dọc theo từng cạnh.`,
+            },
             thinkingSteps: [
               String.raw`Đọc kỹ hệ số đề bài: $I_1 = 10\ \text{A} \implies I_2 = 5\ \text{A}$; $a = 10\ \text{cm} = 0.1\ \text{m} \implies b = 2a = 20\ \text{cm} = 0.2\ \text{m}$; $d = 10\ \text{cm} = 0.1\ \text{m}$.`,
               String.raw`Phân tích lực lên $4$ cạnh của khung ($\vec{B}$ do $I_1$ tạo ra ở bên phải dây hướng vào $\otimes$): cạnh trên chịu $\vec{F}_2$ hướng lên, cạnh dưới chịu $\vec{F}_4$ hướng xuống, độ lớn bằng nhau nên $\vec{F}_2 + \vec{F}_4 = \vec{0}$.`,
@@ -1095,6 +1218,12 @@ F &= |F_1 - F_3| = (2.0 - 1.0)\times 10^{-5} = 1.0 \times 10^{-5}\ \text{N}
 a) Tính lực Lorentz tác dụng lên hạt proton trong từ trường.
 b) Tính bán kính quỹ đạo hạt proton trong từ trường.
 c) Tính chu kỳ, tần số và tần số góc của proton trong từ trường.`,
+            problemFigure: {
+              src: '/figures/phy00002/c3-lorentz-motion.svg',
+              alt: 'Sơ đồ quỹ đạo tròn của hạt điện tích dương chuyển động vuông góc với từ trường đều dưới tác dụng lực hướng tâm Lorentz',
+              title: String.raw`Quỹ đạo tròn của hạt mang điện bay vuông góc vào từ trường đều (Ví dụ 5.9)`,
+              caption: String.raw`Xem bảng (a): khi hạt mang điện bay với $\vec{v} \perp \vec{B}$, lực Lorentz đóng vai trò lực hướng tâm giữ hạt chuyển động tròn đều trên quỹ đạo bán kính $R$.`,
+            },
             thinkingSteps: [
               String.raw`Đổi động năng sang Joule: $K = 2 \times 1.6 \times 10^{-13} = 3.2 \times 10^{-13}\ \text{J}$. Từ $K = \frac{1}{2}m_p v^2 \implies v = \sqrt{\frac{2K}{m_p}}$.`,
               String.raw`Vì hạt bay thẳng góc ($\theta = 90^\circ \implies \sin 90^\circ = 1$): dùng $F_L = q v B$, $R = \frac{\sqrt{2m_p K}}{qB}$, $T = \frac{2\pi m_p}{qB}$, $f = \frac{1}{T}$ và $\omega = 2\pi f = \frac{qB}{m_p}$.`,
@@ -1136,6 +1265,12 @@ f &= \frac{1}{T} \approx 7.624 \times 10^6\ \text{Hz} \approx 7.62\ \text{MHz} \
 **Bài 5:** Một electron bay vào từ trường đều $B = 10^{-5}\ \text{T}$ theo hướng vuông góc với đường sức từ, vạch ra đường tròn bán kính $R = 91\ \text{cm}$. Tính chu kỳ quay $T$ của electron.
 
 **Bài 6:** Hạt $\alpha$ có động năng $K = 500\ \text{eV}$ bay vuông góc với đường sức của từ trường đều $B = 0.01\ \text{T}$. Tính bán kính quỹ đạo của hạt $\alpha$, biết $m_\alpha = 6.6 \times 10^{-27}\ \text{kg}$.`,
+            problemFigure: {
+              src: '/figures/phy00002/c3-lorentz-motion.svg',
+              alt: 'Sơ đồ chuyển động tròn của electron mang điện tích âm và hạt alpha mang điện tích dương trong từ trường đều B',
+              title: String.raw`Mô hình chuyển động tròn của electron và hạt $\alpha$ trong từ trường đều`,
+              caption: String.raw`Xem bảng (a): lực Lorentz bẻ cong quỹ đạo hạt điện dương ($q > 0$) và electron ($q < 0$) thành đường tròn bán kính $R$ với tốc độ không đổi khi $\vec{v} \perp \vec{B}$.`,
+            },
             thinkingSteps: [
               String.raw`**Bài 4:** Áp dụng công thức lực trên đơn vị chiều dài $\frac{F}{\ell} = \frac{\mu_0}{2\pi}\frac{I_1 I_2}{d}$ với $d = 0.20\ \text{m}$ (hai dòng cùng chiều $\implies$ lực hút).`,
               String.raw`**Bài 5:** Chu kỳ quay của electron ($m_e = 9.1 \times 10^{-31}\ \text{kg}$, $|q_e| = 1.6 \times 10^{-19}\ \text{C}$) là $T = \frac{2\pi m_e}{|q_e| B}$ — không phụ thuộc vào $R = 91\ \text{cm}$! (Nếu muốn kiểm tra chéo, từ $R = 0.91\ \text{m}$ suy ra $v = 1.6 \times 10^6\ \text{m/s}$ rồi $T = 2\pi R/v$ vẫn cho đúng giá trị ấy).`,

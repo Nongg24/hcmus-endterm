@@ -39,6 +39,7 @@ import type {
 import { MathText } from './MathText';
 import { CodeBlock } from './CodeBlock';
 import { DiagramBlock } from './DiagramBlock';
+import { FigureBlock } from './FigureBlock';
 import { ContentRenderer } from './ContentRenderer';
 import { ExamPrepPanel } from './ExamPrepPanel';
 import { isShortAnswerCorrect } from '../utils/examGrading';
@@ -1384,6 +1385,13 @@ export const MockExamRunner: React.FC<MockExamRunnerProps> = ({
                         text={q.prompt}
                         className="text-[15px] sm:text-base text-[#e5dcc5]"
                       />
+
+                      {q.promptFigure && (
+                        <FigureBlock
+                          {...q.promptFigure}
+                          title={q.promptFigure.title ?? 'Hình vẽ minh họa đề bài'}
+                        />
+                      )}
 
                       {q.promptCode && (
                         <CodeBlock

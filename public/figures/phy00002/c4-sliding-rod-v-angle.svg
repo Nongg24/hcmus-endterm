@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="100%">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#7fbbb3"/></marker>
+    <marker id="arr-sm-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#7fbbb3"/></marker>
+    <marker id="arr-mint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#83c092"/></marker>
+    <marker id="arr-sm-mint" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#83c092"/></marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#e69875"/></marker>
+    <marker id="arr-sm-orange" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#e69875"/></marker>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#dbbc7f"/></marker>
+    <marker id="arr-sm-gold" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#dbbc7f"/></marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#a7c080"/></marker>
+    <marker id="arr-sm-green" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#a7c080"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#e67e80"/></marker>
+    <marker id="arr-sm-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#e67e80"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#d699b6"/></marker>
+    <marker id="arr-sm-purple" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#d699b6"/></marker>
+    <marker id="arr-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#e5dcc5"/></marker>
+    <marker id="arr-sm-text" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#e5dcc5"/></marker>
+    <marker id="arr-sec" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#d3c6aa"/></marker>
+    <marker id="arr-sm-sec" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#d3c6aa"/></marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#9da9a0"/></marker>
+    <marker id="arr-sm-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#9da9a0"/></marker>
+  </defs>
+  <rect x="1.0" y="1.0" width="758.0" height="398.0" rx="14" fill="#1e2326" stroke="#3c474d" stroke-width="1.5"/>
+  <text x="380.0" y="34.0" font-size="18" font-weight="700" fill="#e5dcc5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">Thanh AB trượt trên 2 ray góc 2α trong từ trường đều B (⊗)</text>
+  <rect x="24.0" y="52.0" width="452.0" height="324.0" rx="10" fill="#272e33" stroke="#495156" stroke-width="1.2"/>
+  <text x="38.0" y="76.0" font-size="15" font-weight="700" fill="#d699b6" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">Tam giác OAB mở rộng theo thời gian t (Ví dụ 4.1)</text>
+  <line x1="36.0" y1="86.0" x2="464.0" y2="86.0" stroke="#3c474d" stroke-width="1" stroke-linecap="round"/>
+  <circle cx="138.0" cy="148.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="133.7" y1="143.7" x2="142.3" y2="152.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="133.7" y1="152.3" x2="142.3" y2="143.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <circle cx="138.0" cy="296.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="133.7" y1="291.7" x2="142.3" y2="300.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="133.7" y1="300.3" x2="142.3" y2="291.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <circle cx="206.0" cy="148.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="201.7" y1="143.7" x2="210.3" y2="152.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="201.7" y1="152.3" x2="210.3" y2="143.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <circle cx="206.0" cy="222.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="201.7" y1="217.7" x2="210.3" y2="226.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="201.7" y1="226.3" x2="210.3" y2="217.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <circle cx="206.0" cy="296.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="201.7" y1="291.7" x2="210.3" y2="300.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="201.7" y1="300.3" x2="210.3" y2="291.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <circle cx="272.0" cy="148.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="267.7" y1="143.7" x2="276.3" y2="152.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="267.7" y1="152.3" x2="276.3" y2="143.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <circle cx="272.0" cy="222.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="267.7" y1="217.7" x2="276.3" y2="226.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="267.7" y1="226.3" x2="276.3" y2="217.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <circle cx="272.0" cy="296.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="267.7" y1="291.7" x2="276.3" y2="300.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="267.7" y1="300.3" x2="276.3" y2="291.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <circle cx="366.0" cy="148.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="361.7" y1="143.7" x2="370.3" y2="152.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="361.7" y1="152.3" x2="370.3" y2="143.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <circle cx="366.0" cy="222.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="361.7" y1="217.7" x2="370.3" y2="226.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="361.7" y1="226.3" x2="370.3" y2="217.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <circle cx="366.0" cy="296.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="361.7" y1="291.7" x2="370.3" y2="300.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="361.7" y1="300.3" x2="370.3" y2="291.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <circle cx="424.0" cy="148.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="419.7" y1="143.7" x2="428.3" y2="152.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="419.7" y1="152.3" x2="428.3" y2="143.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <circle cx="424.0" cy="222.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="419.7" y1="217.7" x2="428.3" y2="226.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="419.7" y1="226.3" x2="428.3" y2="217.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <circle cx="424.0" cy="296.0" r="7.0" fill="#272e33" fill-opacity="0.34" stroke="#7fbbb3" stroke-width="1.4" stroke-opacity="0.4"/>
+  <line x1="419.7" y1="291.7" x2="428.3" y2="300.3" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <line x1="419.7" y1="300.3" x2="428.3" y2="291.7" stroke="#7fbbb3" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4"/>
+  <text x="456.0" y="114.0" font-size="14" font-weight="700" fill="#7fbbb3" text-anchor="end" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">B (⊗)</text>
+  <polygon points="74.0,224.0 304.0,128.7 304.0,319.3" fill="#d699b6" fill-opacity="0.18"/>
+  <line x1="74.0" y1="224.0" x2="366.0" y2="103.0" stroke="#d3c6aa" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="74.0" y1="224.0" x2="366.0" y2="345.0" stroke="#d3c6aa" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="74.0" y1="224.0" x2="304.0" y2="224.0" stroke="#dbbc7f" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <polyline points="294.00,224.00 294.00,214.00 304.00,214.00" fill="none" stroke="#9da9a0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="201.0" y="214.0" font-size="15" font-weight="700" fill="#dbbc7f" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">x = v·t</text>
+  <text x="290.0" y="244.0" font-size="14" font-weight="700" fill="#dbbc7f" text-anchor="end" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">H</text>
+  <path d="M 122.00 224.00 A 48.00 48.00 0 0 0 118.35 205.63" fill="none" stroke="#d699b6" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114.65 240.84 A 44.00 44.00 0 0 0 118.00 224.00" fill="none" stroke="#d699b6" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="134.0" y="214.0" font-size="15" font-weight="700" fill="#d699b6" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">α</text>
+  <text x="132.0" y="242.0" font-size="15" font-weight="700" fill="#d699b6" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">α</text>
+  <line x1="304.0" y1="122.7" x2="304.0" y2="325.3" stroke="#dbbc7f" stroke-width="5.6" stroke-linecap="round"/>
+  <line x1="290.0" y1="283.3" x2="290.0" y2="164.7" stroke="#e69875" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr-sm-orange)"/>
+  <polygon points="195.4,173.7 204.5,164.1 208.6,174.1" fill="#e69875"/>
+  <polygon points="205.6,278.5 192.4,278.9 196.5,268.9" fill="#e69875"/>
+  <text x="280.0" y="184.7" font-size="15" font-weight="700" fill="#e69875" text-anchor="end" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">i_c</text>
+  <line x1="310.0" y1="224.0" x2="378.0" y2="224.0" stroke="#a7c080" stroke-width="3.0" stroke-linecap="round" marker-end="url(#arr-green)"/>
+  <text x="384.0" y="229.0" font-size="17" font-weight="700" fill="#a7c080" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">v</text>
+  <line x1="336.0" y1="132.7" x2="336.0" y2="208.0" stroke="#d699b6" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arr-sm-purple)" marker-start="url(#arr-sm-purple)"/>
+  <text x="346.0" y="176.4" font-size="14" font-weight="700" fill="#d699b6" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">x·tan α</text>
+  <circle cx="74.0" cy="224.0" r="4.5" fill="#e5dcc5"/>
+  <text x="58.0" y="229.0" font-size="16" font-weight="700" fill="#e5dcc5" text-anchor="end" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">O</text>
+  <circle cx="304.0" cy="128.7" r="4.5" fill="#dbbc7f"/>
+  <text x="296.0" y="118.7" font-size="16" font-weight="700" fill="#dbbc7f" text-anchor="end" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">A</text>
+  <circle cx="304.0" cy="319.3" r="4.5" fill="#dbbc7f"/>
+  <text x="296.0" y="341.3" font-size="16" font-weight="700" fill="#dbbc7f" text-anchor="end" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">B</text>
+  <text x="230.0" y="260.0" font-size="14" font-weight="700" fill="#d699b6" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">S = x² tan α</text>
+  <rect x="492.0" y="52.0" width="244.0" height="324.0" rx="10" fill="#272e33" stroke="#495156" stroke-width="1.2"/>
+  <text x="506.0" y="76.0" font-size="15" font-weight="700" fill="#7fbbb3" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">Diện tích, Từ thông &amp; ℰ_c</text>
+  <line x1="504.0" y1="86.0" x2="724.0" y2="86.0" stroke="#3c474d" stroke-width="1" stroke-linecap="round"/>
+  <text x="506.0" y="110.0" font-size="14" font-weight="500" fill="#d3c6aa" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">• Chiều dài thanh cắt ray:</text>
+  <text x="514.0" y="132.0" font-size="14" font-weight="700" fill="#dbbc7f" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">AB = 2x·tan α = 2vt·tan α</text>
+  <text x="506.0" y="162.0" font-size="14" font-weight="500" fill="#d3c6aa" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">• Diện tích &amp; Từ thông ΔOAB:</text>
+  <text x="514.0" y="184.0" font-size="14" font-weight="500" fill="#d699b6" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">S(t) = ½ x·AB = v²t² tan α</text>
+  <text x="514.0" y="206.0" font-size="14" font-weight="700" fill="#7fbbb3" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">Φₘ(t) = B·v²t²·tan α</text>
+  <text x="506.0" y="236.0" font-size="14" font-weight="500" fill="#d3c6aa" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">• Suất điện động cảm ứng:</text>
+  <rect x="504.0" y="246.0" width="220.0" height="36.0" rx="6" fill="#232a2e" fill-opacity="0.92" stroke="#e69875" stroke-width="1.2"/>
+  <text x="614.0" y="269.2" font-size="15" font-weight="600" fill="#e69875" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">|ℰ_c| = 2 B v² t tan α</text>
+  <text x="506.0" y="304.0" font-size="14" font-weight="500" fill="#83c092" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">• Lenz: Φ(⊗) tăng ⇒ B_c (⊙)</text>
+  <text x="514.0" y="326.0" font-size="14" font-weight="700" fill="#e69875" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">⇒ i_c: B → A (ngược KĐH)</text>
+  <text x="506.0" y="354.0" font-size="14" font-weight="700" fill="#a7c080" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">• R(t) ∝ t ⇒ I_c = const!</text>
+</svg>

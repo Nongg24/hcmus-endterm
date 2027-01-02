@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="100%">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#7fbbb3"/></marker>
+    <marker id="arr-sm-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#7fbbb3"/></marker>
+    <marker id="arr-mint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#83c092"/></marker>
+    <marker id="arr-sm-mint" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#83c092"/></marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#e69875"/></marker>
+    <marker id="arr-sm-orange" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#e69875"/></marker>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#dbbc7f"/></marker>
+    <marker id="arr-sm-gold" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#dbbc7f"/></marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#a7c080"/></marker>
+    <marker id="arr-sm-green" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#a7c080"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#e67e80"/></marker>
+    <marker id="arr-sm-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#e67e80"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#d699b6"/></marker>
+    <marker id="arr-sm-purple" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#d699b6"/></marker>
+    <marker id="arr-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#e5dcc5"/></marker>
+    <marker id="arr-sm-text" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#e5dcc5"/></marker>
+    <marker id="arr-sec" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#d3c6aa"/></marker>
+    <marker id="arr-sm-sec" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#d3c6aa"/></marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 Z" fill="#9da9a0"/></marker>
+    <marker id="arr-sm-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 L 2.2 5 Z" fill="#9da9a0"/></marker>
+  </defs>
+  <rect x="1.0" y="1.0" width="758.0" height="398.0" rx="14" fill="#1e2326" stroke="#3c474d" stroke-width="1.5"/>
+  <text x="380.0" y="34.0" font-size="18" font-weight="700" fill="#e5dcc5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">Định lý Ampère về lưu số từ trường: ∮ B · dl = μ₀ Σ Iₖ</text>
+  <rect x="24.0" y="52.0" width="446.0" height="324.0" rx="10" fill="#272e33" stroke="#495156" stroke-width="1.2"/>
+  <text x="38.0" y="76.0" font-size="15" font-weight="700" fill="#7fbbb3" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">Đường cong kín (c) duyệt ngược chiều kim đồng hồ</text>
+  <line x1="36.0" y1="86.0" x2="458.0" y2="86.0" stroke="#3c474d" stroke-width="1" stroke-linecap="round"/>
+  <polygon points="331.4,224.0 332.1,220.9 332.7,217.8 333.2,214.7 333.6,211.5 333.9,208.3 334.1,205.0 334.1,201.7 334.0,198.4 333.8,195.1 333.3,191.7 332.7,188.3 331.9,184.9 330.9,181.5 329.7,178.2 328.2,174.8 326.6,171.5 324.7,168.2 322.6,165.0 320.2,161.8 317.6,158.7 314.8,155.7 311.7,152.8 308.4,150.1 304.9,147.4 301.2,144.9 297.3,142.6 293.2,140.4 288.9,138.3 284.5,136.5 279.9,134.8 275.2,133.3 270.3,132.1 265.4,131.0 260.5,130.1 255.4,129.4 250.4,128.8 245.3,128.5 240.2,128.4 235.1,128.4 230.1,128.7 225.1,129.0 220.2,129.6 215.4,130.2 210.7,131.1 206.0,132.0 201.4,133.0 197.0,134.2 192.6,135.4 188.4,136.8 184.3,138.1 180.3,139.6 176.3,141.1 172.5,142.6 168.8,144.2 165.1,145.7 161.6,147.3 158.1,148.9 154.6,150.6 151.2,152.2 147.9,153.8 144.6,155.5 141.3,157.1 138.0,158.8 134.8,160.4 131.5,162.1 128.3,163.8 125.0,165.6 121.8,167.3 118.6,169.1 115.4,171.0 112.2,172.9 109.0,174.9 105.8,176.9 102.7,179.0 99.6,181.2 96.6,183.4 93.6,185.8 90.7,188.2 87.9,190.8 85.2,193.4 82.7,196.1 80.2,198.9 78.0,201.8 75.9,204.7 73.9,207.8 72.2,210.9 70.7,214.1 69.3,217.3 68.3,220.6 67.4,224.0 66.8,227.4 66.4,230.8 66.3,234.2 66.4,237.7 66.8,241.1 67.5,244.5 68.4,247.9 69.5,251.3 70.9,254.6 72.5,257.9 74.3,261.1 76.4,264.2 78.6,267.3 81.1,270.3 83.8,273.2 86.6,276.0 89.6,278.7 92.7,281.4 96.0,283.9 99.4,286.3 103.0,288.6 106.6,290.9 110.4,293.0 114.2,295.0 118.1,297.0 122.1,298.8 126.2,300.6 130.3,302.2 134.5,303.8 138.7,305.2 143.0,306.6 147.3,307.9 151.7,309.0 156.1,310.1 160.5,311.2 164.9,312.1 169.4,312.9 173.9,313.6 178.5,314.3 183.0,314.8 187.6,315.3 192.2,315.6 196.8,315.8 201.4,316.0 206.0,316.0 210.6,315.9 215.2,315.7 219.8,315.4 224.3,314.9 228.9,314.4 233.4,313.7 237.8,312.9 242.2,312.0 246.5,310.9 250.8,309.7 255.0,308.5 259.1,307.0 263.0,305.5 266.9,303.9 270.7,302.1 274.4,300.3 277.9,298.3 281.4,296.3 284.7,294.2 287.8,292.0 290.9,289.7 293.8,287.3 296.5,284.9 299.2,282.5 301.7,280.0 304.1,277.4 306.3,274.8 308.5,272.2 310.5,269.5 312.4,266.8 314.2,264.1 315.9,261.4 317.6,258.6 319.1,255.8 320.6,253.1 321.9,250.3 323.3,247.4 324.5,244.6 325.7,241.7 326.8,238.8 327.9,235.9 328.9,233.0 329.8,230.0 330.6,227.0 331.4,224.0" fill="#7fbbb3" fill-opacity="0.07" stroke="#7fbbb3" stroke-width="3.0" stroke-linejoin="round"/>
+  <polygon points="289.6,138.7 304.4,139.7 298.6,150.4" fill="#7fbbb3"/>
+  <polygon points="72.8,258.6 62.0,248.5 73.2,243.8" fill="#7fbbb3"/>
+  <polygon points="302.2,279.4 296.5,293.1 288.2,284.2" fill="#7fbbb3"/>
+  <line x1="168.8" y1="144.2" x2="127.0" y2="163.5" stroke="#dbbc7f" stroke-width="3.0" stroke-linecap="round" marker-end="url(#arr-gold)"/>
+  <text x="128.1" y="183.3" font-size="15" font-weight="700" fill="#dbbc7f" text-anchor="end" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">dl</text>
+  <line x1="168.8" y1="144.2" x2="111.2" y2="136.9" stroke="#83c092" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr-mint)"/>
+  <text x="109.2" y="128.9" font-size="16" font-weight="700" fill="#83c092" text-anchor="end" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">B</text>
+  <text x="318.0" y="134.0" font-size="17" font-weight="700" fill="#7fbbb3" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">(c)</text>
+  <circle cx="158.0" cy="224.0" r="14.0" fill="#272e33" fill-opacity="0.85" stroke="#a7c080" stroke-width="2.4" stroke-opacity="1.0"/>
+  <circle cx="158.0" cy="224.0" r="4.5" fill="#a7c080" fill-opacity="1.0"/>
+  <text x="158.0" y="200.0" font-size="16" font-weight="700" fill="#a7c080" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">I₁ (⊙)</text>
+  <rect x="130.0" y="246.0" width="56.0" height="26.0" rx="6" fill="#232a2e" fill-opacity="0.92" stroke="#a7c080" stroke-width="1.2"/>
+  <text x="158.0" y="263.9" font-size="14" font-weight="600" fill="#a7c080" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">+ I₁</text>
+  <circle cx="260.0" cy="224.0" r="14.0" fill="#272e33" fill-opacity="0.85" stroke="#e67e80" stroke-width="2.4" stroke-opacity="1.0"/>
+  <line x1="251.3" y1="215.3" x2="268.7" y2="232.7" stroke="#e67e80" stroke-width="2.4" stroke-linecap="round" stroke-opacity="1.0"/>
+  <line x1="251.3" y1="232.7" x2="268.7" y2="215.3" stroke="#e67e80" stroke-width="2.4" stroke-linecap="round" stroke-opacity="1.0"/>
+  <text x="260.0" y="200.0" font-size="16" font-weight="700" fill="#e67e80" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">I₂ (⊗)</text>
+  <rect x="232.0" y="246.0" width="56.0" height="26.0" rx="6" fill="#232a2e" fill-opacity="0.92" stroke="#e67e80" stroke-width="1.2"/>
+  <text x="260.0" y="263.9" font-size="14" font-weight="600" fill="#e67e80" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">− I₂</text>
+  <circle cx="408.0" cy="236.0" r="24.0" fill="none" stroke="#9da9a0" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <circle cx="408.0" cy="236.0" r="13.0" fill="#272e33" fill-opacity="0.85" stroke="#9da9a0" stroke-width="2.0" stroke-opacity="1.0"/>
+  <circle cx="408.0" cy="236.0" r="4.2" fill="#9da9a0" fill-opacity="1.0"/>
+  <text x="408.0" y="204.0" font-size="14" font-weight="700" fill="#9da9a0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">I₃ (ngoài)</text>
+  <rect x="366.0" y="268.0" width="84.0" height="26.0" rx="6" fill="#232a2e" fill-opacity="0.92" stroke="#9da9a0" stroke-width="1.2"/>
+  <text x="408.0" y="285.9" font-size="14" font-weight="600" fill="#9da9a0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">Không tính</text>
+  <rect x="486.0" y="52.0" width="250.0" height="324.0" rx="10" fill="#272e33" stroke="#495156" stroke-width="1.2"/>
+  <text x="500.0" y="76.0" font-size="15" font-weight="700" fill="#dbbc7f" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">Quy tắc dấu (Nắm tay phải)</text>
+  <line x1="498.0" y1="86.0" x2="724.0" y2="86.0" stroke="#3c474d" stroke-width="1" stroke-linecap="round"/>
+  <text x="500.0" y="110.0" font-size="14" font-weight="500" fill="#d3c6aa" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">Khum 4 ngón theo chiều</text>
+  <text x="500.0" y="130.0" font-size="14" font-weight="600" fill="#7fbbb3" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">duyệt (c) (ngược KĐH):</text>
+  <text x="500.0" y="152.0" font-size="14" font-weight="700" fill="#a7c080" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">⇒ Ngón cái chỉ ra (⊙)</text>
+  <line x1="498.0" y1="166.0" x2="724.0" y2="166.0" stroke="#3c474d" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="516.0" cy="190.0" r="9.5" fill="#272e33" fill-opacity="0.85" stroke="#a7c080" stroke-width="1.9" stroke-opacity="1.0"/>
+  <circle cx="516.0" cy="190.0" r="3.0" fill="#a7c080" fill-opacity="1.0"/>
+  <text x="534.0" y="195.0" font-size="14" font-weight="500" fill="#a7c080" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">I₁ cùng ngón cái → +I₁</text>
+  <circle cx="516.0" cy="224.0" r="9.5" fill="#272e33" fill-opacity="0.85" stroke="#e67e80" stroke-width="1.9" stroke-opacity="1.0"/>
+  <line x1="510.1" y1="218.1" x2="521.9" y2="229.9" stroke="#e67e80" stroke-width="1.9" stroke-linecap="round" stroke-opacity="1.0"/>
+  <line x1="510.1" y1="229.9" x2="521.9" y2="218.1" stroke="#e67e80" stroke-width="1.9" stroke-linecap="round" stroke-opacity="1.0"/>
+  <text x="534.0" y="229.0" font-size="14" font-weight="500" fill="#e67e80" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">I₂ ngược ngón cái → −I₂</text>
+  <circle cx="516.0" cy="258.0" r="9.5" fill="#232a2e" stroke="#9da9a0" stroke-width="1.6" stroke-dasharray="3,2"/>
+  <text x="534.0" y="263.0" font-size="14" font-weight="500" fill="#9da9a0" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">I₃ ở ngoài (c) → 0</text>
+  <rect x="496.0" y="286.0" width="230.0" height="42.0" rx="6" fill="#232a2e" fill-opacity="0.92" stroke="#7fbbb3" stroke-width="1.2"/>
+  <text x="611.0" y="312.6" font-size="16" font-weight="700" fill="#e5dcc5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">∮ B · dl = μ₀ (I₁ − I₂)</text>
+  <text x="611.0" y="352.0" font-size="14" font-weight="500" fill="#9da9a0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">Lưu số chỉ phụ thuộc dòng bên trong</text>
+</svg>

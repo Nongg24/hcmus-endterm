@@ -77,6 +77,13 @@ I &= I_1 + I_2 + 2\sqrt{I_1}\sqrt{I_2}\cos(\varphi_2 - \varphi_1)
             condition: String.raw`Trên Slide 10 lấy quy ước đơn vị $I = A^2$. Để có hình ảnh **giao thoa ổn định**, hai sóng phải là **hai sóng kết hợp**: có **cùng tần số** ($\omega_1 = \omega_2 = \omega$) và **hiệu pha $\Delta\varphi = \varphi_2 - \varphi_1$ không đổi theo thời gian** (Slide 11).`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c5-optical-path-phase.svg',
+            alt: 'Sơ đồ quang lộ, hiệu quang lộ và hai bảng chồng chất sóng ánh sáng kết hợp cùng pha tạo cực đại và ngược pha triệt tiêu thành cực tiểu',
+            title: String.raw`Hình 5.1 — Quang lộ, Hiệu pha & Sự chồng chất hai sóng ánh sáng kết hợp`,
+            caption: String.raw`Hiệu quang lộ $\Delta L = L_2 - L_1$ quyết định độ lệch pha $\Delta\varphi = \frac{2\pi\Delta L}{\lambda}$: cùng pha ($\Delta\varphi = 2k\pi$) cho giao thoa tăng cường cực đại, ngược pha ($\Delta\varphi = (2k+1)\pi$) cho giao thoa triệt tiêu cực tiểu.`,
+          },
+          {
             type: 'table',
             title: '5. Tổng hợp điều kiện Cực đại, Cực tiểu (Sóng kết hợp) vs Sóng không kết hợp (Slides 10–13)',
             headers: ['Trường hợp', 'Điều kiện pha $\\Delta\\varphi$ / quang lộ $\\Delta L$', 'Cường độ sáng tổng hợp'],
@@ -165,6 +172,12 @@ L_2 &= n_0(s - e) + n e = s + (n - 1)e \\
             problem: String.raw`Hai tia sáng kết hợp cùng pha ban đầu, bước sóng trong chân không $\lambda = 600\ \text{nm}$, cùng đi quãng đường hình học $s = 10\ \text{cm}$ trong không khí ($n_0 = 1$) để gặp nhau tại điểm $M$. Trên đường đi của tia thứ hai, người ta đặt vuông góc một bản thủy tinh mỏng mặt song song có bề dày $e = 3.0\ \mu\text{m}$ và chiết suất $n = 1.50$.
 a) Tính hiệu quang lộ $\Delta L = L_2 - L_1$ và hiệu pha $\Delta\varphi$ giữa hai tia tại $M$.
 b) Điểm $M$ là vị trí giao thoa cực đại hay cực tiểu?`,
+            problemFigure: {
+              src: '/figures/phy00002/c5-optical-path-phase.svg',
+              alt: 'Sơ đồ minh họa quang lộ qua môi trường chiết suất n và độ lệch pha giữa hai sóng kết hợp gặp nhau tại điểm M',
+              title: String.raw`Minh họa quang lộ và hiệu pha của hai tia sáng gặp nhau tại $M$`,
+              caption: String.raw`So sánh quang lộ $L = \sum n_i s_i$ của hai tia truyền qua các môi trường khác nhau để xác định độ lệch pha $\Delta\varphi$ và trạng thái giao thoa tại $M$.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Đổi đơn vị đồng nhất về $\mu\text{m}$ (hoặc $\text{m}$): $\lambda = 600\ \text{nm} = 0.60\ \mu\text{m}$, $e = 3.0\ \mu\text{m}$, $s = 10\ \text{cm} = 0.10\ \text{m}$.`,
               String.raw`Bước 2 — Dùng công thức quang lộ qua nhiều môi trường $L = \sum n_i s_i$: tia 1 chỉ đi trong không khí ($L_1 = s$), tia 2 đi đoạn $(s - e)$ trong không khí và đoạn $e$ trong thủy tinh ($L_2 = (s - e) + n e$).`,
@@ -200,6 +213,12 @@ L_2 &= n_0(s - e) + n e = s + (n - 1)e \\
             problem: String.raw`Hai sóng ánh sáng đơn sắc có cường độ lần lượt là $I_1 = 4.0\ \text{W/m}^2$ và $I_2 = 9.0\ \text{W/m}^2$ gặp nhau tại điểm $M$.
 a) Nếu hai sóng là **không kết hợp**, cường độ sáng trung bình $\bar{I}$ tại $M$ bằng bao nhiêu?
 b) Nếu hai sóng là **kết hợp**, tính $I_{\max}$, $I_{\min}$ và cường độ sáng $I$ tại điểm $M$ có hiệu quang lộ $\Delta L = \frac{\lambda}{3}$.`,
+            problemFigure: {
+              src: '/figures/phy00002/c5-optical-path-phase.svg',
+              alt: 'Sơ đồ chồng chất hai sóng ánh sáng theo độ lệch pha giữa chúng',
+              title: String.raw`Mô hình tổng hợp hai sóng ánh sáng tại điểm $M$`,
+              caption: String.raw`Khi hai sóng kết hợp gặp nhau tại $M$, cường độ tổng hợp phụ thuộc hàm cosin của độ lệch pha $\Delta\varphi = \frac{2\pi}{\lambda}\Delta L$.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Phân biệt rõ 2 chế độ: sóng không kết hợp cộng trực tiếp cường độ ($\bar{I} = I_1 + I_2$); sóng kết hợp phải giữ số hạng giao thoa $2\sqrt{I_1 I_2}\cos\Delta\varphi$.`,
               String.raw`Bước 2 — Đổi hiệu quang lộ $\Delta L = \lambda/3$ sang hiệu pha $\Delta\varphi = \frac{2\pi}{\lambda}\cdot\frac{\lambda}{3} = \frac{2\pi}{3}\ \text{rad}$, suy ra $\cos\Delta\varphi = -\frac{1}{2}$.`,
@@ -310,6 +329,13 @@ i &= \frac{\lambda D}{\ell}
             condition: String.raw`Ký hiệu chuẩn trên slide HCMUS: $\ell$ là khoảng cách giữa hai khe $O_1, O_2$ (một số đề thi dùng $a$ hoặc $d$), $D$ là khoảng cách từ mặt phẳng hai khe đến màn quan sát, $y$ là tọa độ điểm $M$ tính từ vân sáng trung tâm $O$ (VSTT, ứng với $k = 0$), $\theta$ là góc nhìn từ trung điểm $B$ của hai khe đến $M$. **Khoảng vân $i = \frac{\lambda D}{\ell}$** là khoảng cách giữa hai vân sáng (hoặc hai vân tối) liên tiếp.`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c5-young-double-slit.svg',
+            alt: 'Sơ đồ thí nghiệm giao thoa qua hai khe Young kèm hiệu đường đi và đồ thị phân bố cường độ sáng dạng cos bình trên màn quan sát',
+            title: String.raw`Hình 5.2 — Thí nghiệm hai khe Young & Phân bố cường độ $I = I_0\cos^2(\varphi/2)$`,
+            caption: String.raw`Hai tia từ hai khe gặp nhau trên màn cách $D$ tạo hiệu quang lộ $\Delta L = \ell\sin\theta$, sinh hệ vân sáng–tối cách đều nhau một khoảng vân $i = \frac{\lambda D}{\ell}$ với đỉnh cường độ bằng nhau.`,
+          },
+          {
             type: 'table',
             title: '2. Quy ước bậc vân & Các công thức đếm vân hay ra trong đề thi HCMUS',
             headers: ['Dạng yêu cầu', 'Công thức áp dụng', 'Lưu ý quan trọng'],
@@ -342,6 +368,13 @@ i &= \frac{\lambda D}{\ell}
             ],
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c5-double-wavelength-overlap.svg',
+            alt: 'Hai dải vân giao thoa song song của hai bước sóng lambda 1 và lambda 2 đánh dấu vân trung tâm và vị trí vân sáng trùng nhau đầu tiên',
+            title: String.raw`Hình 5.3 — Hiện tượng trùng vân giao thoa của hai bước sóng $\lambda_1, \lambda_2$`,
+            caption: String.raw`Hai hệ vân có khoảng vân tỉ lệ $i_1 : i_2 = \lambda_1 : \lambda_2$ luôn trùng nhau tại vân trung tâm $k = 0$ và trùng lại lần đầu khi $k_1\lambda_1 = k_2\lambda_2$ với cặp $(k_1, k_2)$ tối giản.`,
+          },
+          {
             type: 'formula',
             title: '3. Sự phân bố cường độ giao thoa hai khe Young (Slides 23–25)',
             formula: String.raw`\begin{aligned}
@@ -352,6 +385,13 @@ i &= \frac{\lambda D}{\ell}
 I &= I_0\cos^2\!\left(\frac{\varphi}{2}\right) = I_0\cos^2\!\left(\frac{\pi\ell\sin\theta}{\lambda}\right), \qquad I_0 = 4\bar{I}_1
 \end{aligned}`,
             condition: String.raw`Với hai khe giống hệt nhau cùng biên độ điện trường $E_0$: tại cực đại giao thoa ($\vec{E}_1 = \vec{E}_2$), $\bar{I} = I_0 = 4\bar{I}_1$; tại cực tiểu giao thoa ($\vec{E}_1 = -\vec{E}_2$), $\bar{I} = 0$. Đồ thị $I/I_0$ theo $\ell\sin\theta/\lambda$ là hàm $\cos^2$ tuần hoàn bằng nhau về đỉnh cực đại (khi bỏ qua ảnh hưởng nhiễu xạ qua từng khe).`,
+          },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c5-young-glass-plate.svg',
+            alt: 'Thí nghiệm hai khe Young có đặt bản thủy tinh mỏng bề dày e chiết suất n trước một khe làm dịch chuyển vân sáng trung tâm về phía khe đặt bản mỏng',
+            title: String.raw`Hình 5.4 — Dịch chuyển hệ vân Young khi đặt bản mỏng $(e, n)$ trước một khe`,
+            caption: String.raw`Bản mỏng làm quang lộ tia đi qua nó tăng thêm $(n - 1)e$, khiến vân sáng trung tâm và toàn hệ vân dịch chuyển về phía khe có bản mỏng một đoạn $\Delta y = \frac{(n - 1)e D}{\ell}$.`,
           },
         ],
         intuitionAndThinking: {
@@ -413,6 +453,12 @@ a) Tính hiệu quang lộ $\Delta L$ giữa hai tia đến $P$.
 b) Biểu diễn $\Delta L$ theo $\lambda$ và kết luận tại $P$ là vân sáng hay vân tối, bậc mấy?
 
 **Phần B (Ví dụ 2 — Slide 21):** Với hai khe cách nhau $\ell = 0.320\ \text{mm}$ và ánh sáng $\lambda = 500\ \text{nm}$, kể cả vân sáng trung tâm, có bao nhiêu vân sáng quan sát được trong khoảng góc $-45^\circ < \theta < +45^\circ$?`,
+            problemFigure: {
+              src: '/figures/phy00002/c5-young-double-slit.svg',
+              alt: 'Sơ đồ hình học thí nghiệm giao thoa qua hai khe Young với góc nhìn theta, khoảng cách hai khe và tọa độ điểm trên màn',
+              title: String.raw`Sơ đồ hình học giao thoa hai khe Young (Ví dụ 1 & 2)`,
+              caption: String.raw`Quan hệ giữa khoảng cách hai khe, khoảng cách màn $D$, góc quan sát $\theta$ và vị trí điểm $M$ trên màn giao thoa.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Phần A: Kiểm tra $y/D = 2/120 \approx 0.0167 \ll 1$ (góc rất nhỏ) nên dùng chính xác $\Delta L = \ell \frac{y}{D}$. Đổi tất cả về mét: $\ell = 0.150\times 10^{-3}\ \text{m}$, $y = 2.00\times 10^{-2}\ \text{m}$, $D = 1.20\ \text{m}$.`,
               String.raw`Bước 2 — Phần B: Góc $\theta$ lên tới $\pm 45^\circ$ (góc lớn!), bắt buộc dùng điều kiện chính xác $\ell\sin\theta = k\lambda$ và bất đẳng thức nghiêm ngặt $-\frac{\sqrt{2}}{2} < \sin\theta < +\frac{\sqrt{2}}{2}$.`,
@@ -452,6 +498,12 @@ N &= 2 k_{\max} + 1 = 2(452) + 1 = 905
             problem: String.raw`Một nguồn sáng phát ra ánh sáng nhìn thấy gồm 2 bước sóng $\lambda_1 = 430\ \text{nm}$ và $\lambda_2 = 510\ \text{nm}$, chiếu qua 2 khe Young cách nhau $\ell = 0.025\ \text{mm}$, màn đặt cách 2 khe $D = 1.5\ \text{m}$ (Slide 42; chú thích thêm trường hợp Slide 22 với $D = 1.2\ \text{m}, \ell = 20\ \mu\text{m}$).
 a) Tính khoảng cách $\Delta y$ giữa hai vân sáng bậc 3 của hai bước sóng.
 b) Xác định vị trí gần vân trung tâm nhất mà vân sáng của hai sóng trùng nhau (và kiểm tra điều kiện vật lý của phép xấp xỉ góc nhỏ).`,
+            problemFigure: {
+              src: '/figures/phy00002/c5-double-wavelength-overlap.svg',
+              alt: 'Sơ đồ hai hệ vân giao thoa đồng thời của hai bước sóng lambda 1 và lambda 2 với vị trí vân trùng nhau',
+              title: String.raw`Sơ đồ chồng chập hai hệ vân giao thoa $\lambda_1$ và $\lambda_2$ (Ví dụ 3)`,
+              caption: String.raw`Minh họa khoảng cách lệch nhau giữa các vân cùng bậc và điều kiện trùng vân $k_1\lambda_1 = k_2\lambda_2$ khi chiếu đồng thời hai bức xạ đơn sắc.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Câu (a): Với $k = 3$, tính $y_{s3}(\lambda_1) = 3\frac{\lambda_1 D}{\ell}$ và $y_{s3}(\lambda_2) = 3\frac{\lambda_2 D}{\ell}$, lấy hiệu $\Delta y = 3(\lambda_2 - \lambda_1)\frac{D}{\ell}$. Chú ý tỉ số $D/\ell = 1.5 / (25\times 10^{-6}) = 60\,000$ (bằng đúng $1.2 / (20\times 10^{-6})$ ở Slide 22).`,
               String.raw`Bước 2 — Câu (b): Giải điều kiện trùng vân $k_1 \lambda_1 = k_2 \lambda_2 \implies \frac{k_1}{k_2} = \frac{510}{430} = \frac{51}{43}$ (tối giản vì $43$ là số nguyên tố).`,
@@ -495,6 +547,12 @@ y_{\text{approx}} &= k_1\frac{\lambda_1 D}{\ell} = 51 \times (430 \times 10^{-9}
             problem: String.raw`Biết cường độ sáng tại điểm $P$ trên màn trong nền giao thoa qua 2 khe Young bằng $60\%$ cường độ cực đại ($I = 0.60\,I_0$).
 a) Tính độ lệch pha nhỏ nhất $\varphi$ giữa hai tia sáng đến $P$.
 b) Với kết quả câu (a), tính hiệu quang lộ $\Delta L$ giữa hai tia sáng biết bước sóng ánh sáng $\lambda = 500\ \text{nm}$.`,
+            problemFigure: {
+              src: '/figures/phy00002/c5-young-double-slit.svg',
+              alt: 'Đồ thị phân bố cường độ giao thoa dạng cos bình theo tọa độ trên màn của thí nghiệm hai khe Young',
+              title: String.raw`Đồ thị phân bố cường độ giao thoa hai khe Young (Ví dụ 3, mục 1.4)`,
+              caption: String.raw`Đường cong cường độ $I = I_0\cos^2(\varphi/2)$ dọc theo màn quan sát liên hệ tỉ số cường độ $I/I_0$ với độ lệch pha $\varphi$ và hiệu quang lộ $\Delta L$.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Áp dụng công thức phân bố cường độ giao thoa hai khe Young $I = I_0\cos^2(\varphi/2)$ với $I/I_0 = 0.60$.`,
               String.raw`Bước 2 — Để có độ lệch pha dương nhỏ nhất, lấy nhánh dương $\cos(\varphi/2) = +\sqrt{0.60}$ và tính $\arccos$ theo **radian**!`,
@@ -612,6 +670,13 @@ I &= I_0\cos^2\!\left(\frac{\varphi}{2}\right) = 0.60\,I_0 \\
             condition: String.raw`Luôn viết tường minh $L_1$ (tia phản xạ ở mặt trên $n_0/n$) và $L_2$ (tia phản xạ ở mặt dưới $n/n'$) rồi lấy hiệu $\Delta L = L_2 - L_1$! Sai chỉ một dấu $\frac{\lambda}{2}$ sẽ đảo ngược hoàn toàn cực đại và cực tiểu.`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c5-thin-film-1shift.svg',
+            alt: 'Sơ đồ giao thoa trên bản mỏng chế độ 1 lần đảo pha khi n1 nhỏ hơn n2 và n2 lớn hơn n3 với mặt trên đảo pha pi và mặt dưới không đảo pha',
+            title: String.raw`Hình 5.5 — Giao thoa bản mỏng Chế độ 1: Chỉ $1$ mặt đảo pha ($n_1 < n_2 > n_3$)`,
+            caption: String.raw`Ánh sáng phản xạ tại mặt trên ($n_1 < n_2$) bị đảo pha $\pi$ ($+\lambda/2$), còn phản xạ tại mặt dưới ($n_2 > n_3$) không đảo pha (như màng xà phòng trong không khí hay váng dầu trên nước).`,
+          },
+          {
             type: 'table',
             title: '3. Bảng tổng hợp 2 chế độ Giao thoa bản mỏng ở góc tới vuông góc (Slides 29–36, 43–47)',
             headers: ['Tiêu chí', 'Chế độ 1: Chỉ 1 mặt đổi pha ($n_0 < n > n\'$)', 'Chế độ 2: Cả 2 mặt đổi pha ($n_0 < n < n\'$)'],
@@ -637,6 +702,13 @@ I &= I_0\cos^2\!\left(\frac{\varphi}{2}\right) = 0.60\,I_0 \\
                 String.raw`$2nt = \left(k + \dfrac{1}{2}\right)\lambda$ ($k = 0, 1, 2, \dots$) $\implies t_{\min} = \dfrac{\lambda}{4n}$`,
               ],
             ],
+          },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c5-thin-film-2shifts.svg',
+            alt: 'Sơ đồ giao thoa trên bản mỏng chế độ 2 lần đảo pha khi n1 nhỏ hơn n2 nhỏ hơn n3 với cả hai mặt trên và dưới đều đảo pha pi như lớp phủ chống phản xạ',
+            title: String.raw`Hình 5.6 — Giao thoa bản mỏng Chế độ 2: Cả $2$ mặt đảo pha ($n_1 < n_2 < n_3$)`,
+            caption: String.raw`Khi chiết suất tăng theo bậc thang $n_1 < n_2 < n_3$ (như lớp phủ chống phản xạ $\text{MgF}_2$ hoặc polymer trên thủy tinh), hai lần đảo pha $\pi$ triệt tiêu nhau nên $\Delta L = 2n_2 t$.`,
           },
           {
             type: 'table',
@@ -700,6 +772,12 @@ n_0\sin i &= n\sin r \implies \sin r = \frac{\sin i}{n},\qquad \cos r = \frac{\s
             title: 'Ví dụ 4 (Slides 30–31) — Phản xạ mạnh nhất trên bong bóng xà phòng',
             difficulty: 'basic',
             problem: String.raw`Một bong bóng xà phòng (chiết suất $n = 1.33$) nổi trong không khí ($n_0 = 1$). Biết bề dày của lớp màng bong bóng là $t = 115\ \text{nm}$. Tính bước sóng của ánh sáng nhìn thấy ($380\ \text{nm} \le \lambda \le 760\ \text{nm}$) để có phản xạ mạnh nhất khi chiếu ánh sáng vuông góc.`,
+            problemFigure: {
+              src: '/figures/phy00002/c5-thin-film-1shift.svg',
+              alt: 'Sơ đồ giao thoa phản xạ của màng bong bóng xà phòng đặt giữa hai lớp không khí',
+              title: String.raw`Sơ đồ phản xạ trên màng bong bóng xà phòng trong không khí (Ví dụ 4)`,
+              caption: String.raw`Cấu hình $3$ môi trường không khí — màng xà phòng ($n = 1.33$, bề dày $t$) — không khí khi chiếu ánh sáng vuông góc.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Kiểm tra đổi pha ở 2 mặt màng ($1 < 1.33 > 1$): tia 1 phản xạ mặt ngoài (không khí $\to$ xà phòng) đổi pha $180^\circ$ ($+\lambda/2$); tia 2 phản xạ mặt trong (xà phòng $\to$ không khí) không đổi pha.`,
               String.raw`Bước 2 — Viết hiệu quang lộ $\Delta L = L_2 - L_1 = 2nt - \frac{\lambda}{2}$, đặt điều kiện giao thoa cực đại $\Delta L = k\lambda$ và rút $\lambda$ theo $k$.`,
@@ -738,6 +816,12 @@ k = 1 &\implies \lambda = \frac{305.9}{1.5} \approx 203.9\ \text{nm} < 380\ \tex
 a) Tính bề dày $t$ của lớp mỏng.
 b) Tính các bước sóng ánh sáng nhìn thấy sáng nhất trong nền giao thoa phản xạ.
 c) Nếu đặt lớp mỏng này lên bản thủy tinh có chiết suất $n' = 1.6$, hãy tính các bước sóng trong phổ ánh sáng nhìn thấy còn thiếu trong các tia phản xạ.`,
+            problemFigure: {
+              src: '/figures/phy00002/c5-thin-film-1shift.svg',
+              alt: 'Sơ đồ lớp mỏng chiết suất n đặt trong không khí được chiếu thẳng góc với hai tia phản xạ ở mặt trên và mặt dưới',
+              title: String.raw`Sơ đồ lớp mỏng đặt trong không khí — cấu hình câu (a, b) (Ví dụ 5)`,
+              caption: String.raw`Cấu hình ban đầu ở câu (a, b): lớp mỏng chiết suất $n = 1.5$ bao quanh hai phía bởi không khí ($n_0 = 1.0$) dưới chùm ánh sáng trắng chiếu thẳng góc.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Câu (a) & (b): Lớp mỏng trong không khí ($1 < 1.5 > 1$) thuộc Chế độ 1: $\Delta L = 2nt - \frac{\lambda}{2}$. Các bước sóng còn thiếu thỏa GTCT $\Delta L = (k + \frac{1}{2})\lambda \iff 2nt = m\lambda$ ($m = k + 1 \in \mathbb{N}^*$). Dùng hai bước sóng liên tiếp bị thiếu $\lambda_1 = 360\ \text{nm}, \lambda_2 = 450\ \text{nm}$ để tìm tỉ số $m_1/m_2$.`,
               String.raw`Bước 2 — Câu (b): Sáng nhất thỏa GTCĐ $2nt = (k + 0.5)\lambda$, dùng bất phương trình chặn $k$ từ $380 \le \frac{2nt}{k + 0.5} \le 760$ (mẹo Slide 35).`,
@@ -775,6 +859,13 @@ L_1 &= L_0 + \frac{\lambda}{2}, \qquad L_2 = L_0 + 2nt + \frac{\lambda}{2} \impl
 \end{aligned}`,
                 condition: String.raw`Giải tương tự câu (b) thu được $k \in \{2, 3, 4\}$, nên các bước sóng còn thiếu là **$\lambda = 720\ \text{nm},\; 514.3\ \text{nm},\; 400\ \text{nm}$**.`,
               },
+              {
+                type: 'figure',
+                src: '/figures/phy00002/c5-thin-film-2shifts.svg',
+                alt: 'Sơ đồ giao thoa bản mỏng chế độ 2 lần đảo pha khi lớp mỏng đặt trên đế thủy tinh chiết suất lớn hơn',
+                title: String.raw`Minh họa Câu (c) — Chế độ $2$ lần đảo pha khi đặt lớp mỏng lên đế thủy tinh ($1 < 1.5 < 1.6$)`,
+                caption: String.raw`Khi thay lớp không khí bên dưới bằng đế thủy tinh $n' = 1.6 > n = 1.5$, cả hai mặt phân cách đều đảo pha $\pi$ nên $\Delta L = 2nt$, làm điều kiện cực tiểu ở câu (c) trùng phương trình cực đại của câu (b).`,
+              },
             ],
             pitfalls: [
               String.raw`Quên đổi chế độ phản xạ ở câu (c) khi thay lớp đế từ không khí ($n' = 1 < 1.5$) sang thủy tinh ($n' = 1.6 > 1.5$).`,
@@ -788,6 +879,12 @@ L_1 &= L_0 + \frac{\lambda}{2}, \qquad L_2 = L_0 + 2nt + \frac{\lambda}{2} \impl
             problem: String.raw`Trong giờ thực hành về giao thoa ánh sáng trên bản mỏng, Lan phủ một lớp mỏng vật liệu polymer dày $t = 500\ \text{nm}$, chiết suất $n = 1.47$ lên bản thủy tinh có chiết suất $n_{\text{g}} = 1.52$. Chiếu ánh sáng trắng ($380\ \text{nm} \le \lambda \le 760\ \text{nm}$) thẳng góc lên lớp polymer.
 a) Lan nhìn thấy ánh sáng màu gì trong chùm tia phản xạ?
 b) Lan không nhìn thấy ánh sáng màu gì trong chùm tia phản xạ?`,
+            problemFigure: {
+              src: '/figures/phy00002/c5-thin-film-2shifts.svg',
+              alt: 'Sơ đồ giao thoa phản xạ của lớp polymer phủ lên bản thủy tinh trong không khí',
+              title: String.raw`Cấu hình $3$ tầng môi trường lớp polymer phủ trên thủy tinh`,
+              caption: String.raw`Sơ đồ lớp mỏng polymer ($n = 1.47$, dày $t = 500\ \text{nm}$) phủ trên bản thủy tinh ($n_{\text{g}} = 1.52$) trong không khí khi chiếu ánh sáng trắng thẳng góc.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — So sánh chiết suất 3 lớp: $n_0 = 1 < n = 1.47 < n_{\text{g}} = 1.52 \implies$ cả hai tia phản xạ ở mặt trên và mặt dưới đều đổi pha $180^\circ$ ($\Delta L = 2nt = 2 \times 1.47 \times 500 = 1470\ \text{nm}$).`,
               String.raw`Bước 2 — Màu nhìn thấy (phản xạ mạnh nhất) thỏa GTCĐ $2nt = k\lambda$; màu không nhìn thấy (triệt tiêu) thỏa GTCT $2nt = (k + 0.5)\lambda$.`,
@@ -904,6 +1001,13 @@ t &= x\tan\alpha \approx x\sin\alpha \approx x\alpha, \qquad i_{\text{wedge}} = 
             condition: String.raw`Chiếu ánh sáng đơn sắc thẳng góc lên hệ hai bản thủy tinh $\Sigma_1, \Sigma_2$ tạo góc nghiêng rất nhỏ $\alpha$ và quan sát các tia phản xạ. Các vân là những **đường thẳng song song cạnh nêm** (vân cùng độ dày), cách đều nhau một khoảng $i_{\text{wedge}} = \frac{\lambda}{2\alpha}$. **Ngay tại mép tiếp xúc ($t = 0$, $k = 0$) luôn là vân tối!**`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c5-air-wedge.svg',
+            alt: 'Sơ đồ giao thoa trên nêm không khí giữa hai bản thủy tinh nghiêng góc nhỏ alpha chêm sợi dây ở đầu phải cùng hệ vân sáng tối cách đều',
+            title: String.raw`Hình 5.7 — Giao thoa trên nêm không khí và hệ vân thẳng cách đều`,
+            caption: String.raw`Tia phản xạ tại mặt dưới (không khí $\to$ thủy tinh) đảo pha $\pi$, tạo vân tối ngay mép tiếp xúc ($k = 0$) và các vân song song mép nêm cách đều $i = \frac{\lambda}{2\alpha}$.`,
+          },
+          {
             type: 'formula',
             title: '2. Vân tròn Newton (Slides 39–41)',
             formula: String.raw`\begin{aligned}
@@ -913,6 +1017,13 @@ t &= x\tan\alpha \approx x\sin\alpha \approx x\alpha, \qquad i_{\text{wedge}} = 
 \text{With liquid } (n < n_{\text{glass}}):\quad r_k' &= \sqrt{\frac{k R \lambda}{n}} = \frac{r_k}{\sqrt{n}} \implies n = \left(\frac{r_k}{r_k'}\right)^2 = \left(\frac{D_k}{D_k'}\right)^2
 \end{aligned}`,
             condition: String.raw`Thấu kính phẳng–lồi bán kính cong $R$ đặt tiếp xúc bản thủy tinh phẳng $C$, chiếu ánh sáng đơn sắc thẳng góc và quan sát bằng tia phản xạ. Tâm tiếp xúc ($r = 0, k = 0$) là **đốm tối trung tâm**. Lưu ý: khi khe là không khí thì chiết suất của bản thủy tinh và thấu kính ($n_{\text{g}} = 1.5$ hay $1.6$) **không xuất hiện** trong công thức $r_k$!`,
+          },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c5-newton-rings.svg',
+            alt: 'Mặt cắt thấu kính phẳng lồi đặt trên bản thủy tinh phẳng cùng hình chiếu nhìn từ trên xuống của hệ vân tròn đồng tâm Newton với tâm tối',
+            title: String.raw`Hình 5.8 — Cấu tạo hệ vân tròn Newton & Hình ảnh các vòng giao thoa đồng tâm`,
+            caption: String.raw`(a) Quan hệ hình học $r^2 \approx 2Rt$ giữa bán kính vòng $r$, bề dày khe $t$ và bán kính cong $R$. (b) Hình chiếu vân tròn đồng tâm với tâm tối $k = 0$ và các vòng càng ra xa tâm càng sít lại ($r_k \propto \sqrt{k}$).`,
           },
           {
             type: 'table',
@@ -992,6 +1103,12 @@ r_k^2 &= R^2 - (R - t_k)^2 = 2 R t_k - t_k^2 \approx 2 R t_k \qquad (t_k \ll R) 
 a) Tính góc $\alpha$ của nêm, biết trên mỗi $d = 1\ \text{cm}$ quan sát được $5$ vân tối liên tiếp (không kể vân tối tại mép).
 b) Tính hiệu bề dày $\Delta t$ giữa vị trí vân sáng bậc 5 và vân tối bậc 3.
 c) Tại vị trí có bề dày $t = 2625\ \text{nm}$, ta quan sát thấy vân sáng hay vân tối? Bậc mấy?`,
+            problemFigure: {
+              src: '/figures/phy00002/c5-air-wedge.svg',
+              alt: 'Sơ đồ nêm không khí góc nghiêng nhỏ alpha giữa hai bản thủy tinh phẳng cùng sự phân bố vân giao thoa phản xạ',
+              title: String.raw`Sơ đồ hình học nêm không khí góc nghiêng $\alpha$ (Ví dụ 6)`,
+              caption: String.raw`Hai bản thủy tinh tạo khe không khí có bề dày $t$ tăng tuyến tính theo khoảng cách từ mép tiếp xúc, tạo hệ vân thẳng cách đều trong chùm tia phản xạ.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Câu (a): Không kể vân tối tại mép ($k = 0$), 5 vân tối tiếp theo ứng với $k = 1, 2, 3, 4, 5$, nên tại $d = 1\ \text{cm}$ là vị trí vân tối $k = 5$ có bề dày $t_5 = 5\frac{\lambda}{2}$.`,
               String.raw`Bước 2 — Câu (b): Theo quy ước Slide 38, vân sáng bậc 5 ứng $k = 4 \Rightarrow t_{s5} = (4 + 1/2)\frac{\lambda}{2} = 4.5\frac{\lambda}{2}$, còn vân tối bậc 3 ứng $k = 3 \Rightarrow t_{t3} = 3\frac{\lambda}{2}$.`,
@@ -1023,6 +1140,12 @@ m &= \frac{2t}{\lambda} = \frac{2 \times 2625}{700} = 7.5 = 7 + \frac{1}{2}
             title: 'Bài tập ôn 3 (Slide 44) — Đếm tổng số vân sáng dọc theo nêm không khí chêm sợi dây tròn',
             difficulty: 'basic',
             problem: String.raw`Chiếu ánh sáng có bước sóng $\lambda = 600\ \text{nm}$ theo phương thẳng đứng vào hai bản thủy tinh dài $22\ \text{cm}$. Hai đầu một phía chạm vào nhau, đầu còn lại được chêm bằng một sợi dây tròn có **bán kính** $r = 0.025\ \text{mm}$. Có bao nhiêu vân sáng xuất hiện dọc theo chiều dài của hai bản?`,
+            problemFigure: {
+              src: '/figures/phy00002/c5-air-wedge.svg',
+              alt: 'Sơ đồ hai bản thủy tinh chạm nhau ở một đầu và chêm sợi dây tròn ở đầu còn lại tạo nêm không khí',
+              title: String.raw`Cấu hình nêm không khí chêm sợi dây tròn (Bài tập ôn 3)`,
+              caption: String.raw`Sợi dây tiết diện tròn đặt ở đầu ngoài quyết định bề dày khe cực đại $t_{\max}$ giữa hai bản thủy tinh khi đếm các vân dọc chiều dài bản.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Chú ý cực quan trọng: sợi dây có **bán kính** $r = 0.025\ \text{mm}$ nên bề dày cực đại của nêm không khí ở mép chêm bằng **đường kính** $t_{\max} = 2r = 0.050\ \text{mm} = 50\ \mu\text{m}$! Chiều dài $22\ \text{cm}$ là dữ kiện dư (không ảnh hưởng đến số vân).`,
               String.raw`Bước 2 — Giải bất đẳng thức $0 < t_k = \left(k + \frac{1}{2}\right)\frac{\lambda}{2} \le 2r$ để đếm số giá trị nguyên không âm của $k$.`,
@@ -1054,6 +1177,12 @@ m &= \frac{2t}{\lambda} = \frac{2 \times 2625}{700} = 7.5 = 7 + \frac{1}{2}
 **Phần B (Ví dụ 8 — Slide 41):** Trong thí nghiệm vân tròn Newton khác với thấu kính bán kính mép $r = 5\ \text{cm}$ ($n_{\text{g}} = 1.5$), chiếu $\lambda = 650\ \text{nm}$, ta quan sát thấy $55$ vân sáng và có một vân sáng nằm đúng tại mép thấu kính. Tính bán kính cong $R$ của thấu kính.
 
 **Phần C (Mở rộng theo Đề 07/01/2020 & Bài 9 tr. 24):** Nếu đổ một chất lỏng trong suốt ($n < 1.5$) lấp đầy khe không khí của một bộ vòng Newton khiến đường kính vòng tối thứ 10 giảm từ $D_{10} = 1.50\ \text{cm}$ xuống $D_{10}' = 1.31\ \text{cm}$, hãy tìm chiết suất $n$ của chất lỏng.`,
+            problemFigure: {
+              src: '/figures/phy00002/c5-newton-rings.svg',
+              alt: 'Sơ đồ thấu kính phẳng lồi tiếp xúc bản thủy tinh phẳng tạo hệ vân tròn đồng tâm Newton',
+              title: String.raw`Sơ đồ dụng cụ giao thoa vân tròn Newton (Ví dụ 7 & 8)`,
+              caption: String.raw`Mặt cắt thấu kính phẳng–lồi bán kính cong $R$ tiếp xúc bản phẳng và hệ vân tròn đồng tâm quan sát theo chùm tia phản xạ thẳng góc.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Phần A: Chiết suất $1.60$ của thủy tinh không vào công thức vì khe giao thoa là không khí. Vân sáng thứ nhất ứng $k = 0$, thứ hai ứng $k = 1$ trong $r_k = \sqrt{(k + 1/2) R\lambda}$.`,
               String.raw`Bước 2 — Phần B: Vân sáng thứ 55 nằm đúng tại mép $\implies k = 54 \implies r = \sqrt{54.5 R\lambda}$, rút $R$.`,
@@ -1188,6 +1317,13 @@ k = 1:\quad r_2 &= \sqrt{\frac{3 R\lambda}{2}} = \sqrt{\frac{3 \times 2 \times 5
             condition: String.raw`Chiếu chùm sáng song song đơn sắc bước sóng $\lambda$ vuông góc tới một khe hẹp bề rộng $a$, màn đặt cách khe một khoảng $D$ (hay $L$). **Cực đại nhiễu xạ trung tâm** nằm giữa hai cực tiểu bậc nhất ($k = -1$ và $k = +1$), có bề rộng **gấp đôi** bề rộng mỗi cực đại phụ bậc $k \ge 1$. Lưu ý: ở $k = 0$ ($\theta = 0$) là **cực đại chính giữa**, KHÔNG phải cực tiểu!`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c6-fraunhofer-single-slit.svg',
+            alt: 'Sơ đồ nhiễu xạ Fraunhofer qua một khe hẹp bề rộng a và đồ thị phân bố cường độ sáng với cực đại trung tâm rộng gấp đôi cực đại phụ',
+            title: String.raw`Hình 6.1 — Nhiễu xạ Fraunhofer qua một khe hẹp & Đồ thị cường độ $I(\theta)$`,
+            caption: String.raw`Chùm sáng song song nhiễu xạ qua khe rộng $a$ tạo cực đại trung tâm rộng gấp đôi các cực đại phụ và các cực tiểu nhiễu xạ tại $a\sin\theta = k\lambda$ ($k = \pm 1, \pm 2, \dots$).`,
+          },
+          {
             type: 'table',
             title: '2. Công thức đếm số cực tiểu & cực đại nhiễu xạ qua 1 khe hẹp (Đề 2020, 2022, 2023, 2025, 2026)',
             headers: ['Đại lượng cần đếm', 'Miền giới hạn', 'Điều kiện tìm bậc lớn nhất & Tổng số vân'],
@@ -1226,6 +1362,13 @@ d &= \frac{L}{N} = \frac{1}{n_{\text{slits}}} \\
             condition: String.raw`Trong đó $d$ là **chu kỳ (hằng số) cách tử** (khoảng cách tâm giữa 2 khe kế tiếp), $N$ là tổng số vạch/khe trên bề rộng $L$, và $n_{\text{slits}}$ là mật độ khe trên một đơn vị chiều dài (vd $6000$ khe/cm $\Rightarrow d = \frac{10^{-2}}{6000}\ \text{m}$). Nếu $d/\lambda$ đúng bằng số nguyên $M$ thì tia bậc $M$ đi dọc mặt phẳng cách tử ($\theta = 90^\circ$, không đập lên màn phẳng) nên bậc quan sát tối đa là $M - 1$.`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c6-diffraction-grating.svg',
+            alt: 'Sơ đồ cách tử nhiễu xạ chu kỳ d với hiệu đường đi d sin theta giữa hai khe kề nhau và đồ thị phổ các vạch cực đại chính sắc nhọn',
+            title: String.raw`Hình 6.2 — Cách tử nhiễu xạ chu kỳ $d$ & Phổ các vạch cực đại chính`,
+            caption: String.raw`Các khe cách đều chu kỳ $d$ tạo hiệu quang lộ $d\sin\theta = k\lambda$ sinh các vạch cực đại chính rất sắc nét nằm dưới đường bao nhiễu xạ của một khe đơn.`,
+          },
+          {
             type: 'bullets',
             title: '4. Nhận dạng định tính ảnh nhiễu xạ Fraunhofer 2D (Câu 6 Đề 31/08/2023)',
             items: [
@@ -1233,6 +1376,13 @@ d &= \frac{L}{N} = \frac{1}{n_{\text{slits}}} \\
               String.raw`**Khe hẹp nằm ngang (hoặc dọc):** Ảnh nhiễu xạ trải dài thành dải các vạch sáng–tối theo phương **vuông góc** với chiều dài khe (khe càng hẹp theo phương nào thì ảnh nhiễu xạ càng trải rộng theo phương đó).`,
               String.raw`**Lỗ hình vuông:** Ảnh nhiễu xạ có dạng **hình chữ thập vuông góc** gồm hai hệ vân vuông góc với hai cặp cạnh của hình vuông (chồng chập nhiễu xạ theo hai phương $x$ và $y$).`,
             ],
+          },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c6-aperture-patterns.svg',
+            alt: 'Phác thảo ba ảnh nhiễu xạ Fraunhofer hai chiều qua lỗ tròn tạo đĩa Airy, qua lỗ vuông tạo hình chữ thập và qua khe hẹp dọc tạo dải vân ngang',
+            title: String.raw`Hình 6.3 — Phác thảo ảnh nhiễu xạ Fraunhofer 2D qua lỗ tròn, lỗ vuông và khe hẹp`,
+            caption: String.raw`So sánh đặc trưng hình học của ba ảnh nhiễu xạ 2D kinh điển: đĩa tròn Airy đồng tâm (lỗ tròn), chữ thập vuông góc (lỗ vuông) và dải vân trải vuông góc với trục khe (khe hẹp).`,
           },
         ],
         intuitionAndThinking: {
@@ -1279,6 +1429,12 @@ d &= \frac{L}{N} = \frac{1}{n_{\text{slits}}} \\
             problem: String.raw`Màn đặt cách một khe hẹp $D = 0.6\ \text{m}$. Chiếu ánh sáng đơn sắc có bước sóng $\lambda = 510\ \text{nm}$ vuông góc qua khe này và quan sát được nền nhiễu xạ trên màn. Bề rộng vân sáng trung tâm đo được là $\Delta y_0 = 0.05\ \text{m}$.
 a) Tính bề rộng $a$ của khe hẹp.
 b) Tính bề rộng cực đại nhiễu xạ bậc 2.`,
+            problemFigure: {
+              src: '/figures/phy00002/c6-fraunhofer-single-slit.svg',
+              alt: 'Sơ đồ thí nghiệm nhiễu xạ Fraunhofer qua một khe hẹp bề rộng a và phân bố các cực đại, cực tiểu trên màn cách D',
+              title: String.raw`Sơ đồ nhiễu xạ Fraunhofer qua một khe hẹp (Bài 8 Ch.6)`,
+              caption: String.raw`Bề rộng cực đại trung tâm giới hạn giữa hai cực tiểu $k = \pm 1$, trong khi mỗi cực đại phụ bậc $k \ge 1$ nằm giữa hai cực tiểu liên tiếp $k$ và $k + 1$.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Dùng công thức bề rộng cực đại trung tâm $\Delta y_0 = \frac{2\lambda D}{a}$ để rút ra $a = \frac{2\lambda D}{\Delta y_0}$.`,
               String.raw`Bước 2 — Bề rộng cực đại bậc 2 là khoảng cách giữa cực tiểu bậc 2 và cực tiểu bậc 3: $\Delta y_2 = y_{\min, 3} - y_{\min, 2} = \frac{\lambda D}{a} = \frac{\Delta y_0}{2}$.`,
@@ -1313,6 +1469,12 @@ b) Tính bề rộng cực đại nhiễu xạ bậc 2.`,
 a) Xác định vị trí cực tiểu nhiễu xạ bậc nhất trên màn.
 b) Tính bề rộng của cực đại nhiễu xạ trung tâm.
 c) Xác định số cực đại nhiễu xạ quan sát được trên màn.`,
+            problemFigure: {
+              src: '/figures/phy00002/c6-fraunhofer-single-slit.svg',
+              alt: 'Sơ đồ hình học và phân bố cường độ sáng trong nhiễu xạ một khe hẹp bề rộng a trên màn đặt cách D',
+              title: String.raw`Cấu hình nhiễu xạ một khe hẹp và đồ thị cường độ (Đề 04/07/2025 Ca 3)`,
+              caption: String.raw`Quan hệ giữa bề rộng khe $a$, khoảng cách màn $D$ với vị trí cực tiểu bậc nhất, bề rộng cực đại trung tâm và các cực đại phụ hai bên.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Đổi đơn vị SI: $\lambda = 580\times 10^{-9}\ \text{m}$, $a = 0.3\times 10^{-3}\ \text{m}$, $D = 2.0\ \text{m}$. Kiểm tra $\lambda/a \approx 1.93\times 10^{-3} \ll 1$ nên góc bậc 1 cực nhỏ, dùng chính xác $y_{\min, 1} = \frac{\lambda D}{a}$.`,
               String.raw`Bước 2 — Câu (b): Bề rộng cực đại trung tâm $\Delta y_0 = 2 y_{\min, 1}$.`,
@@ -1350,6 +1512,12 @@ y_{\min, 1} &= \pm \frac{\lambda D}{a} = \pm \frac{580 \times 10^{-9} \times 2.0
             problem: String.raw`**Phần A (Đề 02/07/2024, Câu 4b):** Một cách tử nhiễu xạ có $N = 1.26 \times 10^4$ vạch cách đều nhau trên bề rộng $L = 25.4\ \text{mm}$, được chiếu vuông góc bằng hai ánh sáng đơn sắc $\lambda_1 = 450\ \text{nm}$ và $\lambda_2 = 625\ \text{nm}$. Hỏi cực đại chính bậc 2 đối với mỗi bước sóng nằm dưới góc $\theta$ bằng bao nhiêu?
 
 **Phần B (Đề 19/02/2025, Câu 4b):** Chiếu chùm sáng laser He–Ne ($\lambda = 632.8\ \text{nm}$) thẳng góc với một cách tử nhiễu xạ có mật độ $6000$ khe/cm. Xác định số vạch cực đại chính tối đa quan sát được trên màn.`,
+            problemFigure: {
+              src: '/figures/phy00002/c6-diffraction-grating.svg',
+              alt: 'Sơ đồ cách tử nhiễu xạ nhiều khe cách đều chu kỳ d và phổ cực đại chính theo góc nhiễu xạ',
+              title: String.raw`Sơ đồ cách tử nhiễu xạ và điều kiện cực đại chính`,
+              caption: String.raw`Ánh sáng đơn sắc chiếu vuông góc tới cách tử chu kỳ $d$ tạo các vạch cực đại chính sắc nhọn thỏa mãn điều kiện góc nhiễu xạ $|\sin\theta| < 1$.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Phần A: Tính chu kỳ cách tử $d = L / N = 25.4\times 10^{-3} / (1.26\times 10^4)\ \text{m}$, sau đó thay $k = 2$ vào $d\sin\theta = k\lambda \implies \theta = \arcsin(2\lambda/d)$.`,
               String.raw`Bước 2 — Phần B: Đổi mật độ $6000$ khe/cm sang chu kỳ $d = \frac{1\ \text{cm}}{6000} = \frac{10^{-2}}{6000}\ \text{m}$, giải $|k| < d/\lambda$ rồi tính $N_{\max} = 2k_{\max} + 1$.`,
@@ -1466,6 +1634,13 @@ d &= \frac{10^{-2}\ \text{m}}{6000} \approx 1.6667 \times 10^{-6}\ \text{m} \\
             condition: String.raw`Trong đó $a$ là khoảng cách từ nguồn sáng điểm đến màn chắn có lỗ tròn bán kính $r$, $b$ (hoặc $D$) là khoảng cách từ màn chắn đến điểm quan sát $P$ trên trục lỗ tròn, $\lambda$ là bước sóng ánh sáng, và $k$ là số đới cầu Fresnel chứa trọn bên trong lỗ tròn.`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c6-fresnel-zones.svg',
+            alt: 'Sơ đồ chia mặt cầu sóng từ nguồn điểm thành các đới cầu Fresnel qua lỗ tròn bán kính r và giản đồ cộng biên độ đan dấu',
+            title: String.raw`Hình 6.4 — Phương pháp đới cầu Fresnel cho nguồn điểm & Giản đồ biên độ đan dấu`,
+            caption: String.raw`(a) Chia mặt sóng cầu thành các đới cách điểm quan sát $P$ tăng dần từng $\lambda/2$ dẫn đến $r_k = \sqrt{k\lambda\frac{ab}{a+b}}$. (b) Phép cộng biên độ đan dấu giải thích quy luật $k$ lẻ tâm sáng, $k$ chẵn tâm tối.`,
+          },
+          {
             type: 'table',
             title: '2. Trạng thái sáng–tối & Cường độ sáng tại tâm P theo số đới Fresnel k (BT Ch.6 Bài 2–4 & Đề 08/01/2018)',
             headers: ['Cấu hình chắn sáng', 'Biên độ sóng tổng hợp $A_P$', 'Cường độ sáng $I_P$ & Kết luận tại tâm $P$'],
@@ -1491,6 +1666,13 @@ d &= \frac{10^{-2}\ \text{m}}{6000} \approx 1.6667 \times 10^{-6}\ \text{m} \\
                 String.raw`**Tâm luôn sáng!** Với $m = 1$: $I' \approx I_\infty = \dfrac{I_1}{4}$ (Bài 3d tr. 25).`,
               ],
             ],
+          },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c6-fresnel-parallel-disk.svg',
+            alt: 'So sánh nhiễu xạ Fresnel chùm sáng song song chiếu qua lỗ tròn và chiếu gặp đĩa tròn chắn sáng tạo điểm sáng Poisson ở tâm bóng',
+            title: String.raw`Hình 6.5 — Nhiễu xạ Fresnel chùm sáng song song: Lỗ tròn vs Đĩa tròn chắn sáng`,
+            caption: String.raw`Với chùm song song ($a \to \infty$, $r_k = \sqrt{k\lambda D}$): lỗ tròn mở $1$ đới cho cường độ tâm $I_1 = 4I_\infty$, trong khi đĩa tròn che $m$ đới đầu vẫn luôn tạo điểm sáng tại tâm bóng hình học.`,
           },
         ],
         intuitionAndThinking: {
@@ -1541,6 +1723,12 @@ A = a_1 - a_2 + a_3 - \dots + (-1)^{k-1}a_k &= \frac{a_1}{2} + \left(\frac{a_1}{
 **Phần B (Bài 2 Ch.6 — tr. 25):** Màn chắn đặt giữa nguồn điểm và màn quan sát sao cho $a = 100\ \text{cm}$, $b = 125\ \text{cm}$. Khi thay đổi bán kính lỗ tròn, tâm đạt cực đại tại $r_1 = 1\ \text{mm}$ và đạt cực đại **tiếp theo** tại $r_2 = 1.29\ \text{mm}$. Xác định bước sóng $\lambda$.
 
 **Phần C (Đề 08/01/2018 — Câu 4):** Màn ảnh đặt cách nguồn điểm đơn sắc ($\lambda = 0.5\ \mu\text{m}$) một khoảng $2\ \text{m}$. Chính giữa khoảng ấy đặt lỗ tròn **đường kính** $0.2\ \text{cm}$. Hỏi hình nhiễu xạ có tâm sáng hay tối?`,
+            problemFigure: {
+              src: '/figures/phy00002/c6-fresnel-zones.svg',
+              alt: 'Sơ đồ hình học nguồn điểm cách lỗ tròn bán kính r một đoạn a và màn quan sát đặt cách lỗ tròn đoạn b theo phương pháp đới cầu Fresnel',
+              title: String.raw`Sơ đồ nhiễu xạ Fresnel qua lỗ tròn với nguồn sáng điểm`,
+              caption: String.raw`Cấu hình nguồn điểm cách màn chắn khoảng $a$, màn quan sát cách màn chắn khoảng $b$ và lỗ tròn bán kính $r$ dùng để xác định số đới cầu Fresnel $k$.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Phần A: Dùng $\frac{1}{a} + \frac{1}{b} = \frac{k\lambda}{r^2}$ với $a = 1.0\ \text{m}, r = 10^{-3}\ \text{m}, \lambda = 0.5\times 10^{-6}\ \text{m}, k = 3$ để giải tìm $b$.`,
               String.raw`Bước 2 — Phần B: Hai cực đại liên tiếp ứng với hai số nguyên lẻ kế tiếp $k_2 - k_1 = 2$, nên $r_2^2 - r_1^2 = 2\lambda\frac{ab}{a + b}$.`,
@@ -1579,6 +1767,12 @@ A = a_1 - a_2 + a_3 - \dots + (-1)^{k-1}a_k &= \frac{a_1}{2} + \left(\frac{a_1}{
             problem: String.raw`**Phần A (Bài 4 Ch.6 — tr. 25):** Một màn chắn có lỗ tròn nhỏ bán kính $r = 0.5\ \text{mm}$. Chiếu chùm sáng song song có bước sóng $\lambda = 500\ \text{nm}$ thẳng góc với màn chắn. Phải đặt màn quan sát cách lỗ tròn một khoảng $D$ lớn nhất bao nhiêu để ánh sáng hội tụ thành một điểm sáng tại tâm? So sánh cường độ sáng tại điểm này với cường độ sáng $I_\infty$ khi không có màn chắn.
 
 **Phần B (Bài 3d Ch.6 — tr. 25):** Giữ nguyên khoảng cách $D$ vừa tìm ở Phần A, thay màn chắn có lỗ tròn bán kính $r$ bằng một **đĩa tròn chắn sáng** có cùng bán kính $r$. Tính cường độ sáng $I'$ tại tâm $P$ theo $I_1$ và $I_\infty$.`,
+            problemFigure: {
+              src: '/figures/phy00002/c6-fresnel-parallel-disk.svg',
+              alt: 'Sơ đồ chùm sáng song song chiếu vuông góc vào lỗ tròn nhỏ và đĩa tròn chắn sáng cùng bán kính r ở khoảng cách D trước màn',
+              title: String.raw`Mô hình chùm song song qua lỗ tròn và đĩa tròn chắn sáng`,
+              caption: String.raw`Đối chiếu hai cấu hình bổ sung nhau với chùm sáng song song ($a \to \infty$): lỗ tròn bán kính $r$ mở các đới trong và đĩa tròn bán kính $r$ che các đới trong.`,
+            },
             thinkingSteps: [
               String.raw`Bước 1 — Chùm sáng song song tương ứng $a \to \infty$, công thức rút gọn thành $r_k = \sqrt{k\lambda D} \implies D = \frac{r^2}{k\lambda}$.`,
               String.raw`Bước 2 — Để tâm sáng ($k$ lẻ) và khoảng cách $D$ lớn nhất, phải chọn $k$ lẻ nhỏ nhất là $k = 1$. Khi lỗ chỉ chứa đúng $1$ đới, $A_1 = a_1 = 2 A_\infty \implies I_1 = 4 I_\infty$.`,

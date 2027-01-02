@@ -56,10 +56,24 @@ Gọi $\vec{B}$ là từ trường ngoài gửi qua mạch và $\vec{B}'$ là t�
             condition: String.raw`Từ thông gửi qua một mặt phẳng diện tích $S$ đặt trong từ trường đều $\vec{B}$ là $\Phi_m = B S \cos\alpha$ (với $\alpha$ là góc giữa $\vec{B}$ và pháp vectơ mặt phẳng khung dây; trong từ trường không đều thì $\Phi_m = \int_S \vec{B}\cdot d\vec{S}$). Đơn vị SI: $\Phi_m$ tính bằng Weber ($\text{Wb}$), $\varepsilon_c$ tính bằng Volt ($\text{V}$), $R$ tính bằng Ohm ($\Omega$). Dấu trừ ($-$) biểu thị **định luật Lenz**.`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c4-faraday-lenz-loop.svg',
+            alt: 'Hai bảng minh họa Định luật Faraday-Lenz khi cảm ứng từ B xuyên vào khung đang tăng và khi B đang giảm kèm chiều từ trường cảm ứng Bc và dòng cảm ứng ic',
+            title: String.raw`Hình 4.1 — Minh họa Định luật Faraday–Lenz: "Tăng chống — Giảm bù"`,
+            caption: String.raw`(a) Khi từ thông $\Phi_m$ tăng, dòng $I_c$ tạo $\vec{B}_c$ ngược chiều $\vec{B}$ để chống lại. (b) Khi $\Phi_m$ giảm, dòng $I_c$ tạo $\vec{B}_c$ cùng chiều $\vec{B}$ để bù lại sự suy giảm.`,
+          },
+          {
             type: 'formula',
             title: 'Suất điện động cảm ứng trên thanh dẫn chuyển động đều (Slides 10–11)',
             formula: String.raw`U = |\varepsilon_c| = \left|-\frac{d\Phi_m}{dt}\right| = B\ell v`,
             condition: String.raw`Áp dụng cho thanh dẫn thẳng dài $\ell$ chuyển động tịnh tiến với vận tốc không đổi $\vec{v}$ theo phương vuông góc với chính thanh và vuông góc với đường sức của từ trường đều $\vec{B}$. Khi thanh khép kín thành mạch có tổng điện trở $R$, cường độ dòng điện cảm ứng là $I_c = \dfrac{U}{R} = \dfrac{B\ell v}{R}$.`,
+          },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c4-sliding-rod-rails.svg',
+            alt: 'Thanh dẫn trượt với vận tốc v trên hai ray song song chữ U nối điện trở R trong từ trường đều B kèm chiều dòng cảm ứng, cực điện và cân bằng lực kéo với lực từ cản',
+            title: String.raw`Hình 4.2 — Thanh dẫn trượt trên hai ray song song trong từ trường đều $\vec{B}$`,
+            caption: String.raw`Khi thanh dẫn dài $\ell$ trượt đều với vận tốc $\vec{v} \perp \vec{B}$ trên khung chữ U nối điện trở $R$, suất điện động $|\varepsilon_c| = B\ell v$ tạo dòng cảm ứng $I_c$ và lực từ cản cân bằng với ngoại lực kéo.`,
           },
           {
             type: 'table',
@@ -96,6 +110,13 @@ Gọi $\vec{B}$ là từ trường ngoài gửi qua mạch và $\vec{B}'$ là t�
                 'Bài tập ôn 2 & 4 (Slides 30–31, 33)',
               ],
             ],
+          },
+          {
+            type: 'figure',
+            src: '/figures/phy00002/c4-rotating-coil-ac.svg',
+            alt: 'Khung dây chữ nhật quay đều với tốc độ góc omega trong từ trường đều B cùng đồ thị pha của từ thông cos(omega t) và suất điện động cảm ứng sin(omega t)',
+            title: String.raw`Hình 4.3 — Khung dây quay đều trong từ trường đều & độ lệch pha giữa $\Phi_m(t)$ và $\varepsilon_c(t)$`,
+            caption: String.raw`Khi góc giữa pháp tuyến $\vec{n}$ và $\vec{B}$ biến thiên $\theta = \omega t$, từ thông $\Phi_m(t) \propto \cos(\omega t)$ và suất điện động cảm ứng $\varepsilon_c(t) = -\frac{d\Phi_m}{dt} \propto \sin(\omega t)$ luôn vuông pha nhau ($\frac{\pi}{2}$).`,
           },
         ],
         intuitionAndThinking: {
@@ -166,6 +187,12 @@ d\Phi_m &= B\,dS = B\ell\,dx \implies |\varepsilon_c| = \left|-\frac{d\Phi_m}{dt
             title: 'Ví dụ 4.1 (Slides 7–9) — Thanh trượt trên ray góc 2α trong từ trường đều',
             difficulty: 'medium',
             problem: String.raw`Thanh dẫn $AB$ di chuyển từ đỉnh $O$ với vận tốc không đổi $\vec{v}$ dọc theo đường phân giác $OH$ trong từ trường đều $\vec{B}$ hướng vuông góc vào mặt phẳng hình vẽ ($\otimes$). Hai thanh ray cố định hợp với $OH$ cùng góc $\alpha$ (tức $\widehat{AOH} = \widehat{BOH} = \alpha$). Sau thời gian $t$, thanh $AB$ đi được đoạn $OH$. Tính cường độ dòng điện cảm ứng $I_c$ và xác định chiều của nó. Biết $R_0$ là điện trở trên một đơn vị chiều dài của mạch $\triangle OAB$.`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-sliding-rod-v-angle.svg',
+              alt: 'Hai thanh ray tạo góc 2 alpha tại đỉnh O với thanh dẫn AB trượt vuông góc đường phân giác vận tốc v trong từ trường đều B',
+              title: String.raw`Hình học thanh dẫn trượt trên hai thanh ray tạo góc $2\alpha$ (Ví dụ 4.1)`,
+              caption: String.raw`Thanh dẫn $AB$ trượt dọc đường phân giác $OH$ với vận tốc không đổi $\vec{v}$ tạo thành mạch tam giác kín $\triangle OAB$ có diện tích và chu vi cùng biến thiên theo thời gian $t$.`,
+            },
             thinkingSteps: [
               String.raw`Tại thời điểm $t$, thanh $AB$ cách đỉnh $O$ một đoạn $OH = vt$ và vuông góc với $OH$. Trong tam giác vuông $OHA$: $AH = OH\tan\alpha$, $OA = \dfrac{OH}{\cos\alpha}$, và $AB = 2AH$.`,
               String.raw`Tính từ thông $\Phi_m(t) = B S_{OAB}(t)$ theo $t$, sau đó lấy đạo hàm để có độ lớn suất điện động cảm ứng $|\varepsilon_c| = \left|-\dfrac{d\Phi_m}{dt}\right|$.`,
@@ -208,6 +235,12 @@ I_c &= \frac{|\varepsilon_c|}{R} = \frac{2 B v (OH) \tan\alpha}{2 R_0 \left(OH \
             title: 'Ví dụ 4.2 (Slide 10) — Thanh dẫn AB trượt trên khung chữ nhật trong từ trường đều',
             difficulty: 'basic',
             problem: String.raw`Đoạn dây dẫn $AB$ chuyển động vuông góc với các đường sức từ của một từ trường đều $B = 1\ \text{T}$ (hướng vuông góc ra ngoài mặt phẳng hình vẽ $\odot$, với đầu $B$ bên trái, đầu $A$ bên phải, thanh $AB$ trượt thẳng đứng xuống dưới theo chiều tăng tọa độ $y$) với vận tốc không đổi $v = 2\ \text{m/s}$ và luôn tiếp xúc với một khung dây dẫn cố định phía trên (Hình 9.7). Biết $AB = 50\ \text{cm}$, điện trở của đoạn $AB$ là $R_{AB} = 5\ \Omega$, điện trở của các đoạn dây khác là không đáng kể. Xác định chiều và độ lớn của dòng điện cảm ứng trên đoạn $AB$.`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-sliding-rod-rails.svg',
+              alt: 'Sơ đồ nguyên lý thanh dẫn trượt trên hai ray song song hình chữ U trong từ trường đều vuông góc mặt phẳng khung',
+              title: String.raw`Mô hình thanh dẫn trượt trên khung ray song song (Ví dụ 4.2)`,
+              caption: String.raw`Sơ đồ tham khảo nguyên lý thanh trượt trên khung chữ U; lưu ý đối chiếu đúng chiều $\vec{B}$ ($\odot$) và hướng trượt xuống của thanh $AB$ trong đề bài này khi áp dụng định luật Lenz.`,
+            },
             thinkingSteps: [
               String.raw`Đổi các đại lượng về đơn vị SI chuẩn: $B = 1\ \text{T}$, $v = 2\ \text{m/s}$, $AB = 50\ \text{cm} = 0.50\ \text{m}$, $R = R_{AB} = 5\ \Omega$.`,
               String.raw`Viết từ thông qua phần khung kín phía trên thanh $AB$: $\Phi_m = B S = B \cdot AB \cdot y$, rồi lấy đạo hàm theo $t$ với $\dfrac{dy}{dt} = v$ để tính $|\varepsilon_c|$ và $I_c = \dfrac{|\varepsilon_c|}{R}$.`,
@@ -241,6 +274,12 @@ I_c &= \frac{|\varepsilon_c|}{R} = \frac{B \cdot AB \cdot v}{R} = \frac{1.0}{5} 
             problem: String.raw`Cho thanh dẫn $AB$ dài $\ell$ chuyển động thẳng đều với vận tốc $\vec{v}$ theo phương vuông góc với thanh và vuông góc với các đường sức của một từ trường đều $\vec{B}$ ($\otimes$, hướng vào mặt phẳng hình vẽ).
 a) Tính hiệu điện thế $U$ giữa hai đầu thanh.
 b) Giả sử thanh dẫn được mắc khép kín thành mạch có điện trở tổng cộng $R$. Tính cường độ dòng điện cảm ứng $I_c$ trong thanh dẫn.`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-sliding-rod-rails.svg',
+              alt: 'Thanh dẫn dài l chuyển động thẳng đều với vận tốc v vuông góc với thanh và vuông góc với từ trường đều B',
+              title: String.raw`Thanh dẫn dài $\ell$ chuyển động vuông góc với từ trường đều $\vec{B}$ (Ví dụ 4.3)`,
+              caption: String.raw`Thanh dẫn quét diện tích $dS = \ell\,dx$ trong thời gian $dt$ khi trượt vuông góc với $\vec{B}$ ($\otimes$), tạo suất điện động giữa hai đầu thanh và dòng điện khi khép mạch qua điện trở $R$.`,
+            },
             thinkingSteps: [
               String.raw`Trong khoảng thời gian vô cùng nhỏ $dt$, thanh quét được một đoạn đường $dx = v\,dt$, tạo ra diện tích quét nguyên tố $dS = \ell\,dx$.`,
               String.raw`Tính vi phân từ thông $d\Phi_m = B\,dS = B\ell\,dx$, suy ra độ lớn suất điện động cảm ứng (chính là hiệu điện thế hở mạch giữa hai đầu thanh) $U = |\varepsilon_c| = \left|-\dfrac{d\Phi_m}{dt}\right|$.`,
@@ -267,6 +306,12 @@ I_c &= \frac{U}{R} = \frac{B\ell v}{R}
             title: 'Bài tập ôn 1 (Slide 29) — Khung dây tròn đặt trong từ trường suy giảm theo hàm mũ',
             difficulty: 'basic',
             problem: String.raw`Một khung dây dẫn tròn bán kính $R$ được đặt trong một từ trường đều có độ lớn biến thiên theo thời gian $B = B_0 e^{-\omega t}$, với $B_0$ không đổi và vectơ $\vec{B}$ hợp với pháp vectơ mặt phẳng khung dây một góc $\alpha$ không đổi. Tính suất điện động cảm ứng xuất hiện trong khung.`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-faraday-lenz-loop.svg',
+              alt: 'Khung dây kín đứng yên đặt trong từ trường đều có độ lớn B biến thiên theo thời gian minh họa định luật Faraday-Lenz',
+              title: String.raw`Khung dây kín trong từ trường biến thiên theo thời gian $B(t)$`,
+              caption: String.raw`Minh họa hiện tượng cảm ứng điện từ khi diện tích khung và góc $\alpha$ cố định còn độ lớn cảm ứng từ $B(t)$ thay đổi theo thời gian.`,
+            },
             thinkingSteps: [
               String.raw`Khung dây đứng yên nên diện tích $S = \pi R^2$ và góc $\alpha$ đều là hằng số; chỉ có độ lớn $B(t) = B_0 e^{-\omega t}$ biến thiên theo thời gian.`,
               String.raw`Viết từ thông $\Phi_m(t) = B(t) S \cos\alpha = B_0 e^{-\omega t}\pi R^2 \cos\alpha$, lấy đạo hàm $\dfrac{d\Phi_m}{dt}$ bằng quy tắc $(e^{-\omega t})' = -\omega e^{-\omega t}$ rồi lấy trị tuyệt đối tìm độ lớn $|\varepsilon_c|$.`,
@@ -293,6 +338,12 @@ I_c &= \frac{U}{R} = \frac{B\ell v}{R}
             title: 'Bài tập ôn 2 (Slides 30–31) — Khung thanh trượt đặt gần dòng điện thẳng vô hạn',
             difficulty: 'hard',
             problem: String.raw`Một khung dây dẫn gồm hai dây ray dài song song nối với nhau ở đầu trái bằng một điện trở $R$, và một thanh trượt vuông góc hai ray. Đặt khung nằm cùng mặt phẳng và ở phía trên một dây dẫn thẳng dài vô hạn mang dòng điện $I$ chạy sang trái, song song với hai ray; khoảng cách từ dòng $I$ đến hai ray lần lượt là $a$ và $b$ ($b > a$). Cho thanh trượt sang phải với vận tốc không đổi $v$ (bỏ qua điện trở các ray và thanh trượt). Xác định chiều và độ lớn dòng điện cảm ứng $I_c$ trong khung.`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-sliding-rod-near-wire.svg',
+              alt: 'Khung ray song song và thanh dẫn trượt đặt đồng phẳng gần dây dẫn thẳng dài vô hạn mang dòng điện I tạo từ trường không đều',
+              title: String.raw`Sơ đồ khung thanh trượt đặt gần dây dẫn thẳng dài vô hạn`,
+              caption: String.raw`Sơ đồ tham khảo nguyên lý tích phân từ thông trong từ trường không đều $B(y) \propto 1/y$ (hình vẽ xoay $90^\circ$ so với đề bài: ở Bài tập ôn 2, dây $I$ nằm ngang hướng sang trái và thanh trượt sang phải trên hai ray cách dây đoạn $a, b$).`,
+            },
             thinkingSteps: [
               String.raw`Dòng thẳng $I$ chạy sang trái $\implies$ theo quy tắc nắm tay phải, trong miền phía trên dây (nơi đặt khung), từ trường $\vec{B}$ hướng **vuông góc vào trong** mặt phẳng hình vẽ ($\otimes$) và có độ lớn không đều $B(y) = \dfrac{\mu_0 I}{2\pi y}$.`,
               String.raw`Tại thời điểm $t$, gọi $x$ là khoảng cách từ cạnh chứa điện trở $R$ đến thanh trượt ($\dfrac{dx}{dt} = v$). Chia diện tích khung thành các dải hình chữ nhật hẹp song song dòng $I$, chiều dài $x$, bề rộng $dy$, diện tích $dS = x\,dy$, rồi tích phân từ $y = a$ đến $y = b$ để tìm $\Phi_m(x)$.`,
@@ -331,6 +382,12 @@ I_c &= \frac{|\varepsilon_c|}{R} = \frac{\mu_0 I}{2\pi}\frac{v}{R}\ln\!\left(\fr
             title: 'Bài tập ôn 3 (Slide 32) — Tính cảm ứng từ B từ hiệu điện thế trên đoạn dây chuyển động',
             difficulty: 'basic',
             problem: String.raw`Một đoạn dây dẫn thẳng dài $\ell = 40\ \text{cm}$ chuyển động đều với vận tốc $v = 5\ \text{m/s}$ theo phương vuông góc với các đường cảm ứng từ của một từ trường đều (và vuông góc với đoạn dây). Hiệu điện thế giữa hai đầu đoạn dây là $U = 0.6\ \text{V}$. Tính cảm ứng từ $B$.`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-sliding-rod-rails.svg',
+              alt: 'Thanh dẫn dài l chuyển động thẳng đều vuông góc với từ trường đều B sinh hiệu điện thế cảm ứng giữa hai đầu thanh',
+              title: String.raw`Mô hình thanh dẫn chuyển động đều trong từ trường đều $\vec{B}$`,
+              caption: String.raw`Đoạn dây dẫn dài $\ell$ chuyển động vuông góc với chính nó và vuông góc với các đường cảm ứng từ $\vec{B}$ đều tạo ra hiệu điện thế $U$ giữa hai đầu thanh.`,
+            },
             thinkingSteps: [
               String.raw`Đổi chiều dài về hệ SI: $\ell = 40\ \text{cm} = 0.40\ \text{m}$.`,
               String.raw`Áp dụng trực tiếp công thức hiệu điện thế chuyển động từ Ví dụ 4.3 (Slide 11): $U = B\ell v \implies B = \dfrac{U}{\ell v}$.`,
@@ -352,6 +409,12 @@ I_c &= \frac{|\varepsilon_c|}{R} = \frac{\mu_0 I}{2\pi}\frac{v}{R}\ln\!\left(\fr
             difficulty: 'hard',
             problem: String.raw`Một thanh dẫn dài $\ell$ chuyển động với vận tốc không đổi $\vec{v}$ song song với một dây dẫn thẳng dài vô hạn mang dòng điện $I$ (Hình 6.6). Trục của thanh luôn vuông góc với dây và đầu gần của thanh cách dây một đoạn $r$. Chứng minh rằng độ lớn của suất điện động cảm ứng xuất hiện trên thanh là:
 $$\varepsilon_c = \frac{\mu_0 I v}{2\pi}\ln\!\left(1 + \frac{\ell}{r}\right)$$`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-sliding-rod-near-wire.svg',
+              alt: 'Thanh dẫn thẳng dài l đặt vuông góc và chuyển động song song với dây dẫn thẳng dài vô hạn mang dòng điện I ở khoảng cách từ r đến r cộng l',
+              title: String.raw`Thanh dẫn chuyển động song song dây dẫn thẳng dài vô hạn`,
+              caption: String.raw`Sơ đồ tham khảo vùng từ trường không đều $B(x) \propto 1/x$ gần dây thẳng dài; lưu ý ở Bài tập ôn 4 là **thanh dẫn rời** (không có khung ray kín hay điện trở $R$), đầu gần cách dây $r$ và đầu xa cách $r + \ell$.`,
+            },
             thinkingSteps: [
               String.raw`Tại khoảng cách $x$ tính từ dây dẫn thẳng dài ($r \le x \le r + \ell$), cảm ứng từ do dòng $I$ gây ra vuông góc với mặt phẳng chuyển động và có độ lớn $B(x) = \dfrac{\mu_0 I}{2\pi x}$.`,
               String.raw`Xét phần tử chiều dài $dx$ trên thanh ở khoảng cách $x$: sau thời gian $t$, thanh dịch chuyển đoạn $y = vt$, phần tử $dx$ quét diện tích $dS = y\,dx$ với từ thông $d\Phi_m = B(x) y\,dx$.`,
@@ -485,6 +548,13 @@ d\Phi_m &= B\,dS = \frac{\mu_0 I}{2\pi x}\,y\,dx \\
             condition: String.raw`Do từ thông riêng $\Phi_m \sim B \sim i$, hệ số tỉ lệ $L$ gọi là **hệ số tự cảm (độ tự cảm)** của cuộn dây (chỉ phụ thuộc cấu tạo hình học và môi trường từ, không phụ thuộc $i$ khi không có lõi sắt bão hòa). Đơn vị SI của $L$ là **Henry ($\text{H}$)**, với $1\ \text{H} = 1\ \text{Wb/A} = 1\ \text{V}\cdot\text{s/A}$.`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c4-self-inductance-graph.svg',
+            alt: 'Đồ thị hai tầng so sánh dòng điện i(t) biến thiên tuyến tính từng đoạn và đồ thị bậc thang suất điện động tự cảm tương ứng',
+            title: String.raw`Hình 4.4 — Liên hệ giữa đồ thị dòng điện $i(t)$ từng đoạn và hàm bậc thang $\varepsilon_{tc}(t) = -L\frac{di}{dt}$`,
+            caption: String.raw`Trên mỗi khoảng tuyến tính của $i(t)$, suất điện động tự cảm $\varepsilon_{tc}(t)$ là hằng số tỉ lệ với âm độ dốc: dòng tăng $\Rightarrow \varepsilon_{tc} < 0$, dòng không đổi $\Rightarrow \varepsilon_{tc} = 0$, dòng giảm $\Rightarrow \varepsilon_{tc} > 0$.`,
+          },
+          {
             type: 'formula',
             title: 'Độ tự cảm của ống dây dài (Solenoid rỗng) (Slide 15)',
             formula: String.raw`L = \mu_0 \frac{N^2}{\ell} S`,
@@ -555,6 +625,12 @@ B &= \mu_0 \frac{N}{\ell} i \\
 1) Tìm biểu thức độ tự cảm $L$ của ống dây.
 2) Nếu ống dây có $N = 300$ vòng, chiều dài $\ell = 25\ \text{cm}$ và diện tích tiết diện ngang $S = 4\ \text{cm}^2$. Tính $L$.
 3) Nếu tốc độ giảm của dòng điện qua ống là $50\ \text{A/s}$, hãy tính suất điện động tự cảm $\varepsilon_{tc}$ của ống dây.`,
+            problemFigure: {
+              src: '/figures/phy00002/c3-solenoid-toroid.svg',
+              alt: 'Mặt cắt ống dây solenoid dài có N vòng dây, chiều dài l và diện tích tiết diện ngang S',
+              title: String.raw`Mô hình hình học ống dây Solenoid rỗng dài $\ell$ (Ví dụ 4.4)`,
+              caption: String.raw`Xem bảng (a): từ trường đều dọc trục bên trong solenoid dài cho phép thiết lập từ thông riêng qua $N$ vòng dây và suy ra độ tự cảm $L$.`,
+            },
             thinkingSteps: [
               String.raw`Ý (1): Viết từ trường trong lòng solenoid dài $B = \mu_0 \frac{N}{\ell} i$, tính tổng từ thông qua $N$ vòng $\Phi_m = NBS$ rồi đồng nhất với $\Phi_m = Li$.`,
               String.raw`Ý (2): Đổi đơn vị SI cẩn thận: $\ell = 25\ \text{cm} = 0.25\ \text{m}$, $S = 4\ \text{cm}^2 = 4 \times 10^{-4}\ \text{m}^2$, $\mu_0 = 4\pi \times 10^{-7}\ \text{H/m}$.`,
@@ -594,6 +670,12 @@ L &= (4\pi \times 10^{-7}) \cdot \frac{300^2}{0.25} \cdot (4 \times 10^{-4}) \\
             problem: String.raw`Dòng điện chạy trong cuộn dây có độ tự cảm $L = 4.0\ \text{mH}$ biến thiên theo thời gian như đồ thị gấp khúc trên Hình 6.7 (trục tung $i$ đơn vị $\text{mA}$, trục hoành $t$ đơn vị $\text{ms}$), nối qua các điểm đỉnh:
 $$(t,\, i) = (0,\, 0) \to (4,\, -2) \to (8,\, 3) \to (10,\, 3) \to (12,\, 0)$$
 Xác định giá trị và mô tả đồ thị biểu diễn suất điện động tự cảm $\varepsilon_{tc}(t)$ trong khoảng thời gian từ $0$ đến $12\ \text{ms}$.`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-self-inductance-graph.svg',
+              alt: 'Đồ thị mẫu hai tầng minh họa phương pháp suy ra suất điện động tự cảm bậc thang từ độ dốc của đồ thị dòng điện i(t) từng đoạn',
+              title: String.raw`Mô hình phương pháp đọc đồ thị $i(t) \to \varepsilon_{tc}(t)$`,
+              caption: String.raw`Hình minh họa tổng quát cách chuyển từng đoạn tuyến tính của đồ thị $i(t)$ sang các mức hằng số bậc thang của $\varepsilon_{tc}(t) = -L\frac{di}{dt}$ (áp dụng cho 4 đoạn dữ kiện của đề bài).`,
+            },
             thinkingSteps: [
               String.raw`Kiểm tra đơn vị trên Hình 6.7: trục tung là $i\ (\text{mA})$ và trục hoành là $t\ (\text{ms})$, do đó đạo hàm $\dfrac{di}{dt}$ có đơn vị $\dfrac{\text{mA}}{\text{ms}} = \dfrac{10^{-3}\ \text{A}}{10^{-3}\ \text{s}} = \text{A/s}$ (hệ số $10^{-3}$ tự triệt tiêu!).`,
               String.raw`Vì $L = 4.0\ \text{mH} = 4.0 \times 10^{-3}\ \text{H}$, khi nhân với $\dfrac{di}{dt}$ (theo $\text{A/s}$) ta thu được trực tiếp $\varepsilon_{tc} = -L\dfrac{di}{dt}$ tính theo đơn vị $\text{mV}$.`,
@@ -727,6 +809,13 @@ i(t) &= \frac{\varepsilon}{R} e^{-Rt/L} = I e^{-t/\tau_L}
             condition: String.raw`$I$ là **cường độ dòng điện ổn định (cực đại)** ($\text{A}$); $\tau_L = \dfrac{L}{R}$ là **hằng số thời gian (thời gian tự cảm)** của mạch $RL$ ($\text{s}$). Biểu thức $|\varepsilon_{tc}(t)| = \varepsilon e^{-Rt/L}$ đúng cho cả khi đóng $K$ (với $\varepsilon_{tc} = -\varepsilon e^{-Rt/L}$) lẫn khi mở $K$ từ dòng $I = \varepsilon/R$ (với $\varepsilon_{tc} = +\varepsilon e^{-Rt/L}$).`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c4-rl-circuit-transient.svg',
+            alt: 'Sơ đồ mạch điện RL nối tiếp với khóa chuyển mạch K và đồ thị quá độ tăng trưởng và tắt dần theo hàm mũ của cường độ dòng điện i(t)',
+            title: String.raw`Hình 4.5 — Sơ đồ mạch $RL$ nối tiếp và đồ thị quá độ $i(t)$ khi đóng / ngắt khóa $K$`,
+            caption: String.raw`Khi đóng $K$, dòng điện tăng theo $i(t) = I(1 - e^{-t/\tau_L})$ và đạt $63.2\%\,I$ tại $t = \tau_L = L/R$; khi ngắt nguồn nối tắt, dòng tắt dần theo $i(t) = I e^{-t/\tau_L}$ còn $36.8\%\,I$ tại $t = \tau_L$.`,
+          },
+          {
             type: 'table',
             title: 'Bảng trạng thái mạch $RL$ tại các mốc thời gian đặc biệt',
             headers: [
@@ -810,6 +899,12 @@ R i + L\frac{di}{dt} &= 0 \implies \int_I^i \frac{di'}{i'} = -\int_0^t \frac{R}{
             title: 'Ví dụ 4.5 (Slide 18) — Tính suất điện động tự cảm trong mạch RL tại thời điểm t',
             difficulty: 'basic',
             problem: String.raw`Cho mạch điện $RL$ nối tiếp gồm nguồn suất điện động $\varepsilon = 120\ \text{V}$, điện trở $R = 9.0\ \Omega$, cuộn cảm $L = 7.0\ \text{H}$ và khóa $S$. Tính độ lớn suất điện động tự cảm $\varepsilon_{tc}$ tại thời điểm $t = 0.2\ \text{s}$ kể từ khi khóa $S$ đóng.`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-rl-circuit-transient.svg',
+              alt: 'Sơ đồ mạch điện RL nối tiếp gồm nguồn, khóa đóng mạch, điện trở R và cuộn cảm L cùng đường cong quá độ dòng điện',
+              title: String.raw`Sơ đồ mạch $RL$ nối tiếp khi đóng khóa (Ví dụ 4.5)`,
+              caption: String.raw`Mạch $RL$ nối tiếp gồm nguồn $\varepsilon$, điện trở $R$ và cuộn cảm $L$ trong giai đoạn quá độ thiết lập dòng điện sau khi đóng khóa.`,
+            },
             thinkingSteps: [
               String.raw`Khi khóa $S$ đóng, dòng điện trong mạch biến thiên theo $i(t) = \dfrac{\varepsilon}{R}\left(1 - e^{-Rt/L}\right)$.`,
               String.raw`Lấy đạo hàm theo $t$ để rút gọn công thức $|\varepsilon_{tc}| = \left|-L\dfrac{di}{dt}\right| = \varepsilon e^{-Rt/L}$ (không cần tính $i(t)$ trung gian!).`,
@@ -845,6 +940,12 @@ i(t) &= \frac{\varepsilon}{R}\left(1 - e^{-Rt/L}\right) \\
 (b) Tính cường độ dòng điện trong mạch tại thời điểm $t = 250\ \mu\text{s}$ kể từ khi khóa $S$ đóng.
 (c) Tính cường độ dòng điện cực đại $I$ trong mạch.
 (d) Sau khoảng thời gian bao lâu kể từ khi đóng $S$ thì dòng điện bằng $80\%$ giá trị cực đại của nó?`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-rl-circuit-transient.svg',
+              alt: 'Sơ đồ mạch RL nối tiếp và đồ thị đường cong tăng trưởng dòng điện theo hằng số thời gian tau L',
+              title: String.raw`Sơ đồ mạch $RL$ và đặc tuyến tăng dòng theo thời gian (Ví dụ 4.6)`,
+              caption: String.raw`Sơ đồ mạch $RL$ nối tiếp và đường cong đặc trưng quá trình thiết lập dòng điện $i(t)$ tiến tới dòng ổn định $I$ theo hằng số thời gian $\tau_L = L/R$.`,
+            },
             thinkingSteps: [
               String.raw`Đổi các tiền tố SI về chuẩn: $L = 8.0 \times 10^{-3}\ \text{H}$, $t = 250 \times 10^{-6}\ \text{s} = 0.25\ \text{ms}$.`,
               String.raw`Câu (a) & (c): Tính ngay $\tau_L = L/R$ và $I = \varepsilon/R$.`,
@@ -983,6 +1084,13 @@ W_m(t) &= \frac{1}{2} L i^2
             condition: String.raw`Mật độ năng lượng từ trường $w_m$ có đơn vị SI là $\text{J/m}^3$. Nếu từ trường đều có độ lớn $B$ trong thể tích $V$ (như bên trong solenoid dài $V = S\ell = \pi(d/2)^2\ell$) thì $W_m = w_m V = \dfrac{B^2}{2\mu_0} V$.`,
           },
           {
+            type: 'figure',
+            src: '/figures/phy00002/c4-magnetic-energy.svg',
+            alt: 'Ống dây solenoid chứa mật độ năng lượng từ trường wm và đồ thị quá trình tích lũy năng lượng từ trường Wm(t) theo thời gian trong mạch RL',
+            title: String.raw`Hình 4.6 — Mật độ năng lượng từ trường trong solenoid & Đồ thị tích lũy $W_m(t)$`,
+            caption: String.raw`Năng lượng từ trường định xứ trong vùng không gian có từ trường với mật độ $w_m = \frac{B^2}{2\mu_0}$; trong mạch $RL$ đóng khóa $K$, $W_m(t)/W_{m,\max} = \left(1 - e^{-t/\tau_L}\right)^2$ đạt xấp xỉ $40\%$ tại $t = \tau_L$.`,
+          },
+          {
             type: 'callout',
             variant: 'warning',
             title: 'Lưu ý quan trọng về cách dùng thuật ngữ trên Slide 24 & Bài tập ôn 6b (Slide 39)',
@@ -1055,6 +1163,12 @@ w_m &= \frac{W_m}{V} = \frac{\dfrac{1}{2}\left(\mu_0 \dfrac{N^2}{\ell} S\right) 
 (b) Tốc độ tỏa nhiệt trên điện trở.
 (c) Tốc độ tỏa nhiệt trên cuộn dây.
 (d) Năng lượng từ trường chứa trong cuộn dây.`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-magnetic-energy.svg',
+              alt: 'Sơ đồ cuộn cảm tích trữ năng lượng từ trường và đường tiệm cận năng lượng cực đại khi dòng ổn định',
+              title: String.raw`Trạng thái bão hòa năng lượng từ trường trong cuộn cảm (Ví dụ 4.7)`,
+              caption: String.raw`Khi dòng điện trong mạch $RL$ đạt trạng thái xác lập ổn định, năng lượng từ trường chứa trong cuộn dây tiệm cận giá trị cực đại $W_m = \frac{1}{2}LI^2$.`,
+            },
             thinkingSteps: [
               String.raw`Khi dòng điện đã đạt cực đại ổn định: $I = \dfrac{\varepsilon}{R} = \dfrac{10.0}{5.0} = 2.0\ \text{A}$ và $\dfrac{di}{dt} = 0$.`,
               String.raw`Áp dụng lần lượt: $P = \varepsilon I$, $P_R = R I^2$, $P_L = r I^2 = 0$ (cuộn dây thuần cảm không có điện trở trong), và $W_m = \dfrac{1}{2} L I^2$.`,
@@ -1085,6 +1199,12 @@ I &= \frac{\varepsilon}{R} = \frac{10.0}{5.0} = 2.0\ \text{A} \\
             problem: String.raw`Một pin $\varepsilon = 24\ \text{V}$ mắc nối tiếp với điện trở $R = 8\ \Omega$ và cuộn cảm $L = 4\ \text{H}$. Tìm năng lượng từ trường chứa trong cuộn cảm:
 (a) Khi dòng điện đạt giá trị cực đại.
 (b) Tại thời điểm bằng hằng số thời gian tự cảm ($t = \tau_L$) kể từ khi khóa $K$ đóng.`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-magnetic-energy.svg',
+              alt: 'Đồ thị đường cong tích lũy năng lượng từ trường theo thời gian t trong mạch RL khi đóng khóa K',
+              title: String.raw`Đồ thị tích lũy năng lượng từ trường trong mạch $RL$ (Ví dụ 4.8)`,
+              caption: String.raw`Đường cong mô tả sự tăng trưởng của năng lượng từ trường $W_m(t) = \frac{1}{2} L i(t)^2$ theo tỉ số $t/\tau_L$ kể từ thời điểm đóng khóa $K$.`,
+            },
             thinkingSteps: [
               String.raw`Tính dòng điện cực đại $I = \dfrac{\varepsilon}{R} = \dfrac{24}{8} = 3\ \text{A}$, suy ra câu (a): $W_m^{\max} = \dfrac{1}{2} L I^2$.`,
               String.raw`Ở câu (b), tại $t = \tau_L$ thì tỉ số $t/\tau_L = 1$, nên $i(\tau_L) = I(1 - e^{-1})$ và $W_m(\tau_L) = \dfrac{1}{2} L i^2 = W_m^{\max}(1 - e^{-1})^2$.`,
@@ -1111,6 +1231,12 @@ I &= \frac{\varepsilon}{R} = \frac{10.0}{5.0} = 2.0\ \text{A} \\
             problem: String.raw`Từ trường bên trong một solenoid siêu dẫn có độ lớn $B = 4.5\ \text{T}$. Solenoid có đường kính trong $d = 6.2\ \text{cm}$ và chiều dài $\ell = 26.0\ \text{cm}$. Xác định:
 (a) Mật độ năng lượng từ trường $w_m$.
 (b) Năng lượng từ trường $W_m$ chứa bên trong solenoid.`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-magnetic-energy.svg',
+              alt: 'Ống dây solenoid hình trụ có vùng từ trường đều B bên trong lòng ống chứa mật độ năng lượng từ trường wm',
+              title: String.raw`Năng lượng từ trường định xứ trong lòng solenoid siêu dẫn (Ví dụ 4.9)`,
+              caption: String.raw`Thể tích hình trụ bên trong ống solenoid dài $\ell$, đường kính $d$ chứa từ trường đều $\vec{B}$ với mật độ năng lượng đồng nhất $w_m$.`,
+            },
             thinkingSteps: [
               String.raw`Đổi các kích thước về mét: $d = 6.2\ \text{cm} = 0.062\ \text{m} \implies r = d/2 = 0.031\ \text{m}$, $\ell = 26.0\ \text{cm} = 0.260\ \text{m}$, $\mu_0 = 4\pi \times 10^{-7}\ \text{T}\cdot\text{m/A}$.`,
               String.raw`Câu (a): Tính mật độ năng lượng $w_m = \dfrac{B^2}{2\mu_0}$.`,
@@ -1144,6 +1270,12 @@ W_m &= w_m V \approx (8.0572 \times 10^6)(7.8496 \times 10^{-4}) \approx 6324.6\
             problem: String.raw`Một mạch điện gồm nguồn điện có suất điện động $\varepsilon = 80\ \text{V}$ nối tiếp với cuộn dây có độ tự cảm $L = 25\ \text{mH}$, điện trở $R = 50\ \Omega$, và khóa $K$. Khi khóa $K$ đóng, cường độ dòng điện chạy qua cuộn dây là $i = \dfrac{\varepsilon}{R}\left(1 - e^{-Rt/L}\right)$. Khi khóa $K$ ngắt, cường độ dòng điện chạy qua cuộn dây là $i = \dfrac{\varepsilon}{R} e^{-Rt/L}$.
 a) Tính độ lớn suất điện động tự cảm $\varepsilon_{tc}$ của cuộn dây tại thời điểm $t = 50\ \mu\text{s}$ kể từ khi khóa $K$ đóng.
 b) Tính năng lượng từ trường $W_m$ của cuộn dây tại thời điểm $t = 50\ \mu\text{s}$ kể từ khi khóa $K$ ngắt (theo quy ước công thức Slide 24 & 39).`,
+            problemFigure: {
+              src: '/figures/phy00002/c4-rl-circuit-transient.svg',
+              alt: 'Sơ đồ mạch RL với hai chế độ đóng khóa K và ngắt khóa K cùng hai đường cong quá độ tăng và giảm của dòng điện i(t)',
+              title: String.raw`Sơ đồ mạch $RL$ cho hai quá trình đóng khóa $K$ và ngắt khóa $K$`,
+              caption: String.raw`So sánh quá trình thiết lập dòng khi đóng nguồn (vị trí 1) và quá trình tắt dần dòng điện khi ngắt nguồn nối tắt (vị trí 2) trong mạch $RL$.`,
+            },
             thinkingSteps: [
               String.raw`Đổi các đại lượng về SI: $L = 25 \times 10^{-3}\ \text{H}$, $R = 50\ \Omega$, $t = 50 \times 10^{-6}\ \text{s}$. Tính ngay tỉ số mũ không thứ nguyên: $\dfrac{Rt}{L} = \dfrac{50 \times 50 \times 10^{-6}}{25 \times 10^{-3}} = 0.10$.`,
               String.raw`Câu (a): Khi $K$ đóng, $|\varepsilon_{tc}| = \left|-L\dfrac{di}{dt}\right| = \varepsilon e^{-Rt/L} = 80 e^{-0.10}$.`,
